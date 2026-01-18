@@ -37,9 +37,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-2 group cursor-pointer">
-              <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300">
-                <Zap className="w-5 h-5 text-white" />
-              </div>
+              <img
+                src="/logo.png"
+                alt="赛博生成"
+                width={40}
+                height={40}
+                className="w-10 h-10 object-contain group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300"
+              />
               <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 赛博生成
               </span>
@@ -390,9 +394,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2 group cursor-pointer">
-              <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300">
-                <Zap className="w-5 h-5 text-white" />
-              </div>
+              <img
+                src="/logo.png"
+                alt="赛博生成"
+                width={40}
+                height={40}
+                className="w-10 h-10 object-contain group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300"
+              />
               <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 赛博生成
               </span>
