@@ -144,7 +144,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-cyan-400', iconBg: 'bg-cyan-500/20', iconHoverBg: 'bg-cyan-500/30' },
+              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-cyan-400', iconBg: 'bg-cyan-500/20', iconHoverBg: 'bg-cyan-500/30', descColor: 'text-white' },
               { icon: TrendingDown, title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green', iconColor: 'text-emerald-400', iconBg: 'bg-emerald-500/20', iconHoverBg: 'bg-emerald-500/30' },
               { icon: Target, title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple', iconColor: 'text-purple-400', iconBg: 'bg-purple-500/20', iconHoverBg: 'bg-purple-500/30' },
               { icon: Layers, title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange', iconColor: 'text-orange-400', iconBg: 'bg-orange-500/20', iconHoverBg: 'bg-orange-500/30' }
@@ -159,7 +159,7 @@ export default function Home() {
                       <CardTitle className="text-white font-semibold group-hover:text-cyan-400 transition-colors">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <CardDescription className="text-slate-200 text-sm leading-relaxed text-readable-sm font-medium">
+                      <CardDescription className={`${item.descColor || 'text-slate-200'} text-sm leading-relaxed text-readable-sm font-medium`}>
                         {item.desc}
                       </CardDescription>
                     </CardContent>
