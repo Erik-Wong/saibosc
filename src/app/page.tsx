@@ -276,23 +276,23 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">订阅方案</h2>
-            <p className="text-slate-300 max-w-2xl mx-auto">适配不同阶段品牌需求，灵活选择</p>
+            <p className="text-slate-200 max-w-2xl mx-auto font-medium">适配不同阶段品牌需求，灵活选择</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <ScrollReveal direction="left" delay={200}>
-              <Card className="bg-slate-900/50 border-slate-800 hover:border-slate-600 hover:-translate-y-2 transition-all duration-500">
+              <Card className="bg-slate-900/60 border-slate-700 hover:border-slate-600 hover:-translate-y-2 transition-all duration-500">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-white">基础版</CardTitle>
-                  <CardDescription className="text-slate-300">初创跨境品牌冷启动</CardDescription>
+                  <CardTitle className="text-2xl text-white font-semibold">基础版</CardTitle>
+                  <CardDescription className="text-slate-200 font-medium">初创跨境品牌冷启动</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="text-3xl font-bold text-white">
-                    ¥9,999<span className="text-base text-slate-300 font-normal">/月</span>
+                    ¥9,999<span className="text-base text-slate-200 font-normal ml-1">/月</span>
                   </div>
                   <ul className="space-y-3">
                     {['基础配置矩阵', 'AI文案/图片生成', '3大核心渠道投放', '基础数据看板', '7×24小时客服支持'].map((feature, i) => (
-                      <li key={i} className="flex items-center gap-2 text-sm text-slate-300">
+                      <li key={i} className="flex items-center gap-2 text-sm text-slate-200">
                         <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
                         {feature}
                       </li>
@@ -307,21 +307,21 @@ export default function Home() {
 
             <ScrollReveal direction="right" delay={300}>
               <GlowingBorder>
-                <Card className="bg-gradient-to-br from-cyan-500/10 to-blue-600/10 border-2 border-cyan-500/30 relative hover:-translate-y-2 hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] transition-all duration-500">
+                <Card className="bg-gradient-to-br from-cyan-950/50 to-blue-950/50 border-2 border-cyan-500/40 relative hover:-translate-y-2 hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] transition-all duration-500">
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-gradient-to-r from-cyan-500 to-blue-600">推荐</Badge>
+                    <Badge className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white font-semibold">推荐</Badge>
                   </div>
                   <CardHeader>
-                    <CardTitle className="text-2xl text-white">高级版</CardTitle>
-                    <CardDescription className="text-slate-300">成长期品牌多区域扩张</CardDescription>
+                    <CardTitle className="text-2xl text-white font-semibold">高级版</CardTitle>
+                    <CardDescription className="text-slate-200 font-medium">成长期品牌多区域扩张</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="text-3xl font-bold text-white">
-                      ¥29,999<span className="text-base text-slate-300 font-normal">/月</span>
+                      ¥29,999<span className="text-base text-slate-200 font-normal ml-1">/月</span>
                     </div>
                     <ul className="space-y-3">
                       {['全类型内容生成（含视频）', '8大主流渠道投放+达人推荐', 'AI优化报告', '用户分层+私域引流', '1对1专属培训'].map((feature, i) => (
-                        <li key={i} className="flex items-center gap-2 text-sm text-slate-300">
+                        <li key={i} className="flex items-center gap-2 text-sm text-slate-200">
                           <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
                           {feature}
                         </li>
