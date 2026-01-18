@@ -139,27 +139,27 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">四大维度驱动品牌增长破圈</h2>
-            <p className="text-slate-300 max-w-2xl mx-auto text-readable">传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
+            <p className="text-slate-200 max-w-2xl mx-auto font-medium text-readable">传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
           </ScrollReveal>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan' },
-              { icon: TrendingDown, title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green' },
-              { icon: Target, title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple' },
-              { icon: Layers, title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange' }
+              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-cyan-400', iconBg: 'bg-cyan-500/20', iconHoverBg: 'bg-cyan-500/30' },
+              { icon: TrendingDown, title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green', iconColor: 'text-emerald-400', iconBg: 'bg-emerald-500/20', iconHoverBg: 'bg-emerald-500/30' },
+              { icon: Target, title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple', iconColor: 'text-purple-400', iconBg: 'bg-purple-500/20', iconHoverBg: 'bg-purple-500/30' },
+              { icon: Layers, title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange', iconColor: 'text-orange-400', iconBg: 'bg-orange-500/20', iconHoverBg: 'bg-orange-500/30' }
             ].map((item, index) => (
               <ScrollReveal key={index} direction="up" delay={index * 100}>
                 <GlowingBorder>
-                  <Card className="bg-slate-900/50 border-slate-800 hover:bg-slate-900/80 transition-all duration-300 group hover:-translate-y-2 cursor-pointer">
+                  <Card className="bg-slate-900/60 border-slate-700 hover:bg-slate-900/80 hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer">
                     <CardHeader>
-                      <div className={`w-12 h-12 bg-${item.color}-500/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                        <item.icon className={`w-6 h-6 text-${item.color}-400`} />
+                      <div className={`w-12 h-12 ${item.iconBg} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 group-hover:${item.iconHoverBg} transition-all duration-300 shadow-lg`}>
+                        <item.icon className={`w-6 h-6 ${item.iconColor} drop-shadow-lg`} />
                       </div>
-                      <CardTitle className="text-white group-hover:text-cyan-400 transition-colors">{item.title}</CardTitle>
+                      <CardTitle className="text-white font-semibold group-hover:text-cyan-400 transition-colors">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <CardDescription className="text-slate-300 text-sm leading-relaxed text-readable-sm">
+                      <CardDescription className="text-slate-200 text-sm leading-relaxed text-readable-sm font-medium">
                         {item.desc}
                       </CardDescription>
                     </CardContent>
