@@ -16,40 +16,47 @@ export function CyberButton({
   const variants = {
     primary: `
       relative overflow-hidden
-      bg-gradient-to-r from-cyan-500 to-blue-600
-      hover:from-cyan-400 hover:to-blue-500
+      bg-gradient-to-r from-cyan-600 to-blue-700
+      hover:from-cyan-500 hover:to-blue-600
       text-white
+      font-semibold
       border-0
-      shadow-[0_0_20px_rgba(6,182,212,0.3)]
-      hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]
+      shadow-[0_0_20px_rgba(6,182,212,0.4)]
+      hover:shadow-[0_0_35px_rgba(6,182,212,0.6)]
       transition-all duration-300
       group
       before:absolute before:inset-0
-      before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent
+      before:bg-gradient-to-r before:from-transparent before:via-white/15 before:to-transparent
       before:translate-x-[-100%] before:skew-x-12
       hover:before:translate-x-[200%]
       hover:before:transition-transform hover:before:duration-700
     `,
     secondary: `
       relative overflow-hidden
-      border-slate-700 bg-slate-900/50
-      hover:bg-slate-800
-      hover:border-cyan-500/50
-      hover:shadow-[0_0_15px_rgba(6,182,212,0.3)]
+      border-slate-600 bg-slate-800
+      text-white
+      hover:bg-slate-700
+      hover:border-cyan-500/70
+      hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]
+      hover:text-cyan-50
       transition-all duration-300
       group
     `,
     ghost: `
-      hover:bg-slate-800/50
+      text-slate-300
+      hover:bg-slate-800/70
       hover:text-cyan-400
+      hover:font-medium
       transition-all duration-300
     `,
     outline: `
-      border-slate-700 bg-transparent
-      hover:bg-slate-800
-      hover:border-cyan-500/50
+      border-slate-600 bg-transparent
+      text-slate-200
+      hover:bg-slate-800/70
+      hover:border-cyan-500/70
       hover:text-cyan-400
-      hover:shadow-[0_0_15px_rgba(6,182,212,0.3)]
+      hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]
+      hover:font-medium
       transition-all duration-300
     `
   };
