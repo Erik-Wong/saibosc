@@ -78,7 +78,7 @@ export default function Home() {
           </ScrollReveal>
           
           <ScrollReveal direction="up" delay={200}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
               人工智能重构{' '}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
                 全球大消费
@@ -87,9 +87,9 @@ export default function Home() {
               品牌推广新范式
             </h1>
           </ScrollReveal>
-          
+
           <ScrollReveal direction="up" delay={300}>
-            <p className="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+            <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed text-readable">
               聚焦全球大消费品牌跨国推广痛点，提供标准化SaaS解决方案。
               <br className="hidden sm:block" />
               从品牌信息输入到自动投放，全流程智能化，1天完成推广初始化。
@@ -121,15 +121,15 @@ export default function Home() {
                 { value: 1, suffix: '天', label: '推广初始化' }
               ].map((stat, index) => (
                 <div key={index} className="group">
-                  <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300 tracking-tight">
                     <CounterAnimation end={stat.value} suffix={stat.suffix} />
                   </div>
-                  <div className="text-sm text-slate-400 mt-1">{stat.label}</div>
+                  <div className="text-sm text-slate-300 mt-1 font-medium">{stat.label}</div>
                 </div>
               ))}
             </div>
           </ScrollReveal>
-          
+
           <ScrollIndicator />
         </div>
       </section>
@@ -138,8 +138,8 @@ export default function Home() {
       <section id="advantages" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/30 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">四大维度驱动品牌增长破圈</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">四大维度驱动品牌增长破圈</h2>
+            <p className="text-slate-300 max-w-2xl mx-auto text-readable">传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
           </ScrollReveal>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -159,7 +159,7 @@ export default function Home() {
                       <CardTitle className="text-white group-hover:text-cyan-400 transition-colors">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <CardDescription className="text-slate-400 text-sm leading-relaxed">
+                      <CardDescription className="text-slate-300 text-sm leading-relaxed text-readable-sm">
                         {item.desc}
                       </CardDescription>
                     </CardContent>
@@ -175,8 +175,8 @@ export default function Home() {
       <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">全流程智能化推广支撑</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">全流程智能化推广支撑</h2>
+            <p className="text-slate-300 max-w-2xl mx-auto text-readable">从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案</p>
           </ScrollReveal>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -194,7 +194,7 @@ export default function Home() {
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
-                        <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                        <p className="text-slate-300 text-sm leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
                   </div>
@@ -222,11 +222,11 @@ export default function Home() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="text-center group">
                       <div className="text-2xl font-bold text-cyan-400 group-hover:scale-110 transition-transform duration-300">≤5分钟</div>
-                      <div className="text-xs text-slate-400 mt-1">数据延迟</div>
+                      <div className="text-xs text-slate-300 mt-1">数据延迟</div>
                     </div>
                     <div className="text-center group">
                       <div className="text-2xl font-bold text-cyan-400 group-hover:scale-110 transition-transform duration-300">99.9%</div>
-                      <div className="text-xs text-slate-400 mt-1">系统可用性</div>
+                      <div className="text-xs text-slate-300 mt-1">系统可用性</div>
                     </div>
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">五步开启全球智能推广</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">简单5步，从注册到效果优化，全程智能化引导</p>
+            <p className="text-slate-300 max-w-2xl mx-auto">简单5步，从注册到效果优化，全程智能化引导</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-5 gap-4">
@@ -257,7 +257,7 @@ export default function Home() {
                   <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/50 hover:bg-slate-900 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] transition-all duration-300 h-full cursor-pointer">
                     <div className="text-4xl font-bold text-cyan-500/20 mb-3 group-hover:text-cyan-500/30 transition-colors">{item.step}</div>
                     <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
-                    <p className="text-slate-400 text-sm">{item.desc}</p>
+                    <p className="text-slate-300 text-sm">{item.desc}</p>
                   </div>
                   {index < 4 && (
                     <div className="hidden md:block absolute top-1/2 -right-2 transform -translate-y-1/2 z-10 group-hover:right-0 transition-all duration-300">
@@ -276,7 +276,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">订阅方案</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">适配不同阶段品牌需求，灵活选择</p>
+            <p className="text-slate-300 max-w-2xl mx-auto">适配不同阶段品牌需求，灵活选择</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -284,11 +284,11 @@ export default function Home() {
               <Card className="bg-slate-900/50 border-slate-800 hover:border-slate-600 hover:-translate-y-2 transition-all duration-500">
                 <CardHeader>
                   <CardTitle className="text-2xl text-white">基础版</CardTitle>
-                  <CardDescription className="text-slate-400">初创跨境品牌冷启动</CardDescription>
+                  <CardDescription className="text-slate-300">初创跨境品牌冷启动</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="text-3xl font-bold text-white">
-                    ¥9,999<span className="text-base text-slate-400 font-normal">/月</span>
+                    ¥9,999<span className="text-base text-slate-300 font-normal">/月</span>
                   </div>
                   <ul className="space-y-3">
                     {['基础配置矩阵', 'AI文案/图片生成', '3大核心渠道投放', '基础数据看板', '7×24小时客服支持'].map((feature, i) => (
@@ -313,11 +313,11 @@ export default function Home() {
                   </div>
                   <CardHeader>
                     <CardTitle className="text-2xl text-white">高级版</CardTitle>
-                    <CardDescription className="text-slate-400">成长期品牌多区域扩张</CardDescription>
+                    <CardDescription className="text-slate-300">成长期品牌多区域扩张</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="text-3xl font-bold text-white">
-                      ¥29,999<span className="text-base text-slate-400 font-normal">/月</span>
+                      ¥29,999<span className="text-base text-slate-300 font-normal">/月</span>
                     </div>
                     <ul className="space-y-3">
                       {['全类型内容生成（含视频）', '8大主流渠道投放+达人推荐', 'AI优化报告', '用户分层+私域引流', '1对1专属培训'].map((feature, i) => (
@@ -343,7 +343,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">技术与服务保障</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto">全方位保障，让您的推广无忧</p>
+            <p className="text-slate-300 max-w-2xl mx-auto">全方位保障，让您的推广无忧</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -358,7 +358,7 @@ export default function Home() {
                     <item.icon className="w-8 h-8 text-cyan-400" />
                   </div>
                   <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                  <p className="text-slate-300 text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -374,7 +374,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
                 AI赋能品牌破圈
               </h2>
-              <p className="text-slate-400 mb-8 max-w-2xl mx-auto">
+              <p className="text-slate-300 mb-8 max-w-2xl mx-auto">
                 深耕行业专属AI模型，接入元宇宙虚拟卖场、跨境直播等新兴渠道，
                 搭建全球品牌协同平台，实现跨品牌资源共享
               </p>
@@ -405,7 +405,7 @@ export default function Home() {
                 赛博生成
               </span>
             </div>
-            <div className="text-slate-400 text-sm">
+            <div className="text-slate-300 text-sm">
               © 2026 赛博生成. 人工智能重构全球大消费品牌推广新范式
             </div>
           </div>
