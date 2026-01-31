@@ -21,13 +21,36 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     requirement: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('表单提交:', formData);
-    // 这里可以添加实际的表单提交逻辑
-    alert('感谢您的咨询！我们会尽快与您联系。');
-    onOpenChange(false);
-    setFormData({ name: '', phone: '', company: '', requirement: '' });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/consultations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert('感谢您的咨询！我们会尽快与您联系。');
+        onOpenChange(false);
+        setFormData({ name: '', phone: '', company: '', requirement: '' });
+      } else {
+        alert('提交失败：' + (result.error || '请稍后重试'));
+      }
+    } catch (error) {
+      console.error('提交失败:', error);
+      alert('提交失败，请稍后重试');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputBaseClass = "bg-slate-800/60 border-2 border-slate-700 text-white placeholder:text-slate-500 " +
@@ -125,8 +148,8 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
               />
             </div>
 
-            <CyberButton type="submit" className="w-full mt-6">
-              提交咨询
+            <CyberButton type="submit" className="w-full mt-6" disabled={isSubmitting}>
+              {isSubmitting ? '提交中...' : '提交咨询'}
             </CyberButton>
           </form>
         </div>
