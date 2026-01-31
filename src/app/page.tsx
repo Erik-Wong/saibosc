@@ -49,7 +49,7 @@ export default function Home() {
                 alt="赛博生成"
                 width={40}
                 height={40}
-                className="w-10 h-10 object-contain group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300"
+                className="w-10 h-10 object-contain group-hover:shadow-theme-accent transition-shadow duration-300"
               />
               <span className="text-xl font-bold bg-gradient-theme-accent bg-clip-text text-transparent">
                 赛博生成
@@ -64,7 +64,7 @@ export default function Home() {
                   style={{ '--tw-gradient-to': 'rgb(var(--theme-accent-from))' } as React.CSSProperties}
                 >
                   {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-theme-accent group-hover:w-full transition-all duration-300" />
                 </a>
               ))}
             </div>
@@ -79,7 +79,7 @@ export default function Home() {
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <ScrollReveal direction="fade" delay={100}>
-            <Badge className="mb-6 bg-cyan-500/10 text-cyan-400 border-cyan-500/20 hover:bg-cyan-500/20 transition-colors cursor-pointer">
+            <Badge className="mb-6 bg-theme-accent/10 text-theme-accent border-theme-accent/20 hover:bg-theme-accent/20 transition-colors cursor-pointer">
               <Sparkles className="w-3.5 h-3.5 mr-2" />
               AI驱动的全球品牌推广平台
             </Badge>
@@ -88,7 +88,7 @@ export default function Home() {
           <ScrollReveal direction="up" delay={200}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
               人工智能重构{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
+              <span className="bg-gradient-theme-accent via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
                 全球大消费
               </span>
               <br />
@@ -152,19 +152,19 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-cyan-400', iconBg: 'bg-cyan-500/20', iconHoverBg: 'bg-cyan-500/30', descColor: '!text-theme-tertiary' },
+              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-theme-accent', iconBg: 'bg-theme-accent/20', iconHoverBg: 'bg-theme-accent/30', descColor: '!text-theme-tertiary' },
               { icon: TrendingDown, title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green', iconColor: 'text-emerald-400', iconBg: 'bg-emerald-500/20', iconHoverBg: 'bg-emerald-500/30', descColor: '!text-theme-tertiary' },
               { icon: Target, title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple', iconColor: 'text-purple-400', iconBg: 'bg-purple-500/20', iconHoverBg: 'bg-purple-500/30', descColor: '!text-theme-tertiary' },
               { icon: Layers, title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange', iconColor: 'text-orange-400', iconBg: 'bg-orange-500/20', iconHoverBg: 'bg-orange-500/30', descColor: '!text-theme-tertiary' }
             ].map((item, index) => (
               <ScrollReveal key={index} direction="up" delay={index * 100}>
                 <GlowingBorder>
-                  <Card className="bg-theme-card/60 border-theme-card-border hover:bg-theme-card/80 hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer">
+                  <Card className="bg-theme-card/60 border-theme-card-border hover:bg-theme-card/80 hover:border-theme-accent-from/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer">
                     <CardHeader>
                       <div className={`w-12 h-12 ${item.iconBg} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 group-hover:${item.iconHoverBg} transition-all duration-300 shadow-lg`}>
                         <item.icon className={`w-6 h-6 ${item.iconColor} drop-shadow-lg`} />
                       </div>
-                      <CardTitle className="text-white font-semibold group-hover:text-cyan-400 transition-colors">{item.title}</CardTitle>
+                      <CardTitle className="text-white font-semibold group-hover:text-theme-accent transition-colors">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <CardDescription className={`${item.descColor || 'text-theme-secondary'} text-sm leading-relaxed text-readable-sm font-medium`}>
@@ -195,13 +195,13 @@ export default function Home() {
                 { icon: BarChart3, title: '数据洞察矩阵', desc: '全渠道数据看板，实时展示"曝光-互动-转化"三级指标，数据延迟≤5分钟', delay: 200 }
               ].map((item, index) => (
                 <ScrollReveal key={index} direction="left" delay={item.delay}>
-                  <div className="bg-theme-card/50 border border-theme-card-border rounded-xl p-6 hover:border-cyan-500/50 hover:bg-theme-card/80 hover:-translate-x-2 transition-all duration-300 group cursor-pointer">
+                  <div className="bg-theme-card/50 border border-theme-card-border rounded-xl p-6 hover:border-theme-accent-from/50 hover:bg-theme-card/80 hover:-translate-x-2 transition-all duration-300 group cursor-pointer">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                        <item.icon className="w-5 h-5 text-cyan-400" />
+                      <div className="w-10 h-10 bg-theme-accent/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                        <item.icon className="w-5 h-5 text-theme-accent" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
+                        <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-theme-accent transition-colors">{item.title}</h3>
                         <p className="text-theme-tertiary text-sm leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
@@ -211,7 +211,7 @@ export default function Home() {
             </div>
 
             <ScrollReveal direction="right" delay={300}>
-              <div className="bg-gradient-to-br from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-2xl p-8 flex flex-col justify-center hover:shadow-[0_0_40px_rgba(6,182,212,0.2)] transition-shadow duration-500">
+              <div className="bg-gradient-theme-accent/10-br border border-theme-accent-from/20 rounded-2xl p-8 flex flex-col justify-center hover:shadow-theme-accent-lg transition-shadow duration-500">
                 <h3 className="text-2xl font-bold text-white mb-6">核心技术亮点</h3>
                 <div className="space-y-4">
                   {[
@@ -221,7 +221,7 @@ export default function Home() {
                     '数据可用性99.9%，故障恢复≤2小时'
                   ].map((feature, i) => (
                     <div key={i} className="flex items-center gap-3 group">
-                      <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 group-hover:scale-125 transition-transform duration-300" />
+                      <CheckCircle2 className="w-5 h-5 text-theme-accent flex-shrink-0 group-hover:scale-125 transition-transform duration-300" />
                       <span className="text-theme-tertiary group-hover:text-white transition-colors">{feature}</span>
                     </div>
                   ))}
@@ -229,11 +229,11 @@ export default function Home() {
                 <div className="mt-8 pt-6 border-t border-theme-card-border">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="text-center group">
-                      <div className="text-2xl font-bold text-cyan-400 group-hover:scale-110 transition-transform duration-300">≤5分钟</div>
+                      <div className="text-2xl font-bold text-theme-accent group-hover:scale-110 transition-transform duration-300">≤5分钟</div>
                       <div className="text-xs text-theme-tertiary mt-1">数据延迟</div>
                     </div>
                     <div className="text-center group">
-                      <div className="text-2xl font-bold text-cyan-400 group-hover:scale-110 transition-transform duration-300">99.9%</div>
+                      <div className="text-2xl font-bold text-theme-accent group-hover:scale-110 transition-transform duration-300">99.9%</div>
                       <div className="text-xs text-theme-tertiary mt-1">系统可用性</div>
                     </div>
                   </div>
@@ -262,9 +262,9 @@ export default function Home() {
             ].map((item, index) => (
               <ScrollReveal key={index} direction="up" delay={index * 100}>
                 <div className="relative group">
-                  <div className="bg-theme-card/80 border border-theme-card-border rounded-xl p-6 hover:border-cyan-500/50 hover:bg-slate-900 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] transition-all duration-300 h-full cursor-pointer">
-                    <div className="text-4xl font-bold text-cyan-500/20 mb-3 group-hover:text-cyan-500/30 transition-colors">{item.step}</div>
-                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
+                  <div className="bg-theme-card/80 border border-theme-card-border rounded-xl p-6 hover:border-theme-accent-from/50 hover:bg-theme-card hover:-translate-y-2 hover:shadow-theme-accent-move transition-all duration-300 h-full cursor-pointer">
+                    <div className="text-4xl font-bold text-theme-accent/20 mb-3 group-hover:text-theme-accent/30 transition-colors">{item.step}</div>
+                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-theme-accent transition-colors">{item.title}</h3>
                     <p className="text-theme-tertiary text-sm">{item.desc}</p>
                   </div>
                   {index < 4 && (
@@ -301,7 +301,7 @@ export default function Home() {
                   <ul className="space-y-3">
                     {['基础配置矩阵', 'AI文案/图片生成', '3大核心渠道投放', '基础数据看板', '7×24小时客服支持'].map((feature, i) => (
                       <li key={i} className="flex items-center gap-2 text-sm text-theme-secondary">
-                        <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-theme-accent flex-shrink-0" />
                         {feature}
                       </li>
                     ))}
@@ -315,7 +315,7 @@ export default function Home() {
 
             <ScrollReveal direction="right" delay={300}>
               <GlowingBorder>
-                <Card className="bg-gradient-to-br from-cyan-950/50 to-blue-950/50 border-2 border-cyan-500/40 relative hover:-translate-y-2 hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] transition-all duration-500">
+                <Card className="bg-gradient-theme-dark border-2 border-theme-accent-from/40 relative hover:-translate-y-2 hover:shadow-theme-accent-xl transition-all duration-500">
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                     <Badge className="bg-gradient-theme-accent text-white font-semibold">推荐</Badge>
                   </div>
@@ -330,7 +330,7 @@ export default function Home() {
                     <ul className="space-y-3">
                       {['全类型内容生成（含视频）', '8大主流渠道投放+达人推荐', 'AI优化报告', '用户分层+私域引流', '1对1专属培训'].map((feature, i) => (
                         <li key={i} className="flex items-center gap-2 text-sm text-theme-secondary">
-                          <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-theme-accent flex-shrink-0" />
                           {feature}
                         </li>
                       ))}
@@ -348,7 +348,7 @@ export default function Home() {
               <CyberButton
                 variant="primary"
                 onClick={() => setConsultDialogOpen(true)}
-                className="w-14 h-14 rounded-full p-0 shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
+                className="w-14 h-14 rounded-full p-0 shadow-theme-accent-lg hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
               >
                 <MessageCircle className="w-6 h-6" />
               </CyberButton>
@@ -373,10 +373,10 @@ export default function Home() {
             ].map((item, index) => (
               <ScrollReveal key={index} direction="up" delay={item.delay}>
                 <div className="text-center group hover:-translate-y-2 transition-transform duration-300">
-                  <div className="w-16 h-16 bg-cyan-500/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                    <item.icon className="w-8 h-8 text-cyan-400" />
+                  <div className="w-16 h-16 bg-theme-accent/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                    <item.icon className="w-8 h-8 text-theme-accent" />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
+                  <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-theme-accent transition-colors">{item.title}</h3>
                   <p className="text-theme-tertiary text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </ScrollReveal>
@@ -389,7 +389,7 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-4xl mx-auto text-center">
           <ScrollReveal direction="up">
-            <div className="bg-gradient-to-r from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-2xl p-12 hover:shadow-[0_0_60px_rgba(6,182,212,0.3)] transition-shadow duration-500">
+            <div className="bg-gradient-theme-accent/10 border border-theme-accent-from/20 rounded-2xl p-12 hover:shadow-theme-accent-2xl transition-shadow duration-500">
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
                 AI赋能品牌破圈
               </h2>
@@ -418,7 +418,7 @@ export default function Home() {
                 alt="赛博生成"
                 width={40}
                 height={40}
-                className="w-10 h-10 object-contain group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300"
+                className="w-10 h-10 object-contain group-hover:shadow-theme-accent transition-shadow duration-300"
               />
               <span className="text-xl font-bold bg-gradient-theme-accent bg-clip-text text-transparent">
                 赛博生成

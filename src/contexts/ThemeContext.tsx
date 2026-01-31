@@ -64,6 +64,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return <div className="min-h-screen bg-slate-950"></div>;
   }
 
+  // 设置data-theme属性
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', themeKey);
+  }, [themeKey]);
+
   return (
     <ThemeContext.Provider
       value={{
@@ -85,17 +90,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-
-function ThemeContent({ children }: { children: ReactNode }) {
-  const { theme, themeKey } = useTheme();
-
-  useEffect(() => {
-    // 设置data-theme属性，用于CSS选择器和CSS变量
-    document.documentElement.setAttribute('data-theme', themeKey);
-  }, [theme, themeKey]);
-
-  return <>{children}</>;
 }
 
 export function useTheme() {

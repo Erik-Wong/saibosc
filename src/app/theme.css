@@ -229,3 +229,110 @@
   background: linear-gradient(to bottom right, rgba(var(--theme-accent-from), 0.1), rgba(var(--theme-accent-to), 0.1));
 }
 
+/* 主题阴影 */
+.shadow-theme-accent {
+  box-shadow: 0 0 20px rgba(var(--theme-accent-from), 0.5);
+}
+
+.shadow-theme-accent-lg {
+  box-shadow: 0 0 40px rgba(var(--theme-accent-from), 0.2);
+}
+
+.shadow-theme-accent-xl {
+  box-shadow: 0 0 50px rgba(var(--theme-accent-from), 0.3);
+}
+
+.shadow-theme-accent-2xl {
+  box-shadow: 0 0 60px rgba(var(--theme-accent-from), 0.3);
+}
+
+.shadow-theme-accent-sm {
+  box-shadow: 0 0 10px rgba(var(--theme-accent-from), 0.5);
+}
+
+/* 主题悬停阴影 */
+.hover\:shadow-theme-accent:hover {
+  box-shadow: 0 0 20px rgba(var(--theme-accent-from), 0.5);
+}
+
+.hover\:shadow-theme-accent-lg:hover {
+  box-shadow: 0 0 40px rgba(var(--theme-accent-from), 0.2);
+}
+
+.hover\:shadow-theme-accent-xl:hover {
+  box-shadow: 0 0 50px rgba(var(--theme-accent-from), 0.3);
+}
+
+.hover\:shadow-theme-accent-2xl:hover {
+  box-shadow: 0 0 60px rgba(var(--theme-accent-from), 0.3);
+}
+
+/* 组合阴影（带位移） */
+.shadow-theme-accent-move {
+  box-shadow: 0 10px 40px rgba(var(--theme-accent-from), 0.2);
+}
+
+/* 主题强调色 */
+.text-theme-accent {
+  color: rgb(var(--theme-accent-from));
+}
+
+.bg-theme-accent {
+  background-color: rgb(var(--theme-accent-from));
+}
+
+.border-theme-accent {
+  border-color: rgb(var(--theme-accent-from));
+}
+
+/* 主题强调色透明度变体 */
+.bg-theme-accent\/10 {
+  background-color: rgba(var(--theme-accent-from), 0.1);
+}
+
+.bg-theme-accent\/20 {
+  background-color: rgba(var(--theme-accent-from), 0.2);
+}
+
+.bg-theme-accent\/30 {
+  background-color: rgba(var(--theme-accent-from), 0.3);
+}
+
+.border-theme-accent\/20 {
+  border-color: rgba(var(--theme-accent-from), 0.2);
+}
+
+.border-theme-accent\/50 {
+  border-color: rgba(var(--theme-accent-from), 0.5);
+}
+
+.text-theme-accent\/20 {
+  color: rgba(var(--theme-accent-from), 0.2);
+}
+
+.text-theme-accent\/30 {
+  color: rgba(var(--theme-accent-from), 0.3);
+}
+
+/* 主题强调色悬停效果 */
+.hover\:text-theme-accent:hover {
+  color: rgb(var(--theme-accent-from));
+}
+
+.hover\:bg-theme-accent:hover {
+  background-color: rgb(var(--theme-accent-from));
+}
+
+.hover\:border-theme-accent\/50:hover {
+  border-color: rgba(var(--theme-accent-from), 0.5);
+}
+
+.hover\:text-theme-accent\/30:hover {
+  color: rgba(var(--theme-accent-from), 0.3);
+}
+
+/* 主题深色渐变背景 */
+.bg-gradient-theme-dark {
+  background: linear-gradient(to bottom right, rgba(var(--theme-background), 0.5), rgba(var(--theme-card), 0.5));
+}
+
