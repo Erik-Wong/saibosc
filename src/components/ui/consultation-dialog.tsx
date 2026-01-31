@@ -53,13 +53,13 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     }
   };
 
-  const inputBaseClass = "bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 " +
-    "transition-all duration-300 focus:border-cyan-500 focus:bg-slate-900/95 " +
+  const inputBaseClass = "bg-slate-100 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-500 " +
+    "transition-all duration-300 focus:border-cyan-500 focus:bg-white dark:focus:bg-slate-900/95 " +
     "focus:shadow-[0_0_25px_rgba(6,182,212,0.4)] focus:ring-0";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-slate-900 border-slate-700 text-white max-w-md p-0 overflow-hidden">
+      <DialogContent className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white max-w-md p-0 overflow-hidden">
         <div className="relative">
           {/* 装饰性背景 */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600" />
@@ -69,25 +69,25 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
           {/* 关闭按钮 */}
           <button
             onClick={() => onOpenChange(false)}
-            className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700/80 hover:scale-110 transition-all duration-300 z-50"
+            className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-300 dark:hover:bg-slate-700/80 hover:scale-110 transition-all duration-300 z-50"
           >
             <X className="w-5 h-5" />
           </button>
 
           <DialogHeader className="p-6 pb-2 pr-12">
-            <DialogTitle className="text-2xl font-bold text-white">
+            <DialogTitle className="text-2xl font-bold text-slate-900 dark:text-white">
               咨询服务
             </DialogTitle>
-            <DialogDescription className="text-slate-300 mt-2">
+            <DialogDescription className="text-slate-600 dark:text-slate-300 mt-2">
               填写您的需求，我们将为您提供专业的推广方案
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="p-6 pt-4 space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name" className="text-slate-200 font-medium flex items-center gap-2">
-                <User className="w-4 h-4 text-cyan-400" />
-                姓名 <span className="text-red-400">*</span>
+              <Label htmlFor="name" className="text-slate-700 dark:text-slate-200 font-medium flex items-center gap-2">
+                <User className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
+                姓名 <span className="text-red-500 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="name"
@@ -101,9 +101,9 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone" className="text-slate-200 font-medium flex items-center gap-2">
-                <Phone className="w-4 h-4 text-cyan-400" />
-                电话 <span className="text-red-400">*</span>
+              <Label htmlFor="phone" className="text-slate-700 dark:text-slate-200 font-medium flex items-center gap-2">
+                <Phone className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
+                电话 <span className="text-red-500 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="phone"
@@ -117,9 +117,9 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="company" className="text-slate-200 font-medium flex items-center gap-2">
-                <Building className="w-4 h-4 text-cyan-400" />
-                公司名称 <span className="text-red-400">*</span>
+              <Label htmlFor="company" className="text-slate-700 dark:text-slate-200 font-medium flex items-center gap-2">
+                <Building className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
+                公司名称 <span className="text-red-500 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="company"
@@ -133,9 +133,9 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="requirement" className="text-slate-200 font-medium flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-cyan-400" />
-                简述需求 <span className="text-red-400">*</span>
+              <Label htmlFor="requirement" className="text-slate-700 dark:text-slate-200 font-medium flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
+                简述需求 <span className="text-red-500 dark:text-red-400">*</span>
               </Label>
               <Textarea
                 id="requirement"
