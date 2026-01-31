@@ -8,6 +8,9 @@ import { CyberButton } from '@/components/ui/cyber-button';
 import { CyberBackground, GradientOrbs, ScrollIndicator, GlowingBorder } from '@/components/ui/cyber-background';
 import { ScrollReveal, CounterAnimation } from '@/components/ui/scroll-reveal';
 import { ConsultationDialog } from '@/components/ui/consultation-dialog';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { useTheme } from '@/contexts/theme-context';
+import { getThemeStyles } from '@/lib/theme-styles';
 import {
   Zap,
   TrendingDown,
@@ -30,14 +33,23 @@ import {
 
 export default function Home() {
   const [consultDialogOpen, setConsultDialogOpen] = useState(false);
+  const { theme } = useTheme();
+  const themeStyles = getThemeStyles(theme);
+
   return (
-    <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden relative">
-      {/* 背景特效 */}
-      <CyberBackground />
-      <GradientOrbs />
+    <div className={`min-h-screen ${themeStyles.bg} ${themeStyles.text} overflow-x-hidden relative`}>
+      {/* 背景特效 - 仅在暗色主题显示 */}
+      {theme === 'dark' && (
+        <>
+          <CyberBackground />
+          <GradientOrbs />
+        </>
+      )}
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800 z-50">
+      <nav className={`fixed top-0 w-full backdrop-blur-md border-b z-50 ${
+        theme === 'dark' ? 'bg-slate-950/80 border-slate-800' : 'bg-white/80 border-slate-200'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-2 group cursor-pointer">
@@ -48,7 +60,7 @@ export default function Home() {
                 height={40}
                 className="w-10 h-10 object-contain group-hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-shadow duration-300"
               />
-              <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <span className={`text-xl font-bold bg-gradient-to-r ${themeStyles.gradientStart} ${themeStyles.gradientEnd} bg-clip-text text-transparent`}>
                 赛博生成
               </span>
             </div>
@@ -57,16 +69,19 @@ export default function Home() {
                 <a
                   key={item}
                   href={`#${['features', 'advantages', 'workflow', 'pricing'][index]}`}
-                  className="text-sm text-slate-300 hover:text-cyan-400 transition-all duration-300 hover:scale-105 relative group"
+                  className={`text-sm ${themeStyles.textSecondary} hover:text-cyan-600 transition-all duration-300 hover:scale-105 relative group`}
                 >
                   {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-600 group-hover:w-full transition-all duration-300" />
                 </a>
               ))}
             </div>
-            <CyberButton variant="primary" size="sm" className="h-9 px-6">
-              立即开始
-            </CyberButton>
+            <div className="flex items-center gap-4">
+              <ThemeToggle />
+              <CyberButton variant="primary" size="sm" className="h-9 px-6">
+                立即开始
+              </CyberButton>
+            </div>
           </div>
         </div>
       </nav>
@@ -80,11 +95,11 @@ export default function Home() {
               AI驱动的全球品牌推广平台
             </Badge>
           </ScrollReveal>
-          
+
           <ScrollReveal direction="up" delay={200}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
               人工智能重构{' '}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
+              <span className={`bg-gradient-to-r ${themeStyles.gradientStart} via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient`}>
                 全球大消费
               </span>
               <br />
@@ -93,13 +108,13 @@ export default function Home() {
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={300}>
-            <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed text-readable">
+            <p className={`text-lg sm:text-xl ${themeStyles.textSecondary} max-w-3xl mx-auto mb-10 leading-relaxed text-readable`}>
               聚焦全球大消费品牌跨国推广痛点，提供标准化SaaS解决方案。
               <br className="hidden sm:block" />
               从品牌信息输入到自动投放，全流程智能化，1天完成推广初始化。
             </p>
           </ScrollReveal>
-          
+
           <ScrollReveal direction="up" delay={400}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <GlowingBorder>
@@ -114,9 +129,9 @@ export default function Home() {
               </CyberButton>
             </div>
           </ScrollReveal>
-          
+
           {/* Stats */}
-          <ScrollReveal direction="up" delay={500} className="mt-20 pt-10 border-t border-slate-800">
+          <ScrollReveal direction="up" delay={500} className={`mt-20 pt-10 border-t ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
                 { value: 85, suffix: '%', label: '关键词覆盖率' },
@@ -125,10 +140,10 @@ export default function Home() {
                 { value: 1, suffix: '天', label: '推广初始化' }
               ].map((stat, index) => (
                 <div key={index} className="group">
-                  <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300 tracking-tight">
+                  <div className={`text-3xl font-bold bg-gradient-to-r ${themeStyles.gradientStart} ${themeStyles.gradientEnd} bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300 tracking-tight`}>
                     <CounterAnimation end={stat.value} suffix={stat.suffix} />
                   </div>
-                  <div className="text-sm text-slate-300 mt-1 font-medium">{stat.label}</div>
+                  <div className={`text-sm ${themeStyles.textSecondary} mt-1 font-medium`}>{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -139,11 +154,13 @@ export default function Home() {
       </section>
 
       {/* Core Advantages */}
-      <section id="advantages" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/30 relative">
+      <section id="advantages" className={`py-20 px-4 sm:px-6 lg:px-8 relative ${
+        theme === 'dark' ? 'bg-slate-900/30' : 'bg-slate-100/50'
+      }`}>
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">四大维度驱动品牌增长破圈</h2>
-            <p className="text-slate-200 max-w-2xl mx-auto font-medium text-readable">传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium text-readable`}>传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -155,15 +172,15 @@ export default function Home() {
             ].map((item, index) => (
               <ScrollReveal key={index} direction="up" delay={index * 100}>
                 <GlowingBorder>
-                  <Card className="bg-slate-900/60 border-slate-700 hover:bg-slate-900/80 hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer">
+                  <Card className={`${themeStyles.cardBg} ${themeStyles.cardBorder} hover:${themeStyles.cardHoverBg} hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer`}>
                     <CardHeader>
                       <div className={`w-12 h-12 ${item.iconBg} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 group-hover:${item.iconHoverBg} transition-all duration-300 shadow-lg`}>
                         <item.icon className={`w-6 h-6 ${item.iconColor} drop-shadow-lg`} />
                       </div>
-                      <CardTitle className="text-white font-semibold group-hover:text-cyan-400 transition-colors">{item.title}</CardTitle>
+                      <CardTitle className={`font-semibold group-hover:text-cyan-600 transition-colors`}>{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <CardDescription className={`${item.descColor || 'text-slate-200'} text-sm leading-relaxed text-readable-sm font-medium`}>
+                      <CardDescription className={`${item.descColor || themeStyles.textSecondary} text-sm leading-relaxed text-readable-sm font-medium`}>
                         {item.desc}
                       </CardDescription>
                     </CardContent>
@@ -180,7 +197,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">全流程智能化推广支撑</h2>
-            <p className="text-slate-300 max-w-2xl mx-auto text-readable">从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案</p>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto text-readable`}>从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案</p>
           </ScrollReveal>
 
           <div className="grid lg:grid-cols-2 gap-8">

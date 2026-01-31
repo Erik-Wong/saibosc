@@ -10,6 +10,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { useTheme } from '@/contexts/theme-context';
 import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings } from 'lucide-react';
 
 interface Consultation {
@@ -57,6 +59,7 @@ const sectionLabels = {
 };
 
 export default function AdminPage() {
+  const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState('consultations');
 
   // 咨询数据状态
@@ -295,14 +298,16 @@ export default function AdminPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* 标题 */}
-        <div className="mb-8">
+        <div className="mb-8 flex justify-between items-center">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
               <Settings className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-white">管理平台</h1>
           </div>
-          <p className="text-white font-medium opacity-90">查看和管理咨询记录、网站内容</p>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+          </div>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">

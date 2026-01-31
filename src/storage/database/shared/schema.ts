@@ -65,6 +65,26 @@ export const websiteSections = pgTable(
   })
 );
 
+// 网站主题设置表
+export const themeSettings = pgTable(
+  "theme_settings",
+  {
+    id: varchar("id", { length: 36 })
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    key: varchar("key", { length: 50 }).notNull().unique(), // 设置键：theme
+    value: text("value").notNull(), // 设置值：dark, light
+    description: text("description"), // 设置描述
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }),
+  },
+  (table) => ({
+    keyIdx: index("theme_settings_key_idx").on(table.key),
+  })
+);
+
 // 使用 createSchemaFactory 配置 date coercion
 const { createInsertSchema: createCoercedInsertSchema } = createSchemaFactory({
   coerce: { date: true },
@@ -113,6 +133,24 @@ export const updateWebsiteSectionSchema = createCoercedInsertSchema(
   })
   .partial();
 
+// Zod schemas for validation - 主题设置
+export const insertThemeSettingSchema = createCoercedInsertSchema(
+  themeSettings
+).pick({
+  key: true,
+  value: true,
+  description: true,
+});
+
+export const updateThemeSettingSchema = createCoercedInsertSchema(
+  themeSettings
+)
+  .pick({
+    value: true,
+    description: true,
+  })
+  .partial();
+
 // TypeScript types
 export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
@@ -121,3 +159,7 @@ export type UpdateConsultation = z.infer<typeof updateConsultationSchema>;
 export type WebsiteSection = typeof websiteSections.$inferSelect;
 export type InsertWebsiteSection = z.infer<typeof insertWebsiteSectionSchema>;
 export type UpdateWebsiteSection = z.infer<typeof updateWebsiteSectionSchema>;
+
+export type ThemeSetting = typeof themeSettings.$inferSelect;
+export type InsertThemeSetting = z.infer<typeof insertThemeSettingSchema>;
+export type UpdateThemeSetting = z.infer<typeof updateThemeSettingSchema>;
