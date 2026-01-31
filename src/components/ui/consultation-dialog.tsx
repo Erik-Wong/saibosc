@@ -30,9 +30,9 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     setFormData({ name: '', phone: '', company: '', requirement: '' });
   };
 
-  const inputBaseClass = "bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-500 " +
+  const inputBaseClass = "bg-slate-800/60 border-2 border-slate-700 text-white placeholder:text-slate-500 " +
     "transition-all duration-300 focus:border-cyan-500 focus:bg-slate-800/80 " +
-    "focus:shadow-[0_0_20px_rgba(6,182,212,0.3)] focus:ring-2 focus:ring-cyan-500/20";
+    "focus:shadow-[0_0_25px_rgba(6,182,212,0.4)] focus:ring-0";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -46,12 +46,12 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
           {/* 关闭按钮 */}
           <button
             onClick={() => onOpenChange(false)}
-            className="absolute top-4 right-4 text-slate-400 hover:text-white hover:scale-110 transition-all duration-300 z-10"
+            className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700/80 hover:scale-110 transition-all duration-300 z-50"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <DialogHeader className="p-6 pb-2">
+          <DialogHeader className="p-6 pb-2 pr-12">
             <DialogTitle className="text-2xl font-bold text-white">
               咨询服务
             </DialogTitle>
