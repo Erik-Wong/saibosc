@@ -8,7 +8,6 @@ import { CyberButton } from '@/components/ui/cyber-button';
 import { CyberBackground, GradientOrbs, ScrollIndicator, GlowingBorder } from '@/components/ui/cyber-background';
 import { ScrollReveal, CounterAnimation } from '@/components/ui/scroll-reveal';
 import { ConsultationDialog } from '@/components/ui/consultation-dialog';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useTheme } from '@/contexts/theme-context';
 import { getThemeStyles } from '@/lib/theme-styles';
 import {
@@ -77,7 +76,6 @@ export default function Home() {
               ))}
             </div>
             <div className="flex items-center gap-4">
-              <ThemeToggle />
               <CyberButton variant="primary" size="sm" className="h-9 px-6">
                 立即开始
               </CyberButton>

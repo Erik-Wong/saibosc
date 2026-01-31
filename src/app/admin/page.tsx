@@ -10,8 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { useTheme } from '@/contexts/theme-context';
+import { AdminThemeToggle } from '@/components/ui/admin-theme-toggle';
 import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings } from 'lucide-react';
 
 interface Consultation {
@@ -59,7 +58,6 @@ const sectionLabels = {
 };
 
 export default function AdminPage() {
-  const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState('consultations');
 
   // 咨询数据状态
@@ -306,7 +304,7 @@ export default function AdminPage() {
             <h1 className="text-3xl font-bold text-white">管理平台</h1>
           </div>
           <div className="flex items-center gap-4">
-            <ThemeToggle />
+            <AdminThemeToggle />
           </div>
         </div>
 
