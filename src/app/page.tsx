@@ -340,17 +340,15 @@ export default function Home() {
             </ScrollReveal>
 
             {/* 浮动咨询按钮 */}
-            <ScrollReveal direction="up" delay={400}>
-              <div className="hidden lg:block absolute -right-20 top-1/2 transform -translate-y-1/2">
-                <CyberButton
-                  variant="primary"
-                  onClick={() => setConsultDialogOpen(true)}
-                  className="w-14 h-14 rounded-full p-0 shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
-                >
-                  <MessageCircle className="w-6 h-6" />
-                </CyberButton>
-              </div>
-            </ScrollReveal>
+            <div className="fixed bottom-8 right-8 z-50">
+              <CyberButton
+                variant="primary"
+                onClick={() => setConsultDialogOpen(true)}
+                className="w-14 h-14 rounded-full p-0 shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
+              >
+                <MessageCircle className="w-6 h-6" />
+              </CyberButton>
+            </div>
           </div>
         </div>
       </section>
