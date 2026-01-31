@@ -53,8 +53,8 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     }
   };
 
-  const inputBaseClass = "bg-slate-800/60 border-2 border-slate-700 text-white placeholder:text-slate-500 " +
-    "transition-all duration-300 focus:border-cyan-500 focus:bg-slate-800/80 " +
+  const inputBaseClass = "bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 " +
+    "transition-all duration-300 focus:border-cyan-500 focus:bg-slate-900/95 " +
     "focus:shadow-[0_0_25px_rgba(6,182,212,0.4)] focus:ring-0";
 
   return (

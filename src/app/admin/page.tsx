@@ -300,23 +300,23 @@ export default function AdminPage() {
             <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
               <Settings className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-3xl font-bold">管理平台</h1>
+            <h1 className="text-3xl font-bold text-white">管理平台</h1>
           </div>
-          <p className="text-slate-300 font-medium">查看和管理咨询记录、网站内容</p>
+          <p className="text-slate-200 font-medium">查看和管理咨询记录、网站内容</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-slate-900/80 border-2 border-slate-700 p-1">
+          <TabsList className="bg-slate-900/90 border-2 border-slate-700 p-1">
             <TabsTrigger
               value="consultations"
-              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+              className="!text-slate-300 hover:!text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300 !font-medium"
             >
               <Edit className="w-4 h-4 mr-2" />
               咨询管理
             </TabsTrigger>
             <TabsTrigger
               value="content"
-              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+              className="!text-slate-300 hover:!text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300 !font-medium"
             >
               <Settings className="w-4 h-4 mr-2" />
               内容管理
@@ -327,17 +327,17 @@ export default function AdminPage() {
           <TabsContent value="consultations" className="space-y-6">
             {/* 统计卡片 */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-slate-900/80 border-2 border-slate-700 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-slate-900/90 border-2 border-slate-700 hover:border-cyan-500/60 transition-all duration-300 hover:-translate-y-1">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm text-slate-300 font-semibold">总咨询数</CardTitle>
+                  <CardTitle className="text-sm text-slate-200 font-semibold">总咨询数</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-4xl font-bold text-white">{statistics.total}</div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 border-2 border-yellow-500/40 hover:border-yellow-500/60 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-gradient-to-br from-yellow-500/25 to-yellow-600/15 border-2 border-yellow-500/50 hover:border-yellow-500/70 transition-all duration-300 hover:-translate-y-1">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm text-yellow-200 font-semibold flex items-center gap-2">
+                  <CardTitle className="text-sm text-yellow-100 font-semibold flex items-center gap-2">
                     <Clock className="w-4 h-4" /> 待处理
                   </CardTitle>
                 </CardHeader>
@@ -345,17 +345,17 @@ export default function AdminPage() {
                   <div className="text-4xl font-bold text-yellow-400">{statistics.pending}</div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border-2 border-blue-500/40 hover:border-blue-500/60 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-gradient-to-br from-blue-500/25 to-blue-600/15 border-2 border-blue-500/50 hover:border-blue-500/70 transition-all duration-300 hover:-translate-y-1">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm text-blue-200 font-semibold">处理中</CardTitle>
+                  <CardTitle className="text-sm text-blue-100 font-semibold">处理中</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-4xl font-bold text-blue-400">{statistics.processing}</div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-green-500/20 to-green-600/10 border-2 border-green-500/40 hover:border-green-500/60 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-gradient-to-br from-green-500/25 to-green-600/15 border-2 border-green-500/50 hover:border-green-500/70 transition-all duration-300 hover:-translate-y-1">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm text-green-200 font-semibold flex items-center gap-2">
+                  <CardTitle className="text-sm text-green-100 font-semibold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" /> 已完成
                   </CardTitle>
                 </CardHeader>
@@ -366,7 +366,7 @@ export default function AdminPage() {
             </div>
 
             {/* 筛选和搜索 */}
-            <Card className="bg-slate-900/80 border-2 border-slate-700">
+            <Card className="bg-slate-900/90 border-2 border-slate-700">
               <CardContent className="pt-6">
                 <div className="flex flex-col md:flex-row gap-4">
                   <div className="flex-1">
@@ -376,7 +376,7 @@ export default function AdminPage() {
                         placeholder="搜索姓名、公司或需求..."
                         value={filters.keyword}
                         onChange={(e) => setFilters({ ...filters, keyword: e.target.value })}
-                        className="bg-slate-800/80 border-2 border-slate-700 pl-10 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                        className="bg-slate-900 border-2 border-slate-700 pl-10 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
                         onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
                       />
                     </div>
@@ -386,7 +386,7 @@ export default function AdminPage() {
                       value={filters.status || "all"}
                       onValueChange={(value) => setFilters({ ...filters, status: value === "all" ? "" : value })}
                     >
-                      <SelectTrigger className="bg-slate-800/80 border-2 border-slate-700 text-white focus:border-cyan-500">
+                      <SelectTrigger className="bg-slate-900 border-2 border-slate-700 text-white focus:border-cyan-500">
                         <SelectValue placeholder="选择状态" />
                       </SelectTrigger>
                       <SelectContent className="bg-slate-900 border-2 border-slate-700">
@@ -402,7 +402,7 @@ export default function AdminPage() {
                       placeholder="搜索电话..."
                       value={filters.phone}
                       onChange={(e) => setFilters({ ...filters, phone: e.target.value })}
-                      className="bg-slate-800/80 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                      className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
                       onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
                     />
                   </div>
@@ -418,7 +418,7 @@ export default function AdminPage() {
             </Card>
 
             {/* 数据列表 */}
-            <Card className="bg-slate-900/80 border-2 border-slate-700">
+            <Card className="bg-slate-900/90 border-2 border-slate-700">
               <CardContent className="pt-6">
                 {loadingConsultations ? (
                   <div className="flex items-center justify-center py-12">
@@ -431,7 +431,7 @@ export default function AdminPage() {
                     {consultations.map((consultation) => (
                       <div
                         key={consultation.id}
-                        className="bg-slate-800/80 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500/60 hover:bg-slate-800/90 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                        className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500/70 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                           <div className="flex-1">
@@ -444,20 +444,20 @@ export default function AdminPage() {
                             <div className="text-sm text-slate-200 space-y-2">
                               <p className="flex items-start gap-2">
                                 <span className="text-slate-400 flex-shrink-0">📞</span>
-                                <span>{consultation.phone}</span>
+                                <span className="text-white">{consultation.phone}</span>
                               </p>
                               <p className="flex items-start gap-2">
                                 <span className="text-slate-400 flex-shrink-0">🏢</span>
-                                <span>{consultation.company}</span>
+                                <span className="text-white">{consultation.company}</span>
                               </p>
                               <p className="flex items-start gap-2">
                                 <span className="text-slate-400 flex-shrink-0">📝</span>
-                                <span>{consultation.requirement}</span>
+                                <span className="text-white">{consultation.requirement}</span>
                               </p>
                               {consultation.remark && (
-                                <p className="mt-3 pt-3 border-t border-slate-700 text-slate-300 flex items-start gap-2">
+                                <p className="mt-3 pt-3 border-t border-slate-700 text-slate-200 flex items-start gap-2">
                                   <span className="text-slate-400 flex-shrink-0">💬</span>
-                                  <span>备注：{consultation.remark}</span>
+                                  <span className="text-white">备注：{consultation.remark}</span>
                                 </p>
                               )}
                             </div>
@@ -502,7 +502,7 @@ export default function AdminPage() {
                       <ChevronLeft className="w-4 h-4 mr-1" />
                       上一页
                     </Button>
-                    <span className="text-slate-300 font-medium px-4">
+                    <span className="text-slate-200 font-medium px-4">
                       第 {page} 页 / 共 {totalPages} 页
                     </span>
                     <Button
@@ -523,7 +523,7 @@ export default function AdminPage() {
 
           {/* 内容管理标签页 */}
           <TabsContent value="content" className="space-y-6">
-            <Card className="bg-slate-900/80 border-2 border-slate-700">
+            <Card className="bg-slate-900/90 border-2 border-slate-700">
               <CardContent className="pt-6">
                 {loadingSections ? (
                   <div className="flex items-center justify-center py-12">
@@ -534,16 +534,16 @@ export default function AdminPage() {
                     {websiteSections.map((section) => (
                       <div
                         key={section.id}
-                        className="bg-slate-800/80 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500/60 hover:bg-slate-800/90 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                        className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500/70 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-3 flex-wrap">
                               <h3 className="text-lg font-semibold text-white">{section.sectionTitle}</h3>
-                              <Badge variant={section.isActive ? "default" : "secondary"} className={section.isActive ? "bg-green-500/30 text-green-300 border-2 border-green-500/50" : "bg-slate-700 text-slate-300 border-2 border-slate-600"}>
+                              <Badge variant={section.isActive ? "default" : "secondary"} className={section.isActive ? "bg-green-500/30 text-green-200 border-2 border-green-500/50" : "bg-slate-800 text-slate-300 border-2 border-slate-700"}>
                                 {section.isActive ? '✓ 启用' : '✗ 禁用'}
                               </Badge>
-                              <Badge variant="outline" className="border-2 border-cyan-500/50 text-cyan-300">
+                              <Badge variant="outline" className="border-2 border-cyan-500/50 text-cyan-200">
                                 {sectionLabels[section.sectionKey as keyof typeof sectionLabels] || section.sectionKey}
                               </Badge>
                             </div>
@@ -579,8 +579,8 @@ export default function AdminPage() {
         <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-md">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600"></div>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold">更新咨询状态</DialogTitle>
-            <DialogDescription className="text-slate-300">
+            <DialogTitle className="text-xl font-bold text-white">更新咨询状态</DialogTitle>
+            <DialogDescription className="text-slate-200">
               更新咨询的处理状态和备注信息
             </DialogDescription>
           </DialogHeader>
@@ -588,7 +588,7 @@ export default function AdminPage() {
             <div className="space-y-2">
               <Label className="text-slate-200 font-medium">状态</Label>
               <Select value={editData.status} onValueChange={(value) => setEditData({ ...editData, status: value })}>
-                <SelectTrigger className="bg-slate-800/80 border-2 border-slate-700 text-white focus:border-cyan-500">
+                <SelectTrigger className="bg-slate-900 border-2 border-slate-700 text-white focus:border-cyan-500">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-slate-900 border-2 border-slate-700">
@@ -605,7 +605,7 @@ export default function AdminPage() {
                 onChange={(e) => setEditData({ ...editData, remark: e.target.value })}
                 placeholder="添加备注信息..."
                 rows={4}
-                className="bg-slate-800/80 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
               />
             </div>
             <div className="flex gap-3 justify-end pt-2">
@@ -633,8 +633,8 @@ export default function AdminPage() {
         <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-4xl max-h-[90vh] overflow-y-auto">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600"></div>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold">编辑网站内容</DialogTitle>
-            <DialogDescription className="text-slate-300">
+            <DialogTitle className="text-xl font-bold text-white">编辑网站内容</DialogTitle>
+            <DialogDescription className="text-slate-200">
               修改板块标题、描述和内容项（JSON 格式）
             </DialogDescription>
           </DialogHeader>
@@ -644,7 +644,7 @@ export default function AdminPage() {
               <Input
                 value={sectionEditData.sectionTitle}
                 onChange={(e) => setSectionEditData({ ...sectionEditData, sectionTitle: e.target.value })}
-                className="bg-slate-800/80 border-2 border-slate-700 text-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                className="bg-slate-900 border-2 border-slate-700 text-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
               />
             </div>
             <div className="space-y-2">
@@ -654,7 +654,7 @@ export default function AdminPage() {
                 onChange={(e) => setSectionEditData({ ...sectionEditData, sectionDescription: e.target.value })}
                 placeholder="板块描述..."
                 rows={3}
-                className="bg-slate-800/80 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
               />
             </div>
             <div className="space-y-2">
@@ -664,9 +664,9 @@ export default function AdminPage() {
                 onChange={(e) => setSectionEditData({ ...sectionEditData, items: e.target.value })}
                 placeholder='[{"title": "示例", "desc": "描述"}]'
                 rows={15}
-                className="bg-slate-800/80 border-2 border-slate-700 text-white placeholder:text-slate-500 font-mono text-sm focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 font-mono text-sm focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
               />
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-slate-300 mt-1">
                 请输入有效的 JSON 数组格式，包含所有内容项的数据结构
               </p>
             </div>
