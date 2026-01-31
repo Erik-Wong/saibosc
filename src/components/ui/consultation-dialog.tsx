@@ -127,7 +127,6 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
             <CyberButton type="submit" className="w-full mt-6">
               提交咨询
-              <Send className="ml-2 w-4 h-4" />
             </CyberButton>
           </form>
         </div>
