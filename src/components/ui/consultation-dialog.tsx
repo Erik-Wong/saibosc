@@ -6,7 +6,7 @@ import { CyberButton } from '@/components/ui/cyber-button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { X, Send } from 'lucide-react';
+import { X, Send, User, Phone, Building, MessageSquare } from 'lucide-react';
 
 interface ConsultationDialogProps {
   open: boolean;
@@ -30,6 +30,10 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     setFormData({ name: '', phone: '', company: '', requirement: '' });
   };
 
+  const inputBaseClass = "bg-slate-800/60 border-slate-700 text-white placeholder:text-slate-500 " +
+    "transition-all duration-300 focus:border-cyan-500 focus:bg-slate-800/80 " +
+    "focus:shadow-[0_0_20px_rgba(6,182,212,0.3)] focus:ring-2 focus:ring-cyan-500/20";
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-slate-900 border-slate-700 text-white max-w-md p-0 overflow-hidden">
@@ -42,7 +46,7 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
           {/* 关闭按钮 */}
           <button
             onClick={() => onOpenChange(false)}
-            className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors z-10"
+            className="absolute top-4 right-4 text-slate-400 hover:text-white hover:scale-110 transition-all duration-300 z-10"
           >
             <X className="w-5 h-5" />
           </button>
@@ -58,7 +62,8 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
           <form onSubmit={handleSubmit} className="p-6 pt-4 space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name" className="text-slate-200 font-medium">
+              <Label htmlFor="name" className="text-slate-200 font-medium flex items-center gap-2">
+                <User className="w-4 h-4 text-cyan-400" />
                 姓名 <span className="text-red-400">*</span>
               </Label>
               <Input
@@ -68,12 +73,13 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 required
-                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+                className={inputBaseClass}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone" className="text-slate-200 font-medium">
+              <Label htmlFor="phone" className="text-slate-200 font-medium flex items-center gap-2">
+                <Phone className="w-4 h-4 text-cyan-400" />
                 电话 <span className="text-red-400">*</span>
               </Label>
               <Input
@@ -83,12 +89,13 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 required
-                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+                className={inputBaseClass}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="company" className="text-slate-200 font-medium">
+              <Label htmlFor="company" className="text-slate-200 font-medium flex items-center gap-2">
+                <Building className="w-4 h-4 text-cyan-400" />
                 公司名称 <span className="text-red-400">*</span>
               </Label>
               <Input
@@ -98,12 +105,13 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 required
-                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+                className={inputBaseClass}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="requirement" className="text-slate-200 font-medium">
+              <Label htmlFor="requirement" className="text-slate-200 font-medium flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-cyan-400" />
                 简述需求 <span className="text-red-400">*</span>
               </Label>
               <Textarea
@@ -113,7 +121,7 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
                 onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
                 required
                 rows={4}
-                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20 resize-none"
+                className={inputBaseClass + " resize-none"}
               />
             </div>
 
