@@ -65,26 +65,6 @@ export const websiteSections = pgTable(
   })
 );
 
-// 主题配置表
-export const themeSettings = pgTable(
-  "theme_settings",
-  {
-    id: varchar("id", { length: 36 })
-      .primaryKey()
-      .default(sql`gen_random_uuid()`),
-    themeKey: varchar("theme_key", { length: 50 }).notNull().default("deep-space"), // 主题key：deep-space, midnight, ocean, twilight, dawn, light
-    isActive: boolean("is_active").notNull().default(true), // 是否启用
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
-      .notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }),
-  },
-  (table) => ({
-    themeKeyIdx: index("theme_settings_theme_key_idx").on(table.themeKey),
-    isActiveIdx: index("theme_settings_is_active_idx").on(table.isActive),
-  })
-);
-
 // 使用 createSchemaFactory 配置 date coercion
 const { createInsertSchema: createCoercedInsertSchema } = createSchemaFactory({
   coerce: { date: true },
@@ -133,23 +113,6 @@ export const updateWebsiteSectionSchema = createCoercedInsertSchema(
   })
   .partial();
 
-// Zod schemas for validation - 主题设置
-export const insertThemeSettingSchema = createCoercedInsertSchema(
-  themeSettings
-).pick({
-  themeKey: true,
-  isActive: true,
-});
-
-export const updateThemeSettingSchema = createCoercedInsertSchema(
-  themeSettings
-)
-  .pick({
-    themeKey: true,
-    isActive: true,
-  })
-  .partial();
-
 // TypeScript types
 export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
@@ -158,7 +121,3 @@ export type UpdateConsultation = z.infer<typeof updateConsultationSchema>;
 export type WebsiteSection = typeof websiteSections.$inferSelect;
 export type InsertWebsiteSection = z.infer<typeof insertWebsiteSectionSchema>;
 export type UpdateWebsiteSection = z.infer<typeof updateWebsiteSectionSchema>;
-
-export type ThemeSetting = typeof themeSettings.$inferSelect;
-export type InsertThemeSetting = z.infer<typeof insertThemeSettingSchema>;
-export type UpdateThemeSetting = z.infer<typeof updateThemeSettingSchema>;
