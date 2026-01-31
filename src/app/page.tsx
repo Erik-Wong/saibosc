@@ -88,7 +88,7 @@ export default function Home() {
           <ScrollReveal direction="up" delay={200}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
               人工智能重构{' '}
-              <span className="bg-gradient-theme-accent via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
+              <span className="bg-gradient-theme-accent bg-clip-text text-transparent animate-gradient">
                 全球大消费
               </span>
               <br />
@@ -152,7 +152,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-theme-accent', iconBg: 'bg-theme-accent/20', iconHoverBg: 'bg-theme-accent/30', descColor: '!text-theme-tertiary' },
+              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-theme-accent-from', iconBg: 'bg-theme-accent/20', iconHoverBg: 'bg-theme-accent/30', descColor: '!text-theme-tertiary' },
               { icon: TrendingDown, title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green', iconColor: 'text-emerald-400', iconBg: 'bg-emerald-500/20', iconHoverBg: 'bg-emerald-500/30', descColor: '!text-theme-tertiary' },
               { icon: Target, title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple', iconColor: 'text-purple-400', iconBg: 'bg-purple-500/20', iconHoverBg: 'bg-purple-500/30', descColor: '!text-theme-tertiary' },
               { icon: Layers, title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange', iconColor: 'text-orange-400', iconBg: 'bg-orange-500/20', iconHoverBg: 'bg-orange-500/30', descColor: '!text-theme-tertiary' }
