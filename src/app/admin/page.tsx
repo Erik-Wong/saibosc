@@ -408,7 +408,7 @@ export default function AdminPage() {
                   </div>
                   <Button
                     onClick={handleSearch}
-                    className="bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 border-0 shadow-lg hover:shadow-xl transition-all"
+                    className="bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 border-0 shadow-lg hover:shadow-xl transition-all !text-white !font-semibold"
                   >
                     <Search className="w-4 h-4 mr-2" />
                     搜索
@@ -470,7 +470,7 @@ export default function AdminPage() {
                               variant="outline"
                               size="sm"
                               onClick={() => openEditModal(consultation)}
-                              className="border-2 border-slate-600 text-white hover:bg-slate-700 hover:border-cyan-500 transition-all"
+                              className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
                             >
                               <Edit className="w-4 h-4" />
                             </Button>
@@ -478,7 +478,7 @@ export default function AdminPage() {
                               variant="outline"
                               size="sm"
                               onClick={() => handleDelete(consultation.id)}
-                              className="border-2 border-red-900/50 text-red-400 hover:bg-red-950/50 hover:border-red-500 transition-all"
+                              className="!bg-red-100 border-2 border-red-300 !text-red-900 hover:!bg-red-200 hover:!border-red-600 hover:!text-red-900 !font-semibold transition-all"
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
@@ -497,7 +497,7 @@ export default function AdminPage() {
                       size="sm"
                       onClick={() => setPage(p => Math.max(1, p - 1))}
                       disabled={page === 1}
-                      className="border-2 border-slate-600 text-white hover:bg-slate-700 hover:border-cyan-500 transition-all"
+                      className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
                     >
                       <ChevronLeft className="w-4 h-4 mr-1" />
                       上一页
@@ -510,7 +510,7 @@ export default function AdminPage() {
                       size="sm"
                       onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                       disabled={page === totalPages}
-                      className="border-2 border-slate-600 text-white hover:bg-slate-700 hover:border-cyan-500 transition-all"
+                      className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
                     >
                       下一页
                       <ChevronRight className="w-4 h-4 ml-1" />
@@ -558,7 +558,7 @@ export default function AdminPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => openSectionModal(section)}
-                            className="border-2 border-slate-600 text-white hover:bg-slate-700 hover:border-cyan-500 transition-all"
+                            className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
                           >
                             <Edit className="w-4 h-4 mr-2" />
                             编辑内容
@@ -612,14 +612,14 @@ export default function AdminPage() {
               <Button
                 variant="outline"
                 onClick={() => setEditModalOpen(false)}
-                className="border-2 border-slate-600 text-white hover:bg-slate-700 hover:border-cyan-500 transition-all"
+                className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
               >
                 取消
               </Button>
               <Button
                 onClick={handleSaveEdit}
                 disabled={updating}
-                className="bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 border-0 shadow-lg transition-all"
+                className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold"
               >
                 {updating ? '保存中...' : '保存'}
               </Button>
@@ -684,14 +684,14 @@ export default function AdminPage() {
               <Button
                 variant="outline"
                 onClick={() => setSectionModalOpen(false)}
-                className="border-2 border-slate-600 text-white hover:bg-slate-700 hover:border-cyan-500 transition-all"
+                className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
               >
                 取消
               </Button>
               <Button
                 onClick={handleSaveSection}
                 disabled={updatingSection}
-                className="bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 border-0 shadow-lg transition-all"
+                className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold"
               >
                 {updatingSection ? '保存中...' : '保存'}
               </Button>
