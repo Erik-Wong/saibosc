@@ -1,0 +1,129 @@
+'use client';
+
+import { useState } from 'react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { CyberButton } from '@/components/ui/cyber-button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { X, Send } from 'lucide-react';
+
+interface ConsultationDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogProps) {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    company: '',
+    requirement: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('表单提交:', formData);
+    // 这里可以添加实际的表单提交逻辑
+    alert('感谢您的咨询！我们会尽快与您联系。');
+    onOpenChange(false);
+    setFormData({ name: '', phone: '', company: '', requirement: '' });
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="bg-slate-900 border-slate-700 text-white max-w-md p-0 overflow-hidden">
+        <div className="relative">
+          {/* 装饰性背景 */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600" />
+          <div className="absolute -top-20 -right-20 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl" />
+
+          {/* 关闭按钮 */}
+          <button
+            onClick={() => onOpenChange(false)}
+            className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors z-10"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <DialogHeader className="p-6 pb-2">
+            <DialogTitle className="text-2xl font-bold text-white">
+              咨询服务
+            </DialogTitle>
+            <DialogDescription className="text-slate-300 mt-2">
+              填写您的需求，我们将为您提供专业的推广方案
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} className="p-6 pt-4 space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name" className="text-slate-200 font-medium">
+                姓名 <span className="text-red-400">*</span>
+              </Label>
+              <Input
+                id="name"
+                type="text"
+                placeholder="请输入您的姓名"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
+                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="phone" className="text-slate-200 font-medium">
+                电话 <span className="text-red-400">*</span>
+              </Label>
+              <Input
+                id="phone"
+                type="tel"
+                placeholder="请输入您的电话号码"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                required
+                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="company" className="text-slate-200 font-medium">
+                公司名称 <span className="text-red-400">*</span>
+              </Label>
+              <Input
+                id="company"
+                type="text"
+                placeholder="请输入您的公司名称"
+                value={formData.company}
+                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                required
+                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="requirement" className="text-slate-200 font-medium">
+                简述需求 <span className="text-red-400">*</span>
+              </Label>
+              <Textarea
+                id="requirement"
+                placeholder="请简要描述您的推广需求..."
+                value={formData.requirement}
+                onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
+                required
+                rows={4}
+                className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20 resize-none"
+              />
+            </div>
+
+            <CyberButton type="submit" className="w-full mt-6">
+              提交咨询
+              <Send className="ml-2 w-4 h-4" />
+            </CyberButton>
+          </form>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

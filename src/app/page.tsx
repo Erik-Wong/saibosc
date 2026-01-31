@@ -1,15 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { CyberBackground, GradientOrbs, ScrollIndicator, GlowingBorder } from '@/components/ui/cyber-background';
 import { ScrollReveal, CounterAnimation } from '@/components/ui/scroll-reveal';
-import { 
-  Zap, 
-  TrendingDown, 
-  Target, 
+import { ConsultationDialog } from '@/components/ui/consultation-dialog';
+import {
+  Zap,
+  TrendingDown,
+  Target,
   Layers,
   Globe,
   Bot,
@@ -22,10 +24,12 @@ import {
   Network,
   Shield,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  MessageCircle
 } from 'lucide-react';
 
 export default function Home() {
+  const [consultDialogOpen, setConsultDialogOpen] = useState(false);
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden relative">
       {/* 背景特效 */}
@@ -279,7 +283,7 @@ export default function Home() {
             <p className="text-slate-200 max-w-2xl mx-auto font-medium">适配不同阶段品牌需求，灵活选择</p>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto relative">
             <ScrollReveal direction="left" delay={200}>
               <Card className="bg-slate-900/60 border-slate-700 hover:border-slate-600 hover:-translate-y-2 transition-all duration-500">
                 <CardHeader>
@@ -333,6 +337,19 @@ export default function Home() {
                   </CardContent>
                 </Card>
               </GlowingBorder>
+            </ScrollReveal>
+
+            {/* 浮动咨询按钮 */}
+            <ScrollReveal direction="up" delay={400}>
+              <div className="hidden lg:block absolute -right-20 top-1/2 transform -translate-y-1/2">
+                <CyberButton
+                  variant="primary"
+                  onClick={() => setConsultDialogOpen(true)}
+                  className="w-14 h-14 rounded-full p-0 shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
+                >
+                  <MessageCircle className="w-6 h-6" />
+                </CyberButton>
+              </div>
             </ScrollReveal>
           </div>
         </div>
@@ -411,6 +428,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* 咨询模态窗 */}
+      <ConsultationDialog open={consultDialogOpen} onOpenChange={setConsultDialogOpen} />
     </div>
   );
 }
