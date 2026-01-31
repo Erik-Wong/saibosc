@@ -8,6 +8,7 @@ import { CyberButton } from '@/components/ui/cyber-button';
 import { CyberBackground, GradientOrbs, ScrollIndicator, GlowingBorder } from '@/components/ui/cyber-background';
 import { ScrollReveal, CounterAnimation } from '@/components/ui/scroll-reveal';
 import { ConsultationDialog } from '@/components/ui/consultation-dialog';
+import { ThemeWrapper } from '@/components/ui/theme-wrapper';
 import {
   Zap,
   TrendingDown,
@@ -31,13 +32,14 @@ import {
 export default function Home() {
   const [consultDialogOpen, setConsultDialogOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden relative">
-      {/* 背景特效 */}
-      <CyberBackground />
-      <GradientOrbs />
+    <ThemeWrapper>
+      <div className="min-h-screen text-white overflow-x-hidden relative">
+        {/* 背景特效 */}
+        <CyberBackground />
+        <GradientOrbs />
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800 z-50">
+        {/* Navigation */}
+        <nav className="fixed top-0 w-full backdrop-blur-md border-b border-slate-800 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-2 group cursor-pointer">
@@ -430,5 +432,6 @@ export default function Home() {
       {/* 咨询模态窗 */}
       <ConsultationDialog open={consultDialogOpen} onOpenChange={setConsultDialogOpen} />
     </div>
+    </ThemeWrapper>
   );
 }

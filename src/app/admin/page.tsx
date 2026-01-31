@@ -10,7 +10,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, Check } from 'lucide-react';
+import { themes, getThemeByKey } from '@/lib/themes';
 
 interface Consultation {
   id: string;
@@ -58,6 +59,10 @@ const sectionLabels = {
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState('consultations');
+
+  // 主题状态
+  const [currentThemeKey, setCurrentThemeKey] = useState('deep-space');
+  const [switchingTheme, setSwitchingTheme] = useState(false);
 
   // 咨询数据状态
   const [consultations, setConsultations] = useState<Consultation[]>([]);
@@ -151,6 +156,49 @@ export default function AdminPage() {
       console.error('加载网站内容失败:', error);
     } finally {
       setLoadingSections(false);
+    }
+  };
+
+  // 加载当前主题
+  useEffect(() => {
+    loadCurrentTheme();
+  }, []);
+
+  const loadCurrentTheme = async () => {
+    try {
+      const response = await fetch('/api/theme/current');
+      const result = await response.json();
+      if (result.success && result.data) {
+        setCurrentThemeKey(result.data.themeKey || 'deep-space');
+      }
+    } catch (error) {
+      console.error('加载主题失败:', error);
+    }
+  };
+
+  const handleSwitchTheme = async (themeKey: string) => {
+    try {
+      setSwitchingTheme(true);
+      const response = await fetch('/api/theme/switch', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ themeKey }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setCurrentThemeKey(themeKey);
+        // 提示用户刷新页面查看效果
+        alert(`主题已切换为${getThemeByKey(themeKey)?.name}！请刷新页面查看效果。`);
+      } else {
+        alert('切换主题失败：' + (result.error || '请稍后重试'));
+      }
+    } catch (error) {
+      console.error('切换主题失败:', error);
+      alert('切换主题失败，请稍后重试');
+    } finally {
+      setSwitchingTheme(false);
     }
   };
 
@@ -320,6 +368,13 @@ export default function AdminPage() {
             >
               <Settings className="w-4 h-4 mr-2" />
               内容管理
+            </TabsTrigger>
+            <TabsTrigger
+              value="theme"
+              className="!text-slate-300 hover:!text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300 !font-medium"
+            >
+              <Settings className="w-4 h-4 mr-2" />
+              主题管理
             </TabsTrigger>
           </TabsList>
 
@@ -568,6 +623,88 @@ export default function AdminPage() {
                     ))}
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* 主题管理标签页 */}
+          <TabsContent value="theme" className="space-y-6">
+            <Card className="bg-slate-900/90 border-2 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Palette className="w-5 h-5 text-cyan-400" />
+                  选择主题样式
+                </CardTitle>
+                <CardDescription className="text-slate-200">
+                  从以下主题中选择，官网将自动应用对应样式
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {themes.map((theme) => {
+                    const isActive = currentThemeKey === theme.key;
+                    return (
+                      <div
+                        key={theme.id}
+                        onClick={() => !switchingTheme && handleSwitchTheme(theme.key)}
+                        className={`
+                          cursor-pointer rounded-xl p-6 border-2 transition-all duration-300
+                          hover:-translate-y-1 hover:shadow-lg
+                          ${isActive ? 'border-cyan-500 shadow-xl shadow-cyan-500/20' : 'border-slate-700 hover:border-cyan-500/50'}
+                          ${theme.colors.background}
+                        `}
+                      >
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`
+                                w-12 h-12 rounded-lg flex items-center justify-center
+                                bg-gradient-to-r ${theme.colors.accent.from} ${theme.colors.accent.to}
+                                shadow-lg
+                              `}
+                            >
+                              <Palette className="w-6 h-6 text-white" />
+                            </div>
+                            <div>
+                              <h3 className={`
+                                font-semibold text-lg mb-1
+                                ${theme.colors.text.primary}
+                              `}>
+                                {theme.name}
+                              </h3>
+                              {isActive && (
+                                <Badge className="bg-green-500/30 text-green-200 border-2 border-green-500/50 text-xs">
+                                  <Check className="w-3 h-3 mr-1" />
+                                  当前使用
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <p className={`
+                          text-sm mb-4
+                          ${theme.colors.text.secondary}
+                        `}>
+                          {theme.description}
+                        </p>
+                        <div className="space-y-2">
+                          <div className={`
+                            h-2 rounded-full w-full
+                            ${theme.colors.card}
+                          `}></div>
+                          <div className={`
+                            h-2 rounded-full w-3/4
+                            ${theme.colors.card}
+                          `}></div>
+                          <div className={`
+                            h-2 rounded-full w-1/2
+                            ${theme.colors.card}
+                          `}></div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
