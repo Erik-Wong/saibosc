@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AdminThemeToggle } from '@/components/ui/admin-theme-toggle';
-import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette } from 'lucide-react';
 
 interface Consultation {
   id: string;
@@ -99,6 +99,10 @@ export default function AdminPage() {
   });
   const [updatingSection, setUpdatingSection] = useState(false);
 
+  // 主题管理状态
+  const [homepageTheme, setHomepageTheme] = useState<'dark' | 'light'>('dark');
+  const [loadingTheme, setLoadingTheme] = useState(false);
+
   // 加载咨询列表
   const loadConsultations = async () => {
     setLoadingConsultations(true);
@@ -160,6 +164,45 @@ export default function AdminPage() {
     loadStatistics();
     loadWebsiteSections();
   }, [page, filters]);
+
+  // 加载主题设置
+  useEffect(() => {
+    const loadTheme = async () => {
+      try {
+        const response = await fetch('/api/theme-settings');
+        if (response.ok) {
+          const result = await response.json();
+          setHomepageTheme(result.data.theme || 'dark');
+        }
+      } catch (error) {
+        console.error('加载主题设置失败:', error);
+      }
+    };
+    loadTheme();
+  }, []);
+
+  // 切换主页主题
+  const handleThemeChange = async (newTheme: 'dark' | 'light') => {
+    setLoadingTheme(true);
+    try {
+      const response = await fetch('/api/theme-settings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ theme: newTheme }),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        setHomepageTheme(result.data.theme);
+      }
+    } catch (error) {
+      console.error('设置主题失败:', error);
+    } finally {
+      setLoadingTheme(false);
+    }
+  };
 
   // 打开编辑窗口
   const openEditModal = (consultation: Consultation) => {
@@ -323,6 +366,13 @@ export default function AdminPage() {
             >
               <Settings className="w-4 h-4 mr-2" />
               内容管理
+            </TabsTrigger>
+            <TabsTrigger
+              value="theme"
+              className="!text-white opacity-80 hover:!opacity-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:opacity-100 transition-all duration-300 !font-semibold"
+            >
+              <Palette className="w-4 h-4 mr-2" />
+              主题管理
             </TabsTrigger>
           </TabsList>
 
@@ -571,6 +621,207 @@ export default function AdminPage() {
                     ))}
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* 主题管理标签页 */}
+          <TabsContent value="theme" className="space-y-6">
+            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-white text-xl font-bold">官网主题设置</CardTitle>
+                <CardDescription className="text-slate-300">
+                  控制官网（首页）的亮色/暗色主题显示，不影响管理平台
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="pt-6">
+                <div className="space-y-6">
+                  {/* 主题预览和选择 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* 深色主题卡片 */}
+                    <div
+                      className={`relative p-6 rounded-xl border-2 cursor-pointer transition-all duration-300 ${
+                        homepageTheme === 'dark'
+                          ? 'border-cyan-500 bg-slate-900 shadow-[0_0_20px_rgba(6,182,212,0.3)] scale-105'
+                          : 'border-slate-700 bg-slate-900/50 hover:border-cyan-500/50'
+                      }`}
+                      onClick={() => !loadingTheme && handleThemeChange('dark')}
+                    >
+                      {homepageTheme === 'dark' && (
+                        <div className="absolute top-4 right-4 bg-cyan-500 text-white rounded-full p-1">
+                          <CheckCircle2 className="w-5 h-5" />
+                        </div>
+                      )}
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon text-white">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-white text-lg font-semibold">深色主题</h3>
+                          <p className="text-slate-400 text-sm">默认主题，科技感强</p>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-slate-950 border border-slate-700"></div>
+                          <span className="text-slate-300 text-sm">深色背景 (slate-950)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-white"></div>
+                          <span className="text-slate-300 text-sm">白色文字</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600"></div>
+                          <span className="text-slate-300 text-sm">青蓝渐变</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 亮色主题卡片 */}
+                    <div
+                      className={`relative p-6 rounded-xl border-2 cursor-pointer transition-all duration-300 ${
+                        homepageTheme === 'light'
+                          ? 'border-cyan-500 bg-slate-50 shadow-[0_0_20px_rgba(6,182,212,0.3)] scale-105'
+                          : 'border-slate-700 bg-slate-50/50 hover:border-cyan-500/50'
+                      }`}
+                      onClick={() => !loadingTheme && handleThemeChange('light')}
+                    >
+                      {homepageTheme === 'light' && (
+                        <div className="absolute top-4 right-4 bg-cyan-500 text-white rounded-full p-1">
+                          <CheckCircle2 className="w-5 h-5" />
+                        </div>
+                      )}
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sun text-white">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path>
+                            <path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path>
+                            <path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path>
+                            <path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path>
+                            <path d="m19.07 4.93-1.41 1.41"></path>
+                          </svg>
+                        </div>
+                        <div>
+                          <h3 className="text-slate-900 text-lg font-semibold">亮色主题</h3>
+                          <p className="text-slate-600 text-sm">明亮清晰，易读性强</p>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-slate-50 border border-slate-300"></div>
+                          <span className="text-slate-700 text-sm">浅色背景 (slate-50)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-slate-900"></div>
+                          <span className="text-slate-700 text-sm">深色文字</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600"></div>
+                          <span className="text-slate-700 text-sm">蓝青渐变</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 当前状态说明 */}
+                  <div className={`p-4 rounded-xl border ${
+                    homepageTheme === 'dark'
+                      ? 'bg-slate-900 border-slate-700'
+                      : 'bg-slate-100 border-slate-300'
+                  }`}>
+                    <div className="flex items-start gap-3">
+                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                        homepageTheme === 'dark'
+                          ? 'bg-cyan-500/20'
+                          : 'bg-blue-500/20'
+                      }`}>
+                        {homepageTheme === 'dark' ? (
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon text-cyan-400">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                          </svg>
+                        ) : (
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sun text-blue-600">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path>
+                            <path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path>
+                            <path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path>
+                            <path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path>
+                            <path d="m19.07 4.93-1.41 1.41"></path>
+                          </svg>
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h4 className={`font-semibold mb-1 ${
+                          homepageTheme === 'dark' ? 'text-white' : 'text-slate-900'
+                        }`}>
+                          当前官网主题：{homepageTheme === 'dark' ? '深色主题' : '亮色主题'}
+                        </h4>
+                        <p className={`text-sm ${
+                          homepageTheme === 'dark' ? 'text-slate-400' : 'text-slate-600'
+                        }`}>
+                          {homepageTheme === 'dark'
+                            ? '官网当前显示为深色主题，具有科技感和现代感的视觉效果。'
+                            : '官网当前显示为亮色主题，提供明亮清晰的阅读体验。'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 快速切换按钮 */}
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+                    <div className="flex items-center gap-2 text-slate-400 text-sm">
+                      <Clock className="w-4 h-4" />
+                      <span>最后更新：实时</span>
+                    </div>
+                    <Button
+                      onClick={() => handleThemeChange(homepageTheme === 'dark' ? 'light' : 'dark')}
+                      disabled={loadingTheme}
+                      className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold"
+                    >
+                      {loadingTheme ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          切换中...
+                        </>
+                      ) : (
+                        <>
+                          {homepageTheme === 'dark' ? (
+                            <>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sun mr-2">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2"></path>
+                                <path d="M12 20v2"></path>
+                                <path d="m4.93 4.93 1.41 1.41"></path>
+                                <path d="m17.66 17.66 1.41 1.41"></path>
+                                <path d="M2 12h2"></path>
+                                <path d="M20 12h2"></path>
+                                <path d="m6.34 17.66-1.41 1.41"></path>
+                                <path d="m19.07 4.93-1.41 1.41"></path>
+                              </svg>
+                              切换到亮色
+                            </>
+                          ) : (
+                            <>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-moon mr-2">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                              </svg>
+                              切换到深色
+                            </>
+                          )}
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>

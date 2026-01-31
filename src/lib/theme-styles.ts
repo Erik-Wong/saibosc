@@ -37,8 +37,8 @@ export const lightTheme: ThemeStyles = {
   inputBg: 'bg-white',
   inputBorder: 'border-slate-300',
   inputPlaceholder: 'placeholder:text-slate-400',
-  textSecondary: 'text-slate-600',
-  textTertiary: 'text-slate-700',
+  textSecondary: 'text-slate-700',
+  textTertiary: 'text-slate-800',
   gradientStart: 'from-blue-600',
   gradientEnd: 'to-cyan-600',
 };
