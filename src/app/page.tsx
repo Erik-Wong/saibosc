@@ -411,7 +411,6 @@ export default function Home() {
               <GlowingBorder>
                 <CyberButton variant="primary" size="lg" className="h-12 px-8 text-base">
                   立即开始体验
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </CyberButton>
               </GlowingBorder>
             </div>
