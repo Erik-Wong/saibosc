@@ -62,13 +62,15 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: { children: R
     }
   }, [theme, mounted]);
 
-  // 防止服务端渲染不匹配
-  if (!mounted) {
-    return <>{children}</>;
-  }
+  // 始终提供 ThemeProvider，但在未挂载时使用默认值
+  const contextValue: ThemeContextType = {
+    theme: mounted ? theme : defaultTheme,
+    setTheme,
+    toggleTheme,
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );
