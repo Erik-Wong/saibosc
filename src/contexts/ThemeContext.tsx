@@ -22,14 +22,20 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+function ThemeContent({ children }: { children: ReactNode }) {
   const [themeKey, setThemeKey] = useState('tech-blue');
   const [isLoading, setIsLoading] = useState(true);
   const [theme, setTheme] = useState<ThemeConfig>(themes[0]);
 
+  // 所有Hooks必须在组件顶部调用
   useEffect(() => {
     loadCurrentTheme();
   }, []);
+
+  useEffect(() => {
+    // 设置data-theme属性，用于CSS选择器和CSS变量
+    document.documentElement.setAttribute('data-theme', themeKey);
+  }, [themeKey]);
 
   const loadCurrentTheme = async () => {
     try {
@@ -60,14 +66,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const getTextTertiary = () => theme.colors.text.tertiary;
   const getAccentGradient = () => `bg-gradient-to-r ${theme.colors.accent.from} ${theme.colors.accent.to}`;
 
+  // 条件渲染现在在所有Hooks调用之后
   if (isLoading) {
     return <div className="min-h-screen bg-slate-950"></div>;
   }
-
-  // 设置data-theme属性
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', themeKey);
-  }, [themeKey]);
 
   return (
     <ThemeContext.Provider
@@ -90,6 +92,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  return <ThemeContent>{children}</ThemeContent>;
 }
 
 export function useTheme() {

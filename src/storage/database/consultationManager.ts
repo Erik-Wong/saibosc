@@ -70,17 +70,21 @@ export class ConsultationManager {
       .from(consultations)
       .where(conditions.length > 0 ? and(...conditions) : undefined);
 
-    // 查询数据
-    let query = db
-      .select()
-      .from(consultations)
-      .orderBy(desc(consultations.createdAt));
-
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-    }
-
-    const data = await query.limit(limit).offset(skip);
+    // 查询数据 - 使用条件查询构建
+    const data = conditions.length > 0
+      ? await db
+          .select()
+          .from(consultations)
+          .where(and(...conditions))
+          .orderBy(desc(consultations.createdAt))
+          .limit(limit)
+          .offset(skip)
+      : await db
+          .select()
+          .from(consultations)
+          .orderBy(desc(consultations.createdAt))
+          .limit(limit)
+          .offset(skip);
 
     return {
       data,
