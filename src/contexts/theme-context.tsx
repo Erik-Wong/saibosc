@@ -23,6 +23,20 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: { children: R
       setThemeState(savedTheme);
     }
     setMounted(true);
+
+    // 监听自定义主题变化事件
+    const handleThemeChange = (event: Event) => {
+      const customEvent = event as CustomEvent<{ theme: Theme }>;
+      if (customEvent.detail && customEvent.detail.theme) {
+        setThemeState(customEvent.detail.theme);
+      }
+    };
+
+    window.addEventListener('theme-change', handleThemeChange);
+
+    return () => {
+      window.removeEventListener('theme-change', handleThemeChange);
+    };
   }, []);
 
   // 保存主题到本地存储并应用到文档

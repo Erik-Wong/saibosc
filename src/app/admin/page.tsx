@@ -10,7 +10,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AdminThemeToggle } from '@/components/ui/admin-theme-toggle';
 import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette } from 'lucide-react';
 
 interface Consultation {
@@ -198,6 +197,8 @@ export default function AdminPage() {
         setHomepageTheme(result.data.theme);
         // 同时更新 localStorage，使主页能够立即使用新主题
         localStorage.setItem('theme', newTheme);
+        // 触发自定义事件，通知主页主题已变化
+        window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: newTheme } }));
       }
     } catch (error) {
       console.error('设置主题失败:', error);
@@ -347,9 +348,6 @@ export default function AdminPage() {
               <Settings className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-white">管理平台</h1>
-          </div>
-          <div className="flex items-center gap-4">
-            <AdminThemeToggle />
           </div>
         </div>
 
