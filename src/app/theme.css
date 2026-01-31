@@ -1,0 +1,231 @@
+/* 主题相关的CSS变量 */
+
+:root {
+  --theme-background: 2 6 23; /* slate-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 15 23 42; /* slate-900 */
+  --theme-card-border: 51 65 85; /* slate-700 */
+  --theme-input: 15 23 42; /* slate-900 */
+  --theme-input-border: 51 65 85; /* slate-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 226 232 240; /* slate-200 */
+  --theme-text-tertiary: 203 213 225; /* slate-300 */
+  --theme-accent-from: 6 182 212; /* cyan-500 */
+  --theme-accent-to: 37 99 235; /* blue-600 */
+}
+
+/* 科技蓝主题 */
+[data-theme="tech-blue"] {
+  --theme-background: 2 6 23; /* slate-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 15 23 42; /* slate-900 */
+  --theme-card-border: 51 65 85; /* slate-700 */
+  --theme-input: 15 23 42; /* slate-900 */
+  --theme-input-border: 51 65 85; /* slate-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 226 232 240; /* slate-200 */
+  --theme-text-tertiary: 203 213 225; /* slate-300 */
+  --theme-accent-from: 6 182 212; /* cyan-500 */
+  --theme-accent-to: 37 99 235; /* blue-600 */
+}
+
+/* 赛博紫主题 */
+[data-theme="cyber-purple"] {
+  --theme-background: 30 27 75; /* indigo-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 49 46 129; /* indigo-900 */
+  --theme-card-border: 126 34 206; /* purple-700 */
+  --theme-input: 49 46 129; /* indigo-900 */
+  --theme-input-border: 126 34 206; /* purple-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 233 213 255; /* purple-200 */
+  --theme-text-tertiary: 216 180 254; /* purple-300 */
+  --theme-accent-from: 168 85 247; /* purple-500 */
+  --theme-accent-to: 219 39 119; /* pink-600 */
+}
+
+/* 森林绿主题 */
+[data-theme="forest-green"] {
+  --theme-background: 6 78 59; /* emerald-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 6 95 70; /* emerald-900 */
+  --theme-card-border: 21 128 61; /* green-700 */
+  --theme-input: 6 95 70; /* emerald-900 */
+  --theme-input-border: 21 128 61; /* green-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 209 250 229; /* emerald-200 */
+  --theme-text-tertiary: 167 243 208; /* emerald-300 */
+  --theme-accent-from: 16 185 129; /* emerald-500 */
+  --theme-accent-to: 13 148 136; /* teal-600 */
+}
+
+/* 火焰红主题 */
+[data-theme="fire-red"] {
+  --theme-background: 67 20 7; /* orange-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 124 45 18; /* orange-900 */
+  --theme-card-border: 185 28 28; /* red-700 */
+  --theme-input: 124 45 18; /* orange-900 */
+  --theme-input-border: 185 28 28; /* red-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 254 215 170; /* orange-200 */
+  --theme-text-tertiary: 253 186 116; /* orange-300 */
+  --theme-accent-from: 249 115 22; /* orange-500 */
+  --theme-accent-to: 220 38 38; /* red-600 */
+}
+
+/* 极光绿主题 */
+[data-theme="aurora-cyan"] {
+  --theme-background: 22 78 99; /* cyan-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 22 101 52; /* cyan-900 */
+  --theme-card-border: 19 78 74; /* teal-700 */
+  --theme-input: 22 101 52; /* cyan-900 */
+  --theme-input-border: 19 78 74; /* teal-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 165 243 252; /* cyan-200 */
+  --theme-text-tertiary: 103 232 249; /* cyan-300 */
+  --theme-accent-from: 45 212 191; /* teal-400 */
+  --theme-accent-to: 16 185 129; /* emerald-500 */
+}
+
+/* 星空金主题 */
+[data-theme="starry-gold"] {
+  --theme-background: 69 26 3; /* amber-950 */
+  --theme-foreground: 255 255 255; /* white */
+  --theme-card: 120 53 15; /* amber-900 */
+  --theme-card-border: 161 98 7; /* yellow-700 */
+  --theme-input: 120 53 15; /* amber-900 */
+  --theme-input-border: 161 98 7; /* yellow-700 */
+  --theme-text-primary: 255 255 255; /* white */
+  --theme-text-secondary: 253 230 138; /* amber-200 */
+  --theme-text-tertiary: 252 211 77; /* amber-300 */
+  --theme-accent-from: 251 191 36; /* amber-400 */
+  --theme-accent-to: 234 179 8; /* yellow-500 */
+}
+
+/* 使用CSS变量定义的Tailwind类 */
+.bg-theme-background {
+  background-color: rgb(var(--theme-background));
+}
+
+.text-theme-foreground {
+  color: rgb(var(--theme-foreground));
+}
+
+.bg-theme-card {
+  background-color: rgb(var(--theme-card));
+}
+
+.border-theme-card-border {
+  border-color: rgb(var(--theme-card-border));
+}
+
+.bg-theme-input {
+  background-color: rgb(var(--theme-input));
+}
+
+.border-theme-input-border {
+  border-color: rgb(var(--theme-input-border));
+}
+
+.text-theme-primary {
+  color: rgb(var(--theme-text-primary));
+}
+
+.text-theme-secondary {
+  color: rgb(var(--theme-text-secondary));
+}
+
+.text-theme-tertiary {
+  color: rgb(var(--theme-text-tertiary));
+}
+
+.bg-gradient-theme-accent {
+  background: linear-gradient(to right, rgb(var(--theme-accent-from)), rgb(var(--theme-accent-to)));
+}
+
+/* 渐变文字 */
+.text-gradient-theme-accent {
+  background: linear-gradient(to right, rgb(var(--theme-accent-from)), rgb(var(--theme-accent-to)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 主题相关的背景变体 */
+.bg-theme-card\/60 {
+  background-color: rgba(var(--theme-card), 0.6);
+}
+
+.bg-theme-card\/80 {
+  background-color: rgba(var(--theme-card), 0.8);
+}
+
+.bg-theme-card\/50 {
+  background-color: rgba(var(--theme-card), 0.5);
+}
+
+.bg-theme-card\/30 {
+  background-color: rgba(var(--theme-card), 0.3);
+}
+
+/* 主题相关的边框变体 */
+.border-theme-card-border\/50 {
+  border-color: rgba(var(--theme-card-border), 0.5);
+}
+
+.border-theme-card-border\/40 {
+  border-color: rgba(var(--theme-card-border), 0.4);
+}
+
+.border-theme-card-border\/20 {
+  border-color: rgba(var(--theme-card-border), 0.2);
+}
+
+/* 主题强调色相关的类 */
+.bg-theme-accent-from\/20 {
+  background-color: rgba(var(--theme-accent-from), 0.2);
+}
+
+.bg-theme-accent-to\/10 {
+  background-color: rgba(var(--theme-accent-to), 0.1);
+}
+
+.border-theme-accent-from\/20 {
+  border-color: rgba(var(--theme-accent-from), 0.2);
+}
+
+.border-theme-accent-from\/50 {
+  border-color: rgba(var(--theme-accent-from), 0.5);
+}
+
+.border-theme-accent-from\/40 {
+  border-color: rgba(var(--theme-accent-from), 0.4);
+}
+
+.text-theme-accent-from {
+  color: rgb(var(--theme-accent-from));
+}
+
+.bg-theme-accent-from\/20 {
+  background-color: rgba(var(--theme-accent-from), 0.2);
+}
+
+.bg-theme-accent-from\/30 {
+  background-color: rgba(var(--theme-accent-from), 0.3);
+}
+
+/* 主题渐变背景变体 */
+.bg-gradient-theme-accent-br {
+  background: linear-gradient(to bottom right, rgb(var(--theme-accent-from)), rgb(var(--theme-accent-to)));
+}
+
+.bg-gradient-theme-accent\/10 {
+  background: linear-gradient(to right, rgba(var(--theme-accent-from), 0.1), rgba(var(--theme-accent-to), 0.1));
+}
+
+.bg-gradient-theme-accent\/10-br {
+  background: linear-gradient(to bottom right, rgba(var(--theme-accent-from), 0.1), rgba(var(--theme-accent-to), 0.1));
+}
+

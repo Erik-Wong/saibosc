@@ -7,6 +7,17 @@ interface ThemeContextType {
   theme: ThemeConfig;
   themeKey: string;
   isLoading: boolean;
+  // 便捷的颜色类名获取
+  getBackgroundColor: () => string;
+  getForegroundColor: () => string;
+  getCardBackground: () => string;
+  getCardBorder: () => string;
+  getInputBackground: () => string;
+  getInputBorder: () => string;
+  getTextPrimary: () => string;
+  getTextSecondary: () => string;
+  getTextTertiary: () => string;
+  getAccentGradient: () => string;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -37,15 +48,54 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  // 便捷的颜色类名获取函数
+  const getBackgroundColor = () => theme.colors.background;
+  const getForegroundColor = () => theme.colors.foreground;
+  const getCardBackground = () => theme.colors.card;
+  const getCardBorder = () => theme.colors.cardBorder;
+  const getInputBackground = () => theme.colors.input;
+  const getInputBorder = () => theme.colors.inputBorder;
+  const getTextPrimary = () => theme.colors.text.primary;
+  const getTextSecondary = () => theme.colors.text.secondary;
+  const getTextTertiary = () => theme.colors.text.tertiary;
+  const getAccentGradient = () => `bg-gradient-to-r ${theme.colors.accent.from} ${theme.colors.accent.to}`;
+
   if (isLoading) {
     return <div className="min-h-screen bg-slate-950"></div>;
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, themeKey, isLoading }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        themeKey,
+        isLoading,
+        getBackgroundColor,
+        getForegroundColor,
+        getCardBackground,
+        getCardBorder,
+        getInputBackground,
+        getInputBorder,
+        getTextPrimary,
+        getTextSecondary,
+        getTextTertiary,
+        getAccentGradient,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
+}
+
+function ThemeContent({ children }: { children: ReactNode }) {
+  const { theme, themeKey } = useTheme();
+
+  useEffect(() => {
+    // 设置data-theme属性，用于CSS选择器和CSS变量
+    document.documentElement.setAttribute('data-theme', themeKey);
+  }, [theme, themeKey]);
+
+  return <>{children}</>;
 }
 
 export function useTheme() {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './theme.css';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 
 export const metadata: Metadata = {
@@ -44,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body className={`antialiased bg-slate-950 text-white`}>
+      <body className={`antialiased`}>
         <ThemeProvider>
           {children}
         </ThemeProvider>
