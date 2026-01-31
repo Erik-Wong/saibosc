@@ -5,7 +5,20 @@ import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/theme-context';
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, mounted } = useTheme();
+
+  if (!mounted) {
+    return (
+      <Button
+        variant="outline"
+        size="icon"
+        className="relative overflow-hidden"
+        disabled
+      >
+        <div className="w-5 h-5" />
+      </Button>
+    );
+  }
 
   return (
     <Button
