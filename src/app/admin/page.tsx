@@ -44,9 +44,9 @@ interface Statistics {
 }
 
 const statusConfig = {
-  pending: { label: '待处理', color: 'bg-yellow-500/30 text-yellow-300 border-yellow-500/50' },
-  processing: { label: '处理中', color: 'bg-blue-500/30 text-blue-300 border-blue-500/50' },
-  completed: { label: '已完成', color: 'bg-green-500/30 text-green-300 border-green-500/50' },
+  pending: { label: '待处理', color: 'bg-yellow-500/40 text-yellow-200 border-yellow-500/60' },
+  processing: { label: '处理中', color: 'bg-blue-500/40 text-blue-200 border-blue-500/60' },
+  completed: { label: '已完成', color: 'bg-green-500/40 text-green-200 border-green-500/60' },
 };
 
 const sectionLabels = {
@@ -302,21 +302,21 @@ export default function AdminPage() {
             </div>
             <h1 className="text-3xl font-bold text-white">管理平台</h1>
           </div>
-          <p className="text-slate-200 font-medium">查看和管理咨询记录、网站内容</p>
+          <p className="text-white font-medium opacity-90">查看和管理咨询记录、网站内容</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-slate-900/90 border-2 border-slate-700 p-1">
+          <TabsList className="bg-slate-900 border-2 border-slate-700 p-1 shadow-lg">
             <TabsTrigger
               value="consultations"
-              className="!text-slate-300 hover:!text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300 !font-medium"
+              className="!text-white opacity-80 hover:!opacity-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:opacity-100 transition-all duration-300 !font-semibold"
             >
               <Edit className="w-4 h-4 mr-2" />
               咨询管理
             </TabsTrigger>
             <TabsTrigger
               value="content"
-              className="!text-slate-300 hover:!text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300 !font-medium"
+              className="!text-white opacity-80 hover:!opacity-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:opacity-100 transition-all duration-300 !font-semibold"
             >
               <Settings className="w-4 h-4 mr-2" />
               内容管理
@@ -327,15 +327,15 @@ export default function AdminPage() {
           <TabsContent value="consultations" className="space-y-6">
             {/* 统计卡片 */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-slate-900/90 border-2 border-slate-700 hover:border-cyan-500/60 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-slate-900 border-2 border-slate-700 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1 shadow-xl">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-sm text-slate-200 font-semibold">总咨询数</CardTitle>
+                  <CardTitle className="text-sm text-white font-semibold opacity-90">总咨询数</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-4xl font-bold text-white">{statistics.total}</div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-yellow-500/25 to-yellow-600/15 border-2 border-yellow-500/50 hover:border-yellow-500/70 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-gradient-to-br from-yellow-600/30 to-yellow-700/20 border-2 border-yellow-500/70 hover:border-yellow-500 transition-all duration-300 hover:-translate-y-1 shadow-xl">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-sm text-yellow-100 font-semibold flex items-center gap-2">
                     <Clock className="w-4 h-4" /> 待处理
@@ -345,7 +345,7 @@ export default function AdminPage() {
                   <div className="text-4xl font-bold text-yellow-400">{statistics.pending}</div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-blue-500/25 to-blue-600/15 border-2 border-blue-500/50 hover:border-blue-500/70 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-gradient-to-br from-blue-600/30 to-blue-700/20 border-2 border-blue-500/70 hover:border-blue-500 transition-all duration-300 hover:-translate-y-1 shadow-xl">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-sm text-blue-100 font-semibold">处理中</CardTitle>
                 </CardHeader>
@@ -353,7 +353,7 @@ export default function AdminPage() {
                   <div className="text-4xl font-bold text-blue-400">{statistics.processing}</div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-green-500/25 to-green-600/15 border-2 border-green-500/50 hover:border-green-500/70 transition-all duration-300 hover:-translate-y-1">
+              <Card className="bg-gradient-to-br from-green-600/30 to-green-700/20 border-2 border-green-500/70 hover:border-green-500 transition-all duration-300 hover:-translate-y-1 shadow-xl">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-sm text-green-100 font-semibold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" /> 已完成
@@ -366,12 +366,12 @@ export default function AdminPage() {
             </div>
 
             {/* 筛选和搜索 */}
-            <Card className="bg-slate-900/90 border-2 border-slate-700">
+            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
               <CardContent className="pt-6">
                 <div className="flex flex-col md:flex-row gap-4">
                   <div className="flex-1">
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white opacity-50 w-4 h-4" />
                       <Input
                         placeholder="搜索姓名、公司或需求..."
                         value={filters.keyword}
@@ -418,50 +418,50 @@ export default function AdminPage() {
             </Card>
 
             {/* 数据列表 */}
-            <Card className="bg-slate-900/90 border-2 border-slate-700">
+            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
               <CardContent className="pt-6">
                 {loadingConsultations ? (
                   <div className="flex items-center justify-center py-12">
                     <Loader2 className="w-8 h-8 animate-spin text-cyan-500" />
                   </div>
                 ) : consultations.length === 0 ? (
-                  <div className="text-center py-12 text-slate-400">暂无数据</div>
+                  <div className="text-center py-12 text-white opacity-70 font-medium">暂无数据</div>
                 ) : (
                   <div className="space-y-4">
                     {consultations.map((consultation) => (
                       <div
                         key={consultation.id}
-                        className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500/70 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                        className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-3">
                               <h3 className="text-lg font-semibold text-white">{consultation.name}</h3>
-                              <Badge className={statusConfig[consultation.status as keyof typeof statusConfig]?.color + " border-2"}>
+                              <Badge className={statusConfig[consultation.status as keyof typeof statusConfig]?.color + " border-2 !font-medium"}>
                                 {statusConfig[consultation.status as keyof typeof statusConfig]?.label}
                               </Badge>
                             </div>
-                            <div className="text-sm text-slate-200 space-y-2">
+                            <div className="text-sm space-y-2">
                               <p className="flex items-start gap-2">
-                                <span className="text-slate-400 flex-shrink-0">📞</span>
+                                <span className="text-white opacity-50 flex-shrink-0">📞</span>
                                 <span className="text-white">{consultation.phone}</span>
                               </p>
                               <p className="flex items-start gap-2">
-                                <span className="text-slate-400 flex-shrink-0">🏢</span>
+                                <span className="text-white opacity-50 flex-shrink-0">🏢</span>
                                 <span className="text-white">{consultation.company}</span>
                               </p>
                               <p className="flex items-start gap-2">
-                                <span className="text-slate-400 flex-shrink-0">📝</span>
+                                <span className="text-white opacity-50 flex-shrink-0">📝</span>
                                 <span className="text-white">{consultation.requirement}</span>
                               </p>
                               {consultation.remark && (
-                                <p className="mt-3 pt-3 border-t border-slate-700 text-slate-200 flex items-start gap-2">
-                                  <span className="text-slate-400 flex-shrink-0">💬</span>
+                                <p className="mt-3 pt-3 border-t border-slate-700 text-white opacity-90 flex items-start gap-2">
+                                  <span className="text-white opacity-50 flex-shrink-0">💬</span>
                                   <span className="text-white">备注：{consultation.remark}</span>
                                 </p>
                               )}
                             </div>
-                            <p className="text-xs text-slate-400 mt-3">
+                            <p className="text-xs text-white opacity-60 mt-3 font-medium">
                               提交时间：{new Date(consultation.createdAt).toLocaleString('zh-CN')}
                             </p>
                           </div>
@@ -502,7 +502,7 @@ export default function AdminPage() {
                       <ChevronLeft className="w-4 h-4 mr-1" />
                       上一页
                     </Button>
-                    <span className="text-slate-200 font-medium px-4">
+                    <span className="text-white opacity-90 font-medium px-4">
                       第 {page} 页 / 共 {totalPages} 页
                     </span>
                     <Button
@@ -523,7 +523,7 @@ export default function AdminPage() {
 
           {/* 内容管理标签页 */}
           <TabsContent value="content" className="space-y-6">
-            <Card className="bg-slate-900/90 border-2 border-slate-700">
+            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
               <CardContent className="pt-6">
                 {loadingSections ? (
                   <div className="flex items-center justify-center py-12">
@@ -534,23 +534,23 @@ export default function AdminPage() {
                     {websiteSections.map((section) => (
                       <div
                         key={section.id}
-                        className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500/70 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                        className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-3 flex-wrap">
                               <h3 className="text-lg font-semibold text-white">{section.sectionTitle}</h3>
-                              <Badge variant={section.isActive ? "default" : "secondary"} className={section.isActive ? "bg-green-500/30 text-green-200 border-2 border-green-500/50" : "bg-slate-800 text-slate-300 border-2 border-slate-700"}>
+                              <Badge variant={section.isActive ? "default" : "secondary"} className={section.isActive ? "bg-green-500/40 text-green-100 border-2 border-green-500/70 !font-medium" : "bg-slate-900 text-white opacity-70 border-2 border-slate-700 !font-medium"}>
                                 {section.isActive ? '✓ 启用' : '✗ 禁用'}
                               </Badge>
-                              <Badge variant="outline" className="border-2 border-cyan-500/50 text-cyan-200">
+                              <Badge variant="outline" className="border-2 border-cyan-500/70 text-cyan-100 !font-medium">
                                 {sectionLabels[section.sectionKey as keyof typeof sectionLabels] || section.sectionKey}
                               </Badge>
                             </div>
                             {section.sectionDescription && (
-                              <p className="text-slate-200 mb-2">{section.sectionDescription}</p>
+                              <p className="text-white opacity-90 mb-2">{section.sectionDescription}</p>
                             )}
-                            <p className="text-sm text-slate-300">
+                            <p className="text-sm text-white opacity-80">
                               包含 <span className="font-semibold text-white">{Array.isArray(section.items) ? section.items.length : 0}</span> 项内容
                             </p>
                           </div>
@@ -576,17 +576,17 @@ export default function AdminPage() {
 
       {/* 编辑模态窗 - 咨询 */}
       <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
-        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-md">
+        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-md shadow-2xl">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600"></div>
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-white">更新咨询状态</DialogTitle>
-            <DialogDescription className="text-slate-200">
+            <DialogDescription className="text-white opacity-90">
               更新咨询的处理状态和备注信息
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-5 pt-4">
             <div className="space-y-2">
-              <Label className="text-slate-200 font-medium">状态</Label>
+              <Label className="text-white opacity-90 font-medium">状态</Label>
               <Select value={editData.status} onValueChange={(value) => setEditData({ ...editData, status: value })}>
                 <SelectTrigger className="bg-slate-900 border-2 border-slate-700 text-white focus:border-cyan-500">
                   <SelectValue />
@@ -599,7 +599,7 @@ export default function AdminPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-slate-200 font-medium">备注</Label>
+              <Label className="text-white opacity-90 font-medium">备注</Label>
               <Textarea
                 value={editData.remark}
                 onChange={(e) => setEditData({ ...editData, remark: e.target.value })}
@@ -630,17 +630,17 @@ export default function AdminPage() {
 
       {/* 编辑模态窗 - 内容 */}
       <Dialog open={sectionModalOpen} onOpenChange={setSectionModalOpen}>
-        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600"></div>
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-white">编辑网站内容</DialogTitle>
-            <DialogDescription className="text-slate-200">
+            <DialogDescription className="text-white opacity-90">
               修改板块标题、描述和内容项（JSON 格式）
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-5 pt-4">
             <div className="space-y-2">
-              <Label className="text-slate-200 font-medium">板块标题</Label>
+              <Label className="text-white opacity-90 font-medium">板块标题</Label>
               <Input
                 value={sectionEditData.sectionTitle}
                 onChange={(e) => setSectionEditData({ ...sectionEditData, sectionTitle: e.target.value })}
@@ -648,7 +648,7 @@ export default function AdminPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-slate-200 font-medium">板块描述</Label>
+              <Label className="text-white opacity-90 font-medium">板块描述</Label>
               <Textarea
                 value={sectionEditData.sectionDescription}
                 onChange={(e) => setSectionEditData({ ...sectionEditData, sectionDescription: e.target.value })}
@@ -658,7 +658,7 @@ export default function AdminPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-slate-200 font-medium">内容项（JSON 格式）</Label>
+              <Label className="text-white opacity-90 font-medium">内容项（JSON 格式）</Label>
               <Textarea
                 value={sectionEditData.items}
                 onChange={(e) => setSectionEditData({ ...sectionEditData, items: e.target.value })}
@@ -666,7 +666,7 @@ export default function AdminPage() {
                 rows={15}
                 className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 font-mono text-sm focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
               />
-              <p className="text-sm text-slate-300 mt-1">
+              <p className="text-sm text-white opacity-80 mt-1 font-medium">
                 请输入有效的 JSON 数组格式，包含所有内容项的数据结构
               </p>
             </div>
@@ -678,7 +678,7 @@ export default function AdminPage() {
                 onChange={(e) => setSectionEditData({ ...sectionEditData, isActive: e.target.checked })}
                 className="w-5 h-5 rounded border-2 border-slate-600 text-cyan-500 focus:ring-cyan-500"
               />
-              <Label htmlFor="isActive" className="cursor-pointer text-slate-200">启用此板块</Label>
+              <Label htmlFor="isActive" className="cursor-pointer text-white opacity-90">启用此板块</Label>
             </div>
             <div className="flex gap-3 justify-end pt-4 border-t border-slate-800">
               <Button
