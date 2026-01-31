@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     }
 
     // 验证主题key是否有效
-    const validThemes = ['deep-space', 'midnight', 'ocean', 'twilight', 'dawn', 'light'];
+    const validThemes = ['tech-blue', 'cyber-purple', 'forest-green', 'fire-red', 'aurora-cyan', 'starry-gold'];
     if (!validThemes.includes(themeKey)) {
       return NextResponse.json(
         {

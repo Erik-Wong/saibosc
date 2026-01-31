@@ -12,7 +12,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [themeKey, setThemeKey] = useState('deep-space');
+  const [themeKey, setThemeKey] = useState('tech-blue');
   const [isLoading, setIsLoading] = useState(true);
   const [theme, setTheme] = useState<ThemeConfig>(themes[0]);
 
@@ -25,7 +25,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const response = await fetch('/api/theme/current');
       const result = await response.json();
       if (result.success && result.data) {
-        const key = result.data.themeKey || 'deep-space';
+        const key = result.data.themeKey || 'tech-blue';
         setThemeKey(key);
         const themeConfig = getThemeByKey(key) || themes[0];
         setTheme(themeConfig);

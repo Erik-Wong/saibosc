@@ -10,11 +10,11 @@ export async function GET() {
     const activeTheme = await getActiveTheme();
 
     if (!activeTheme) {
-      // 如果没有激活主题，返回默认主题（深空）
+      // 如果没有激活主题，返回默认主题（科技蓝）
       return NextResponse.json({
         success: true,
         data: {
-          themeKey: 'deep-space',
+          themeKey: 'tech-blue',
           isActive: true,
         },
       });

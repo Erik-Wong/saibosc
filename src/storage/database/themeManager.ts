@@ -135,7 +135,7 @@ export async function initializeDefaultTheme(): Promise<void> {
 
   if (!existing[0]) {
     await createThemeSetting({
-      themeKey: 'deep-space',
+      themeKey: 'tech-blue',
       isActive: true,
     });
   }

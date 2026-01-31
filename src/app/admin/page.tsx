@@ -61,7 +61,7 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState('consultations');
 
   // 主题状态
-  const [currentThemeKey, setCurrentThemeKey] = useState('deep-space');
+  const [currentThemeKey, setCurrentThemeKey] = useState('tech-blue');
   const [switchingTheme, setSwitchingTheme] = useState(false);
 
   // 咨询数据状态
