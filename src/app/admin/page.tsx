@@ -244,12 +244,15 @@ export default function AdminPage() {
                 </div>
               </div>
               <div className="w-full md:w-48">
-                <Select value={filters.status} onValueChange={(value) => setFilters({ ...filters, status: value })}>
+                <Select
+                  value={filters.status || "all"}
+                  onValueChange={(value) => setFilters({ ...filters, status: value === "all" ? "" : value })}
+                >
                   <SelectTrigger className="bg-slate-800/60 border-slate-700 text-white">
                     <SelectValue placeholder="选择状态" />
                   </SelectTrigger>
                   <SelectContent className="bg-slate-900 border-slate-700">
-                    <SelectItem value="">全部状态</SelectItem>
+                    <SelectItem value="all">全部状态</SelectItem>
                     <SelectItem value="pending">待处理</SelectItem>
                     <SelectItem value="processing">处理中</SelectItem>
                     <SelectItem value="completed">已完成</SelectItem>
