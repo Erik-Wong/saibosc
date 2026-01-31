@@ -38,9 +38,10 @@ export function AdminThemeToggle() {
 
       if (response.ok) {
         setHomepageTheme(newTheme);
+        // 同时更新 localStorage，使主页能够立即使用新主题
+        localStorage.setItem('theme', newTheme);
         // 通知用户主题已切换（仅影响主页）
         const message = newTheme === 'dark' ? '主页已切换为深色主题' : '主页已切换为亮色主题';
-        // 可以添加一个 toast 通知
         console.log(message);
       }
     } catch (error) {

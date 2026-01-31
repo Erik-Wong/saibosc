@@ -196,6 +196,8 @@ export default function AdminPage() {
       if (response.ok) {
         const result = await response.json();
         setHomepageTheme(result.data.theme);
+        // 同时更新 localStorage，使主页能够立即使用新主题
+        localStorage.setItem('theme', newTheme);
       }
     } catch (error) {
       console.error('设置主题失败:', error);
