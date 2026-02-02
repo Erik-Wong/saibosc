@@ -1,128 +1,135 @@
-import { eq } from "drizzle-orm";
-import { getDb } from "coze-coding-dev-sdk";
-import { themeSettings } from '@/storage/database/shared/schema';
-import type { ThemeSetting, InsertThemeSetting, UpdateThemeSetting } from '@/storage/database/shared/schema';
+import { Collection } from 'mongodb';
+import { getCollection, generateId } from './shared/mongo-client';
+import {
+  ThemeSetting,
+  InsertThemeSetting,
+  UpdateThemeSetting,
+  insertThemeSettingSchema,
+  updateThemeSettingSchema,
+} from './shared/mongo-schema';
 
-/**
- * 主题设置管理器
- */
 export class ThemeSettingManager {
-  /**
-   * 获取主题设置
-   */
-  static async getThemeSetting(key: string): Promise<ThemeSetting | null> {
-    try {
-      const db = await getDb();
-      const result = await db
-        .select()
-        .from(themeSettings)
-        .where(eq(themeSettings.key, key))
-        .limit(1);
-
-      return result[0] || null;
-    } catch (error) {
-      console.error('获取主题设置失败:', error);
-      return null;
-    }
+  private async getCollection(): Promise<Collection<ThemeSetting>> {
+    return getCollection<ThemeSetting>('themeSettings');
   }
 
   /**
-   * 获取当前主题
+   * 创建主题设置
    */
-  static async getCurrentTheme(): Promise<'dark' | 'light'> {
-    try {
-      const setting = await this.getThemeSetting('theme');
-      return (setting?.value as 'dark' | 'light') || 'dark';
-    } catch (error) {
-      console.error('获取当前主题失败:', error);
-      return 'dark';
-    }
-  }
-
-  /**
-   * 更新主题设置
-   */
-  static async updateThemeSetting(
-    key: string,
-    data: UpdateThemeSetting
-  ): Promise<ThemeSetting | null> {
-    try {
-      const db = await getDb();
-      const result = await db
-        .update(themeSettings)
-        .set({
-          ...data,
-          updatedAt: new Date(),
-        })
-        .where(eq(themeSettings.key, key))
-        .returning();
-
-      return result[0] || null;
-    } catch (error) {
-      console.error('更新主题设置失败:', error);
-      return null;
-    }
-  }
-
-  /**
-   * 设置当前主题
-   */
-  static async setCurrentTheme(theme: 'dark' | 'light'): Promise<boolean> {
-    try {
-      const existing = await this.getThemeSetting('theme');
-      const db = await getDb();
-
-      if (existing) {
-        // 更新现有设置
-        await this.updateThemeSetting('theme', { value: theme });
-      } else {
-        // 创建新设置
-        await db.insert(themeSettings).values({
-          key: 'theme',
-          value: theme,
-          description: '网站主题设置：dark 或 light',
-        });
-      }
-
-      return true;
-    } catch (error) {
-      console.error('设置当前主题失败:', error);
-      return false;
-    }
-  }
-
-  /**
-   * 初始化默认主题设置
-   */
-  static async initializeDefaultTheme(): Promise<void> {
-    try {
-      const existing = await this.getThemeSetting('theme');
-
-      if (!existing) {
-        const db = await getDb();
-        await db.insert(themeSettings).values({
-          key: 'theme',
-          value: 'dark',
-          description: '网站主题设置：dark 或 light',
-        });
-        console.log('默认主题设置初始化完成');
-      }
-    } catch (error) {
-      console.error('初始化默认主题设置失败:', error);
-    }
+  async createThemeSetting(data: InsertThemeSetting): Promise<ThemeSetting> {
+    const validated = insertThemeSettingSchema.parse(data);
+    const collection = await this.getCollection();
+    
+    const now = new Date();
+    const themeSetting: ThemeSetting = {
+      ...validated,
+      id: generateId(),
+      createdAt: now,
+      updatedAt: undefined,
+    };
+    
+    await collection.insertOne(themeSetting);
+    return themeSetting;
   }
 
   /**
    * 获取所有主题设置
    */
-  static async getAllThemeSettings(): Promise<ThemeSetting[]> {
-    try {
-      const db = await getDb();
-      const result = await db.select().from(themeSettings);
-      return result;
-    } catch (error) {
-      console.error('获取所有主题设置失败:', error);
-      return [];
-    }
+  async getAllThemeSettings(): Promise<ThemeSetting[]> {
+    const collection = await this.getCollection();
+    return collection.find({}).sort({ createdAt: 1 }).toArray();
+  }
+
+  /**
+   * 获取当前激活的主题设置
+   */
+  async getActiveThemeSetting(): Promise<ThemeSetting | null> {
+    const collection = await this.getCollection();
+    const theme = await collection.findOne({ isActive: true });
+    return theme || null;
+  }
+
+  /**
+   * 根据 ID 获取主题设置
+   */
+  async getThemeSettingById(id: string): Promise<ThemeSetting | null> {
+    const collection = await this.getCollection();
+    const theme = await collection.findOne({ id });
+    return theme || null;
+  }
+
+  /**
+   * 更新主题设置
+   */
+  async updateThemeSetting(id: string, data: UpdateThemeSetting): Promise<ThemeSetting | null> {
+    const validated = updateThemeSettingSchema.parse(data);
+    const collection = await this.getCollection();
+    
+    const updateData: Partial<ThemeSetting> = {
+      ...validated,
+      updatedAt: new Date(),
+    };
+    
+    const result = await collection.findOneAndUpdate(
+      { id },
+      { $set: updateData },
+      { returnDocument: 'after' }
+    );
+    
+    return result || null;
+  }
+
+  /**
+   * 删除主题设置
+   */
+  async deleteThemeSetting(id: string): Promise<boolean> {
+    const collection = await this.getCollection();
+    const result = await collection.deleteOne({ id });
+    return result.deletedCount > 0;
+  }
+
+  /**
+   * 激活指定主题
+   */
+  async activateTheme(id: string): Promise<ThemeSetting | null> {
+    const collection = await this.getCollection();
+    
+    // 取消所有其他主题的激活状态
+    await collection.updateMany(
+      { isActive: true },
+      { $set: { isActive: false, updatedAt: new Date() } }
+    );
+    
+    // 激活指定主题
+    const result = await collection.findOneAndUpdate(
+      { id },
+      { $set: { isActive: true, updatedAt: new Date() } },
+      { returnDocument: 'after' }
+    );
+    
+    return result || null;
+  }
+
+  /**
+   * 获取主题设置统计
+   */
+  async getThemeStatistics(): Promise<{
+    total: number;
+    active: number;
+    light: number;
+    dark: number;
+  }> {
+    const collection = await this.getCollection();
+    
+    const [total, active, light, dark] = await Promise.all([
+      collection.countDocuments({}),
+      collection.countDocuments({ isActive: true }),
+      collection.countDocuments({ mode: 'light' }),
+      collection.countDocuments({ mode: 'dark' }),
+    ]);
+    
+    return { total, active, light, dark };
   }
 }
+
+export const themeSettingManager = new ThemeSettingManager();

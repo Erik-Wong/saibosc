@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { consultationManager } from "@/storage/database/consultationManager";
-import { insertConsultationSchema } from "@/storage/database/shared/schema";
+import { insertConsultationSchema } from "@/storage/database/shared/mongo-schema";
 
 /**
  * POST /api/consultations
@@ -64,15 +64,23 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit;
 
-    const { data, total } = await consultationManager.getConsultations({
-      skip,
-      limit,
-      filters: {
+    // 并行获取列表和总数
+    const [data, total] = await Promise.all([
+      consultationManager.getConsultations({
+        skip,
+        limit,
+        filters: {
+          status,
+          phone,
+          keyword,
+        },
+      }),
+      consultationManager.getConsultationsCount({
         status,
         phone,
         keyword,
-      },
-    });
+      }),
+    ]);
 
     return NextResponse.json({
       success: true,
