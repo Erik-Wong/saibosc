@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -27,6 +27,7 @@ import {
   Shield,
   Sparkles,
   ChevronRight,
+  Clock,
   MessageCircle
 } from 'lucide-react';
 
@@ -34,6 +35,73 @@ export default function Home() {
   const [consultDialogOpen, setConsultDialogOpen] = useState(false);
   const { theme } = useTheme();
   const themeStyles = getThemeStyles(theme);
+
+  // 网站内容数据
+  const [websiteSections, setWebsiteSections] = useState<any[]>([]);
+  const [loadingSections, setLoadingSections] = useState(true);
+
+  // 加载网站内容
+  useEffect(() => {
+    const loadWebsiteSections = async () => {
+      try {
+        const response = await fetch('/api/website-sections?activeOnly=true');
+        const result = await response.json();
+        if (result.success) {
+          setWebsiteSections(result.data);
+        }
+      } catch (error) {
+        console.error('加载网站内容失败:', error);
+      } finally {
+        setLoadingSections(false);
+      }
+    };
+    loadWebsiteSections();
+  }, []);
+
+  // 获取各个板块的section数据
+  const heroSection = websiteSections.find(s => s.sectionKey === 'hero');
+  const advantagesSection = websiteSections.find(s => s.sectionKey === 'advantages');
+  const featuresSection = websiteSections.find(s => s.sectionKey === 'features');
+  const workflowSection = websiteSections.find(s => s.sectionKey === 'workflow');
+  const pricingSection = websiteSections.find(s => s.sectionKey === 'pricing');
+
+  // 获取特定板块的数据
+  const getSectionData = (sectionKey: string) => {
+    const section = websiteSections.find(s => s.sectionKey === sectionKey);
+    return section ? section.items : null;
+  };
+
+  // 核心优势数据（从API获取或使用默认值）
+  const advantagesData = getSectionData('advantages') || [
+    { icon: 'Zap', title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-cyan-400', iconBg: 'bg-cyan-500/20', iconHoverBg: 'bg-cyan-500/30' },
+    { icon: 'TrendingDown', title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green', iconColor: 'text-emerald-400', iconBg: 'bg-emerald-500/20', iconHoverBg: 'bg-emerald-500/30' },
+    { icon: 'Target', title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple', iconColor: 'text-purple-400', iconBg: 'bg-purple-500/20', iconHoverBg: 'bg-purple-500/30' },
+    { icon: 'Layers', title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange', iconColor: 'text-orange-400', iconBg: 'bg-orange-500/20', iconHoverBg: 'bg-orange-500/30' }
+  ];
+
+  // 核心功能数据（从API获取或使用默认值）
+  const featuresData = getSectionData('features') || [
+    { icon: 'Cpu', title: '基础配置矩阵', desc: '30+细分行业模板，自动拆分预算，品牌信息智能采集，竞品智能配置', delay: 0 },
+    { icon: 'Bot', title: '智能执行矩阵', desc: 'AI用户洞察、全场景AI内容创作（文案1分钟/组、图片3分钟/张、视频5分钟/条）', delay: 100 },
+    { icon: 'BarChart3', title: '数据洞察矩阵', desc: '全渠道数据看板，实时展示"曝光-互动-转化"三级指标，数据延迟≤5分钟', delay: 200 }
+  ];
+
+  // 使用流程数据（从API获取或使用默认值）
+  const workflowData = getSectionData('workflow') || [
+    { step: '01', title: '注册配置', desc: '账号注册+企业认证' },
+    { step: '02', title: '智能执行', desc: '生成用户画像' },
+    { step: '03', title: '数据监控', desc: '实时查看指标' },
+    { step: '04', title: '优化调整', desc: 'AI优化建议' },
+    { step: '05', title: '资产沉淀', desc: '沉淀推广资产' }
+  ];
+
+  // 图标映射
+  const iconMap: any = {
+    Zap, TrendingDown, Target, Layers,
+    Cpu, Bot, BarChart3,
+    Network, Globe, Database, Shield,
+    ChevronRight, Clock, CheckCircle2
+  };
 
   return (
     <div className={`min-h-screen ${themeStyles.bg} ${themeStyles.text} overflow-x-hidden relative`}>
@@ -96,20 +164,20 @@ export default function Home() {
 
           <ScrollReveal direction="up" delay={200}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
-              人工智能重构{' '}
+              {heroSection?.title || '人工智能重构'}{' '}
               <span className={`bg-gradient-to-r ${themeStyles.gradientStart} via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient`}>
-                全球大消费
+                {heroSection?.subtitle || '全球大消费'}
               </span>
               <br />
-              品牌推广新范式
+              {heroSection?.tagline || '品牌推广新范式'}
             </h1>
           </ScrollReveal>
 
           <ScrollReveal direction="up" delay={300}>
             <p className={`text-lg sm:text-xl ${themeStyles.textSecondary} max-w-3xl mx-auto mb-10 leading-relaxed text-readable`}>
-              聚焦全球大消费品牌跨国推广痛点，提供标准化SaaS解决方案。
-              <br className="hidden sm:block" />
-              从品牌信息输入到自动投放，全流程智能化，1天完成推广初始化。
+              {heroSection?.description || '聚焦全球大消费品牌跨国推广痛点，提供标准化SaaS解决方案。'}
+              {heroSection?.description && <br className="hidden sm:block" />}
+              {heroSection?.additionalInfo || '从品牌信息输入到自动投放，全流程智能化，1天完成推广初始化。'}
             </p>
           </ScrollReveal>
 
@@ -157,35 +225,33 @@ export default function Home() {
       }`}>
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">四大维度驱动品牌增长破圈</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium text-readable`}>传统agency模式的全面升级，效率、成本、效果、门槛全面优化</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">{advantagesSection?.title || '四大维度驱动品牌增长破圈'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium text-readable`}>{advantagesSection?.description || '传统agency模式的全面升级，效率、成本、效果、门槛全面优化'}</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Zap, title: '效率倍增', desc: '1天完成推广初始化，多语言内容生产效率提升5倍', color: 'cyan', iconColor: 'text-cyan-400', iconBg: 'bg-cyan-500/20', iconHoverBg: 'bg-cyan-500/30' },
-              { icon: TrendingDown, title: '成本优化', desc: '服务费用较传统agency降低70%，人力成本降低60%', color: 'green', iconColor: 'text-emerald-400', iconBg: 'bg-emerald-500/20', iconHoverBg: 'bg-emerald-500/30' },
-              { icon: Target, title: '效果可控', desc: '核心指标明确达标，全渠道实时数据监控', color: 'purple', iconColor: 'text-purple-400', iconBg: 'bg-purple-500/20', iconHoverBg: 'bg-purple-500/30' },
-              { icon: Layers, title: '门槛极低', desc: '非专业人员1小时培训即可操作，30+行业模板', color: 'orange', iconColor: 'text-orange-400', iconBg: 'bg-orange-500/20', iconHoverBg: 'bg-orange-500/30' }
-            ].map((item, index) => (
-              <ScrollReveal key={index} direction="up" delay={index * 100}>
-                <GlowingBorder>
-                  <Card className={`${themeStyles.cardBg} ${themeStyles.cardBorder} hover:${themeStyles.cardHoverBg} hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer`}>
-                    <CardHeader>
-                      <div className={`w-12 h-12 ${item.iconBg} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 group-hover:${item.iconHoverBg} transition-all duration-300 shadow-lg`}>
-                        <item.icon className={`w-6 h-6 ${item.iconColor} drop-shadow-lg`} />
-                      </div>
-                      <CardTitle className={`font-semibold group-hover:text-cyan-600 transition-colors`}>{item.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className={`${themeStyles.cardDescription} text-sm leading-relaxed text-readable-sm font-medium`}>
-                        {item.desc}
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                </GlowingBorder>
-              </ScrollReveal>
-            ))}
+            {advantagesData.map((item: any, index: number) => {
+              const IconComponent = iconMap[item.icon] || Zap;
+              return (
+                <ScrollReveal key={index} direction="up" delay={index * 100}>
+                  <GlowingBorder>
+                    <Card className={`${themeStyles.cardBg} ${themeStyles.cardBorder} hover:${themeStyles.cardHoverBg} hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-2 cursor-pointer`}>
+                      <CardHeader>
+                        <div className={`w-12 h-12 ${item.iconBg} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 group-hover:${item.iconHoverBg} transition-all duration-300 shadow-lg`}>
+                          <IconComponent className={`w-6 h-6 ${item.iconColor} drop-shadow-lg`} />
+                        </div>
+                        <CardTitle className={`font-semibold group-hover:text-cyan-600 transition-colors`}>{item.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <CardDescription className={`${themeStyles.cardDescription} text-sm leading-relaxed text-readable-sm font-medium`}>
+                          {item.desc}
+                        </CardDescription>
+                      </CardContent>
+                    </Card>
+                  </GlowingBorder>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -194,31 +260,30 @@ export default function Home() {
       <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">全流程智能化推广支撑</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto text-readable`}>从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">{featuresSection?.title || '全流程智能化推广支撑'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto text-readable`}>{featuresSection?.description || '从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案'}</p>
           </ScrollReveal>
 
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="space-y-6">
-              {[
-                { icon: Cpu, title: '基础配置矩阵', desc: '30+细分行业模板，自动拆分预算，品牌信息智能采集，竞品智能配置', delay: 0 },
-                { icon: Bot, title: '智能执行矩阵', desc: 'AI用户洞察、全场景AI内容创作（文案1分钟/组、图片3分钟/张、视频5分钟/条）', delay: 100 },
-                { icon: BarChart3, title: '数据洞察矩阵', desc: '全渠道数据看板，实时展示"曝光-互动-转化"三级指标，数据延迟≤5分钟', delay: 200 }
-              ].map((item, index) => (
-                <ScrollReveal key={index} direction="left" delay={item.delay}>
-                  <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/50 hover:bg-slate-900/80 hover:-translate-x-2 transition-all duration-300 group cursor-pointer">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                        <item.icon className="w-5 h-5 text-cyan-400" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
-                        <p className={`${themeStyles.cardDescription} text-sm leading-relaxed`}>{item.desc}</p>
+              {featuresData.map((item: any, index: number) => {
+                const IconComponent = iconMap[item.icon] || Cpu;
+                return (
+                  <ScrollReveal key={index} direction="left" delay={item.delay || index * 100}>
+                    <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/50 hover:bg-slate-900/80 hover:-translate-x-2 transition-all duration-300 group cursor-pointer">
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                          <IconComponent className="w-5 h-5 text-cyan-400" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
+                          <p className={`${themeStyles.cardDescription} text-sm leading-relaxed`}>{item.desc}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </ScrollReveal>
-              ))}
+                  </ScrollReveal>
+                );
+              })}
             </div>
 
             <ScrollReveal direction="right" delay={300}>
@@ -259,18 +324,12 @@ export default function Home() {
       <section id="workflow" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/30 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">五步开启全球智能推广</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto`}>简单5步，从注册到效果优化，全程智能化引导</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{workflowSection?.title || '五步开启全球智能推广'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto`}>{workflowSection?.description || '简单5步，从注册到效果优化，全程智能化引导'}</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-5 gap-4">
-            {[
-              { step: '01', title: '注册配置', desc: '账号注册+企业认证' },
-              { step: '02', title: '智能执行', desc: '生成用户画像' },
-              { step: '03', title: '数据监控', desc: '实时查看指标' },
-              { step: '04', title: '优化调整', desc: 'AI优化建议' },
-              { step: '05', title: '资产沉淀', desc: '沉淀推广资产' }
-            ].map((item, index) => (
+            {workflowData.map((item: any, index: number) => (
               <ScrollReveal key={index} direction="up" delay={index * 100}>
                 <div className="relative group">
                   <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 hover:border-cyan-500/50 hover:bg-slate-900 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] transition-all duration-300 h-full cursor-pointer">
@@ -294,8 +353,8 @@ export default function Home() {
       <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">订阅方案</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium`}>适配不同阶段品牌需求，灵活选择</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{pricingSection?.title || '订阅方案'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium`}>{pricingSection?.description || '适配不同阶段品牌需求，灵活选择'}</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto relative">
