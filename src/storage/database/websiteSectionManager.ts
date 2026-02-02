@@ -1,5 +1,3 @@
-import { Collection } from 'mongodb';
-import { getCollection, generateId } from './shared/mongo-client';
 import {
   WebsiteSection,
   InsertWebsiteSection,
@@ -7,18 +5,17 @@ import {
   insertWebsiteSectionSchema,
   updateWebsiteSectionSchema,
 } from './shared/mongo-schema';
+import { getCollection, generateId } from './shared/cloudbase-client';
 
 export class WebsiteSectionManager {
-  private async getCollection(): Promise<Collection<WebsiteSection>> {
-    return getCollection<WebsiteSection>('websiteSections');
-  }
+  private collectionName = 'websiteSections';
 
   /**
    * 创建网站区块
    */
   async createWebsiteSection(data: InsertWebsiteSection): Promise<WebsiteSection> {
     const validated = insertWebsiteSectionSchema.parse(data);
-    const collection = await this.getCollection();
+    const collection = getCollection(this.collectionName);
     
     const now = new Date();
     const section: WebsiteSection = {
@@ -29,7 +26,9 @@ export class WebsiteSectionManager {
       updatedAt: undefined,
     };
     
-    await collection.insertOne(section);
+    const result = await collection.add(section);
+    section.id = result.id;
+    
     return section;
   }
 
@@ -37,26 +36,42 @@ export class WebsiteSectionManager {
    * 获取所有网站区块
    */
   async getAllWebsiteSections(): Promise<WebsiteSection[]> {
-    const collection = await this.getCollection();
-    return collection.find({}).sort({ order: 1, createdAt: 1 }).toArray();
+    const collection = getCollection(this.collectionName);
+    
+    const result = await collection
+      .orderBy('order', 'asc')
+      .orderBy('createdAt', 'asc')
+      .get();
+    
+    return result.data.map((item: any) => this.normalizeData(item));
   }
 
   /**
-   * 根据 sectionId 获取网站区块
+   * 根据 id 获取网站区块
    */
   async getWebsiteSectionById(id: string): Promise<WebsiteSection | null> {
-    const collection = await this.getCollection();
-    const section = await collection.findOne({ id });
-    return section || null;
+    const collection = getCollection(this.collectionName);
+    const result = await collection.doc(id).get();
+    
+    if (result.data.length === 0) {
+      return null;
+    }
+    
+    return this.normalizeData(result.data[0]);
   }
 
   /**
    * 根据 sectionName 获取网站区块
    */
   async getWebsiteSectionByName(sectionName: string): Promise<WebsiteSection | null> {
-    const collection = await this.getCollection();
-    const section = await collection.findOne({ sectionName });
-    return section || null;
+    const collection = getCollection(this.collectionName);
+    const result = await collection.where({ sectionName }).get();
+    
+    if (result.data.length === 0) {
+      return null;
+    }
+    
+    return this.normalizeData(result.data[0]);
   }
 
   /**
@@ -65,33 +80,30 @@ export class WebsiteSectionManager {
   async upsertWebsiteSections(
     sections: Array<{ sectionName: string; title: string; subtitle: string; items?: WebsiteSection['items'] }>
   ): Promise<void> {
-    const collection = await this.getCollection();
+    const collection = getCollection(this.collectionName);
     
     for (const section of sections) {
-      const existing = await collection.findOne({ sectionName: section.sectionName });
+      const existingResult = await collection.where({ sectionName: section.sectionName }).get();
       
-      if (existing) {
-        await collection.updateOne(
-          { sectionName: section.sectionName },
-          {
-            $set: {
-              title: section.title,
-              subtitle: section.subtitle,
-              items: section.items || [],
-              updatedAt: new Date(),
-            },
-          }
-        );
+      if (existingResult.data.length > 0) {
+        const existingId = existingResult.data[0]._id;
+        await collection.doc(existingId).update({
+          title: section.title,
+          subtitle: section.subtitle,
+          items: section.items || [],
+          updatedAt: new Date(),
+        });
       } else {
         const validated = insertWebsiteSectionSchema.parse(section);
-        await collection.insertOne({
+        const now = new Date();
+        const newSection: WebsiteSection = {
           ...validated,
           id: generateId(),
           items: validated.items || [],
-          order: validated.order || 0,
-          createdAt: new Date(),
+          createdAt: now,
           updatedAt: undefined,
-        });
+        };
+        await collection.add(newSection);
       }
     }
   }
@@ -101,44 +113,58 @@ export class WebsiteSectionManager {
    */
   async updateWebsiteSection(id: string, data: UpdateWebsiteSection): Promise<WebsiteSection | null> {
     const validated = updateWebsiteSectionSchema.parse(data);
-    const collection = await this.getCollection();
+    const collection = getCollection(this.collectionName);
     
     const updateData: Partial<WebsiteSection> = {
       ...validated,
       updatedAt: new Date(),
     };
     
-    const result = await collection.findOneAndUpdate(
-      { id },
-      { $set: updateData },
-      { returnDocument: 'after' }
-    );
+    const result = await collection.doc(id).update(updateData);
     
-    return result || null;
+    if (result.updated === 0) {
+      return null;
+    }
+    
+    return this.getWebsiteSectionById(id);
   }
 
   /**
    * 删除网站区块
    */
   async deleteWebsiteSection(id: string): Promise<boolean> {
-    const collection = await this.getCollection();
-    const result = await collection.deleteOne({ id });
-    return result.deletedCount > 0;
+    const collection = getCollection(this.collectionName);
+    const result = await collection.doc(id).remove();
+    return result.deleted > 0;
   }
 
   /**
    * 更新区块顺序
    */
   async updateSectionOrder(id: string, order: number): Promise<WebsiteSection | null> {
-    const collection = await this.getCollection();
+    const collection = getCollection(this.collectionName);
     
-    const result = await collection.findOneAndUpdate(
-      { id },
-      { $set: { order, updatedAt: new Date() } },
-      { returnDocument: 'after' }
-    );
+    const result = await collection.doc(id).update({
+      order,
+      updatedAt: new Date()
+    });
     
-    return result || null;
+    if (result.updated === 0) {
+      return null;
+    }
+    
+    return this.getWebsiteSectionById(id);
+  }
+
+  /**
+   * 规范化数据（处理日期格式）
+   */
+  private normalizeData(data: any): WebsiteSection {
+    return {
+      ...data,
+      createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
+      updatedAt: data.updatedAt ? new Date(data.updatedAt) : undefined,
+    };
   }
 }
 

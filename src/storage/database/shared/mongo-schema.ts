@@ -1,11 +1,9 @@
 import { z } from "zod";
-import { ObjectId } from 'mongodb';
 
 /**
  * 咨询表单数据模型
  */
 export interface Consultation {
-  _id?: ObjectId;
   id: string;
   name: string;
   phone: string;
@@ -33,10 +31,9 @@ export const updateConsultationSchema = z.object({
 });
 
 /**
- * 网站内容板块 - MongoDB Schema
+ * 网站内容板块数据模型
  */
 export interface WebsiteSection {
-  _id?: ObjectId;
   id: string;
   sectionName: string; // 'coreAdvantages', 'coreFeatures', 'workflow', 'subscriptions'
   title: string;
@@ -66,10 +63,9 @@ export const updateWebsiteSectionSchema = z.object({
 });
 
 /**
- * 网站主题设置 - MongoDB Schema
+ * 网站主题设置数据模型
  */
 export interface ThemeSetting {
-  _id?: ObjectId;
   id: string;
   mode: 'light' | 'dark'; // 主题模式
   primaryColor?: string; // 主色调
