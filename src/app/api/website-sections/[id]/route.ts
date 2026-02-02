@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { themeSettingManager } from "@/storage/database/themeSettingManager";
-import { updateThemeSettingSchema } from "@/storage/database/shared/mongo-schema";
+import { websiteSectionManager } from "@/storage/database/websiteSectionManager";
+import { updateWebsiteSectionSchema } from "@/storage/database/shared/schema";
 
 /**
- * GET /api/themeSettings/[id]
- * 获取主题设置详情
+ * GET /api/website-sections/[id]
+ * 获取板块详情
  */
 export async function GET(
   request: NextRequest,
@@ -13,13 +13,13 @@ export async function GET(
   try {
     const { id } = await params;
 
-    const theme = await themeSettingManager.getThemeSettingById(id);
+    const section = await websiteSectionManager.getSectionByKey(id);
 
-    if (!theme) {
+    if (!section) {
       return NextResponse.json(
         {
           success: false,
-          error: "主题设置不存在",
+          error: "板块不存在",
         },
         { status: 404 }
       );
@@ -27,10 +27,10 @@ export async function GET(
 
     return NextResponse.json({
       success: true,
-      data: theme,
+      data: section,
     });
   } catch (error: any) {
-    console.error("获取主题设置详情失败:", error);
+    console.error("获取板块详情失败:", error);
     return NextResponse.json(
       {
         success: false,
@@ -42,8 +42,8 @@ export async function GET(
 }
 
 /**
- * PATCH /api/themeSettings/[id]
- * 更新主题设置
+ * PATCH /api/website-sections/[id]
+ * 更新板块
  */
 export async function PATCH(
   request: NextRequest,
@@ -53,20 +53,15 @@ export async function PATCH(
     const { id } = await params;
     const body = await request.json();
 
-    // 验证数据
-    const validatedData = updateThemeSettingSchema.parse(body);
+    const validatedData = updateWebsiteSectionSchema.parse(body);
 
-    // 更新主题设置
-    const theme = await themeSettingManager.updateThemeSetting(
-      id,
-      validatedData
-    );
+    const section = await websiteSectionManager.updateSection(id, validatedData);
 
-    if (!theme) {
+    if (!section) {
       return NextResponse.json(
         {
           success: false,
-          error: "主题设置不存在",
+          error: "板块不存在",
         },
         { status: 404 }
       );
@@ -74,13 +69,12 @@ export async function PATCH(
 
     return NextResponse.json({
       success: true,
-      data: theme,
+      data: section,
       message: "更新成功",
     });
   } catch (error: any) {
-    console.error("更新主题设置失败:", error);
+    console.error("更新板块失败:", error);
 
-    // Zod 验证错误
     if (error.name === "ZodError") {
       return NextResponse.json(
         {
@@ -103,8 +97,8 @@ export async function PATCH(
 }
 
 /**
- * DELETE /api/themeSettings/[id]
- * 删除主题设置
+ * DELETE /api/website-sections/[id]
+ * 删除板块
  */
 export async function DELETE(
   request: NextRequest,
@@ -113,13 +107,13 @@ export async function DELETE(
   try {
     const { id } = await params;
 
-    const success = await themeSettingManager.deleteThemeSetting(id);
+    const success = await websiteSectionManager.deleteSection(id);
 
     if (!success) {
       return NextResponse.json(
         {
           success: false,
-          error: "主题设置不存在",
+          error: "板块不存在",
         },
         { status: 404 }
       );
@@ -130,7 +124,7 @@ export async function DELETE(
       message: "删除成功",
     });
   } catch (error: any) {
-    console.error("删除主题设置失败:", error);
+    console.error("删除板块失败:", error);
     return NextResponse.json(
       {
         success: false,

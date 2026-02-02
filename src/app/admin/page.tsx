@@ -146,7 +146,7 @@ export default function AdminPage() {
   const loadWebsiteSections = async () => {
     setLoadingSections(true);
     try {
-      const response = await fetch('/api/websiteSections');
+      const response = await fetch('/api/website-sections');
       const result = await response.json();
       if (result.success) {
         setWebsiteSections(result.data);
@@ -168,10 +168,10 @@ export default function AdminPage() {
   useEffect(() => {
     const loadTheme = async () => {
       try {
-        const response = await fetch('/api/themeSettings?active=true');
+        const response = await fetch('/api/theme-settings');
         if (response.ok) {
           const result = await response.json();
-          setHomepageTheme(result.data?.mode || 'dark');
+          setHomepageTheme(result.data.theme || 'dark');
         }
       } catch (error) {
         console.error('加载主题设置失败:', error);
@@ -184,48 +184,21 @@ export default function AdminPage() {
   const handleThemeChange = async (newTheme: 'dark' | 'light') => {
     setLoadingTheme(true);
     try {
-      // 先获取当前激活的主题ID
-      const getCurrentResponse = await fetch('/api/themeSettings?active=true');
-      const currentResult = await getCurrentResponse.json();
-      
-      if (!currentResult.success || !currentResult.data) {
-        // 如果没有激活的主题，创建一个新的
-        const createResponse = await fetch('/api/themeSettings', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ 
-            mode: newTheme, 
-            isActive: true 
-          }),
-        });
-        
-        if (createResponse.ok) {
-          setHomepageTheme(newTheme);
-          // 同时更新 localStorage，使主页能够立即使用新主题
-          localStorage.setItem('theme', newTheme);
-          // 触发自定义事件，通知主页主题已变化
-          window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: newTheme } }));
-        }
-      } else {
-        // 更新现有主题
-        const response = await fetch(`/api/themeSettings/${currentResult.data.id}`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ mode: newTheme }),
-        });
+      const response = await fetch('/api/theme-settings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ theme: newTheme }),
+      });
 
-        if (response.ok) {
-          const result = await response.json();
-          setHomepageTheme(result.data.mode);
-          // 同时更新 localStorage，使主页能够立即使用新主题
-          localStorage.setItem('theme', newTheme);
-          // 触发自定义事件，通知主页主题已变化
-          window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: newTheme } }));
-        }
+      if (response.ok) {
+        const result = await response.json();
+        setHomepageTheme(result.data.theme);
+        // 同时更新 localStorage，使主页能够立即使用新主题
+        localStorage.setItem('theme', newTheme);
+        // 触发自定义事件，通知主页主题已变化
+        window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: newTheme } }));
       }
     } catch (error) {
       console.error('设置主题失败:', error);
@@ -327,7 +300,7 @@ export default function AdminPage() {
         return;
       }
 
-      const response = await fetch(`/api/websiteSections/${selectedSection.id}`, {
+      const response = await fetch(`/api/website-sections/${selectedSection.id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

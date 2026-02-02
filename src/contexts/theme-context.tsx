@@ -46,20 +46,13 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: { children: R
 
     // 保存主题到数据库（可选）
     try {
-      // 先获取当前激活的主题ID
-      const getCurrentResponse = await fetch('/api/themeSettings?active=true');
-      const currentResult = await getCurrentResponse.json();
-      
-      if (currentResult.success && currentResult.data) {
-        // 更新现有主题
-        await fetch(`/api/themeSettings/${currentResult.data.id}`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ mode: newTheme }),
-        });
-      }
+      await fetch('/api/theme-settings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ theme: newTheme }),
+      });
     } catch (error) {
       console.error('保存主题到数据库失败:', error);
     }

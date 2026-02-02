@@ -7,7 +7,7 @@ import { consultationManager } from "@/storage/database/consultationManager";
  */
 export async function GET() {
   try {
-    const statistics = await consultationManager.getConsultationsStatistics();
+    const statistics = await consultationManager.getStatistics();
 
     return NextResponse.json({
       success: true,

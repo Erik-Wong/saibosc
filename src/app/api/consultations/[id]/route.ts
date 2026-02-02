@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { consultationManager } from "@/storage/database/consultationManager";
-import { updateConsultationSchema } from "@/storage/database/shared/mongo-schema";
+import { updateConsultationSchema } from "@/storage/database/shared/schema";
 
 /**
  * GET /api/consultations/[id]

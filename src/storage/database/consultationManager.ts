@@ -1,40 +1,34 @@
+import { eq, and, desc, sql, SQL } from "drizzle-orm";
+import { getDb } from "coze-coding-dev-sdk";
 import {
+  consultations,
+  insertConsultationSchema,
+  updateConsultationSchema,
+} from "./shared/schema";
+import type {
   Consultation,
   InsertConsultation,
   UpdateConsultation,
-  insertConsultationSchema,
-  updateConsultationSchema,
-} from './shared/mongo-schema';
-import { getCollection, generateId } from './shared/cloudbase-client';
+} from "./shared/schema";
 
 export class ConsultationManager {
-  private collectionName = 'consultations';
-
   /**
    * 创建咨询记录
    */
-  async createConsultation(data: InsertConsultation): Promise<Consultation> {
+  async createConsultation(
+    data: InsertConsultation
+  ): Promise<Consultation> {
+    const db = await getDb();
     const validated = insertConsultationSchema.parse(data);
-    const collection = await getCollection<any>(this.collectionName);
-    
-    const now = new Date();
-    const consultation: Consultation = {
-      ...validated,
-      id: generateId(),
-      status: 'pending',
-      remark: undefined,
-      createdAt: now,
-      updatedAt: undefined,
-    };
-    
-    const result = await collection.insertOne(consultation);
-    consultation.id = result.insertedId.toString();
-    
+    const [consultation] = await db
+      .insert(consultations)
+      .values(validated)
+      .returning();
     return consultation;
   }
 
   /**
-   * 获取咨询列表（支持分页和过滤）
+   * 获取咨询列表
    */
   async getConsultations(options: {
     skip?: number;
@@ -44,126 +38,130 @@ export class ConsultationManager {
       phone?: string;
       keyword?: string;
     };
-  } = {}): Promise<Consultation[]> {
+  } = {}): Promise<{ data: Consultation[]; total: number }> {
     const { skip = 0, limit = 10, filters = {} } = options;
-    const collection = await getCollection<any>(this.collectionName);
-    
-    // 构建查询条件
-    const query: any = {};
-    
-    if (filters.status) {
-      query.status = filters.status;
-    }
-    
-    if (filters.phone) {
-      query.phone = { $regex: filters.phone, $options: 'i' };
-    }
-    
-    if (filters.keyword) {
-      query.$or = [
-        { name: { $regex: filters.keyword, $options: 'i' } },
-        { company: { $regex: filters.keyword, $options: 'i' } },
-        { requirement: { $regex: filters.keyword, $options: 'i' } },
-      ];
-    }
-    
-    return collection
-      .find(query)
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit)
-      .toArray();
-  }
+    const db = await getDb();
 
-  /**
-   * 获取咨询总数
-   */
-  async getConsultationsCount(filters?: {
-    status?: string;
-    phone?: string;
-    keyword?: string;
-  }): Promise<number> {
-    const collection = await getCollection<any>(this.collectionName);
-    
-    const query: any = {};
-    
-    if (filters?.status) {
-      query.status = filters.status;
+    // 构建查询条件
+    const conditions: SQL[] = [];
+
+    if (filters.status !== undefined) {
+      conditions.push(eq(consultations.status, filters.status));
     }
-    
-    if (filters?.phone) {
-      query.phone = { $regex: filters.phone, $options: 'i' };
+
+    if (filters.phone !== undefined) {
+      conditions.push(eq(consultations.phone, filters.phone));
     }
-    
-    if (filters?.keyword) {
-      query.$or = [
-        { name: { $regex: filters.keyword, $options: 'i' } },
-        { company: { $regex: filters.keyword, $options: 'i' } },
-        { requirement: { $regex: filters.keyword, $options: 'i' } },
-      ];
+
+    // 关键词搜索（姓名、公司、需求）
+    if (filters.keyword) {
+      conditions.push(
+        sql`(
+          ${consultations.name} ILIKE ${`%${filters.keyword}%`} OR
+          ${consultations.company} ILIKE ${`%${filters.keyword}%`} OR
+          ${consultations.requirement} ILIKE ${`%${filters.keyword}%`}
+        )`
+      );
     }
-    
-    return collection.countDocuments(query);
+
+    // 查询总数
+    const [{ count }] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(consultations)
+      .where(conditions.length > 0 ? and(...conditions) : undefined);
+
+    // 查询数据
+    let query = db
+      .select()
+      .from(consultations)
+      .orderBy(desc(consultations.createdAt));
+
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+
+    const data = await query.limit(limit).offset(skip);
+
+    return {
+      data,
+      total: Number(count),
+    };
   }
 
   /**
    * 根据 ID 获取咨询记录
    */
   async getConsultationById(id: string): Promise<Consultation | null> {
-    const collection = await getCollection<any>(this.collectionName);
-    const consultation = await collection.findOne({ _id: id });
+    const db = await getDb();
+    const [consultation] = await db
+      .select()
+      .from(consultations)
+      .where(eq(consultations.id, id));
     return consultation || null;
   }
 
   /**
-   * 更新咨询记录
+   * 更新咨询记录（状态和备注）
    */
-  async updateConsultation(id: string, data: UpdateConsultation): Promise<Consultation | null> {
+  async updateConsultation(
+    id: string,
+    data: UpdateConsultation
+  ): Promise<Consultation | null> {
+    const db = await getDb();
     const validated = updateConsultationSchema.parse(data);
-    const collection = await getCollection<any>(this.collectionName);
-    
-    const updateData: Partial<Consultation> = {
-      ...validated,
-      updatedAt: new Date(),
-    };
-    
-    const result = await collection.findOneAndUpdate(
-      { _id: id },
-      { $set: updateData },
-      { returnDocument: 'after' }
-    );
-    
-    return result || null;
+    const [consultation] = await db
+      .update(consultations)
+      .set({ ...validated, updatedAt: new Date() })
+      .where(eq(consultations.id, id))
+      .returning();
+    return consultation || null;
   }
 
   /**
    * 删除咨询记录
    */
   async deleteConsultation(id: string): Promise<boolean> {
-    const collection = await getCollection<any>(this.collectionName);
-    const result = await collection.deleteOne({ _id: id });
-    return result.deletedCount > 0;
+    const db = await getDb();
+    const result = await db.delete(consultations).where(eq(consultations.id, id));
+    return (result.rowCount ?? 0) > 0;
   }
 
   /**
-   * 获取咨询统计信息
+   * 获取统计数据
    */
-  async getConsultationsStatistics(): Promise<{
+  async getStatistics(): Promise<{
     total: number;
     pending: number;
     processing: number;
     completed: number;
   }> {
-    const collection = await getCollection<any>(this.collectionName);
-    
-    const [total, pending, processing, completed] = await Promise.all([
-      collection.countDocuments({}),
-      collection.countDocuments({ status: 'pending' }),
-      collection.countDocuments({ status: 'processing' }),
-      collection.countDocuments({ status: 'completed' }),
-    ]);
-    
-    return { total, pending, processing, completed };
+    const db = await getDb();
+
+    const [total] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(consultations);
+
+    const [pending] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(consultations)
+      .where(eq(consultations.status, "pending"));
+
+    const [processing] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(consultations)
+      .where(eq(consultations.status, "processing"));
+
+    const [completed] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(consultations)
+      .where(eq(consultations.status, "completed"));
+
+    return {
+      total: Number(total.count),
+      pending: Number(pending.count),
+      processing: Number(processing.count),
+      completed: Number(completed.count),
+    };
   }
 }
 
