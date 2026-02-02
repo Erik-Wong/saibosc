@@ -1,39 +1,43 @@
-import cloudbase from '@cloudbase/js-sdk';
+import { MongoClient, Db, Collection, Document } from 'mongodb';
 
-// Cloudbase 应用配置
-const cloudbaseConfig = {
-  env: process.env.NEXT_PUBLIC_CLOUDBASE_ENV_ID || '',
-};
+// 腾讯云云开发 MongoDB 连接字符串
+const MONGODB_URL = process.env.MONGODB_URL || '';
 
-let app: any = null;
+let client: MongoClient | null = null;
+let db: Db | null = null;
 
 /**
- * 获取 Cloudbase 应用实例
+ * 获取 MongoDB 客户端
  */
-export function getCloudbaseApp(): any {
-  if (!app) {
-    if (!cloudbaseConfig.env) {
-      throw new Error('NEXT_PUBLIC_CLOUDBASE_ENV_ID 环境变量未设置');
+export async function getMongoClient(): Promise<MongoClient> {
+  if (!client) {
+    if (!MONGODB_URL) {
+      throw new Error('MONGODB_URL 环境变量未设置');
     }
-    app = cloudbase.init(cloudbaseConfig);
+    client = new MongoClient(MONGODB_URL);
+    await client.connect();
   }
-  return app;
+  return client;
 }
 
 /**
- * 获取数据库实例
+ * 获取 MongoDB 数据库实例
  */
-export function getCloudbaseDB(): any {
-  const app = getCloudbaseApp();
-  return app.database();
+export async function getMongoDb(): Promise<Db> {
+  if (!db) {
+    const client = await getMongoClient();
+    const dbName = MONGODB_URL.match(/\/([^/?]+)(?:\?|$)/)?.[1] || 'tcb';
+    db = client.db(dbName);
+  }
+  return db;
 }
 
 /**
- * 获取集合引用
+ * 获取集合
  */
-export function getCollection(collectionName: string): any {
-  const db = getCloudbaseDB();
-  return db.collection(collectionName);
+export async function getCollection<T extends Document>(name: string): Promise<Collection<T>> {
+  const db = await getMongoDb();
+  return db.collection<T>(name);
 }
 
 /**
@@ -44,7 +48,7 @@ export function generateId(): string {
 }
 
 /**
- * 格式化日期为 Cloudbase 日期格式
+ * 格式化日期
  */
 export function formatDate(date: Date | string | undefined): Date | undefined {
   if (!date) return undefined;

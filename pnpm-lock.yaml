@@ -14,9 +14,6 @@ importers:
       '@aws-sdk/lib-storage':
         specifier: ^3.958.0
         version: 3.962.0(@aws-sdk/client-s3@3.962.0)
-      '@cloudbase/js-sdk':
-        specifier: ^2.25.3
-        version: 2.25.3
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.70.0(react@19.2.3))
@@ -131,6 +128,9 @@ importers:
       lucide-react:
         specifier: ^0.468.0
         version: 0.468.0(react@19.2.3)
+      mongodb:
+        specifier: ^7.0.0
+        version: 7.0.0
       next:
         specifier: 16.1.1
         version: 16.1.1(@babel/core@7.28.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -522,71 +522,6 @@ packages:
 
   '@cfworker/json-schema@4.1.1':
     resolution: {integrity: sha512-gAmrUZSGtKc3AiBL71iNWxDsyUC5uMaKKGdvzYsBoTW/xi42JQHl7eKV2OYzCUqvc+D2RCcf7EXY2iCyFIk6og==}
-
-  '@cloudbase/adapter-interface@0.7.1':
-    resolution: {integrity: sha512-BjHTAvIMSLxbp26SeT6qLiSSBygz3kAVno/PMwwBwjgzVkVUvuZGVcvf1mhHxY/BjdRGLrd6X60OgvymV/aAUw==}
-
-  '@cloudbase/adapter-wx_mp@1.2.1':
-    resolution: {integrity: sha512-Ner/G4Dztw8xzVdPxWrK7+V2T3XeiPosBJPA/Ek/HNBGI3QvJ9guiWK0qT0d1Fyy8VphZMA0lRC+BJvVeBFAng==}
-
-  '@cloudbase/ai@2.25.3':
-    resolution: {integrity: sha512-CN1bnHJlRY/npRq6b6veXWGDtv3xW5BG7RBrWlUBs4XbUAyRfzPGDV6EHkJ/8zLLACFQbde9fr6oTECbS17PVg==}
-
-  '@cloudbase/analytics@2.25.3':
-    resolution: {integrity: sha512-+cWLAGzGELNfZkmuEODVVVcvmwked6jwyNk0XqEGkxJjBvhR+Nkd22OUH7DEGCSUcfumLnGf1g4akvmhLjukJg==}
-
-  '@cloudbase/apis@2.25.3':
-    resolution: {integrity: sha512-IpThUx9mHsofXTSZp4xsOobAqX5m3Mi8CVUrigl6GBAczpi885P1BNakcMsIeQtHWV0KL1cvzVJ/qt/nfBak4Q==}
-
-  '@cloudbase/app@2.25.3':
-    resolution: {integrity: sha512-62U+Vubx9xVnqR4lYMDpAMr81W9OwbKo3y9HZlvUzr9mG1C69yv55Z38PG3icdAmEH+nMYoCmKaxFAW7+hB3MQ==}
-
-  '@cloudbase/auth@2.25.3':
-    resolution: {integrity: sha512-zcyHktKYljAsBk7fxwtOoscsjFi0W4GjKHQbH7MLu8mAtL5JQStTfLytKP7EtdbGEimuQLSCfoqd/kv5wK27VA==}
-
-  '@cloudbase/cloudrun@2.25.3':
-    resolution: {integrity: sha512-Ht7SLagUxc1HW0Tmg9R/Xl0phYOTOLUHFJvWqTexihZsJmjoRDmKpG14dwhPRZKH5mAzhbHZaTig16SSNbncDg==}
-
-  '@cloudbase/database@0.11.0':
-    resolution: {integrity: sha512-WgUsGqeoUaxcpzQ3vE/HrEcpbuXOPZMTrSRJoZUz6LEJnW47hbcIGF+XHaJnMtcRRM/gbgNGDAxChLYi1TatTg==}
-
-  '@cloudbase/functions@2.25.3':
-    resolution: {integrity: sha512-VbnnjxkJ3o2EG84XxBnnxnsKZB3pvOOFb2wuqxyB+RAdr8WT20WhqLNJcxm5t7md+/jWXgjRZYCmHNu4TMAdZQ==}
-
-  '@cloudbase/js-sdk@2.25.3':
-    resolution: {integrity: sha512-EhLXtsI2C4VEcTFaRgQY+QV9l/vHFIho0P7RiYhGUfWVd1ryTAvmgIcq8/NT1cG0x89zRfV4b699DrAriVfLiA==}
-
-  '@cloudbase/model@2.25.3':
-    resolution: {integrity: sha512-MzmjS02c/jfQ9lccOfn5eSTuZWocP5NytY0LEAdGncSU4B3WGKY97gTlHVCHqqbK+efOI7V2plGNUeUQUMVf+Q==}
-
-  '@cloudbase/mysql@2.25.3':
-    resolution: {integrity: sha512-JlQ+Bq85h+OxfEBBd5hNqtv0VQhX49zfa7Xapoyb2IMWWI3k43nrMWd4cNCHic+zTo0ocYi11r0Usn5Yi8ghBw==}
-
-  '@cloudbase/oauth@2.25.3':
-    resolution: {integrity: sha512-2kNVI8KkAkWpGGc7oysOXlLUavhEAFZ2U7ucT/DjXS8vYRPw/AeGQuGjjWtSH3IItLGnv9bGjqFvrnQeQ5SxTg==}
-    peerDependencies:
-      '@cloudbase/utilities': 2.25.0
-
-  '@cloudbase/realtime@2.25.3':
-    resolution: {integrity: sha512-oV3gyiw6+J2TB/SYx2xAY6DQRfD9f1IkUYoqdoYI5RIi8d/N6bpktYyuUgPbp2lx+VS8c5EWrgrSZnEDmNmgpQ==}
-
-  '@cloudbase/storage@2.25.3':
-    resolution: {integrity: sha512-KSVBaDRqBmFTeHvY2iVUjSFVab2bi/mezSlwYhTllGBcVc9yxCBJSrARaWF9jMFkuGw1vM6HuwTzL+t/vzUmDw==}
-
-  '@cloudbase/types@2.20.3':
-    resolution: {integrity: sha512-oBFj5hJ4eFc32OoOiE8UopL5lDacZReg56yNlbPGhoRLGbNe2Wk4QV+VeIo2n/TtVzo6Ctb7hQGmJ+peECIiuQ==}
-
-  '@cloudbase/types@2.25.3':
-    resolution: {integrity: sha512-NgZ+M6z2RsAdc3Iyj8n854+LR2957/zF1LTHqBr9fb+Vzd4gg7kQX9fbWcGbzH9hesdvl1PjMGULKGyoXnxBQg==}
-
-  '@cloudbase/utilities@2.20.3':
-    resolution: {integrity: sha512-SjRok91CfqiEHk1Mjzc9uW61CewssW3c8pjs+EPHb2et/C764W5mt3Gr2SP5yEw23X1HS50uNHXfWZu7ZbG4AQ==}
-
-  '@cloudbase/utilities@2.25.3':
-    resolution: {integrity: sha512-oek2M5B3XtWuCNuW/wLwK+E6N51jebWGwAd/BhasCMusoPoyGd2ZUAVunXvKDbFqkyroG/q1QBL3xNex4v4s5A==}
-
-  '@cloudbase/wx-cloud-client-sdk@1.8.4':
-    resolution: {integrity: sha512-NKjRyMEO5+3SLB5YHTcMQbXMr96cYV4Nj+JOaKurv83KysbYjlU+wVOdTqgXA5XDnHoakcl31c9cGrAMaMCNpg==}
 
   '@date-fns/tz@1.4.1':
     resolution: {integrity: sha512-P5LUNhtbj6YfI3iJjw5EL9eUAG6OitD0W3fWQcpQjDRc/QIsL0tRNuO1PcDvPccWL1fSTXXdE1ds+l95DV/OFA==}
@@ -1211,10 +1146,6 @@ packages:
     peerDependencies:
       '@langchain/core': ^1.0.0
 
-  '@mattiasbuelens/web-streams-adapter@0.1.0':
-    resolution: {integrity: sha512-oV4PyZfwJNtmFWhvlJLqYIX1Nn22ML8FZpS16ZUKv0hg7414xV1fjsGqxQzLT2dyK92TKxsJSwMOd7VNHAtPmA==}
-    engines: {node: '>= 12'}
-
   '@modelcontextprotocol/sdk@1.25.1':
     resolution: {integrity: sha512-yO28oVFFC7EBoiKdAn+VqRm+plcfv4v0xp6osG/VsCB0NlPZWi87ajbCZZ8f/RvOFLEu7//rSRmuZZ7lMoe3gQ==}
     engines: {node: '>=18'}
@@ -1224,6 +1155,9 @@ packages:
     peerDependenciesMeta:
       '@cfworker/json-schema':
         optional: true
+
+  '@mongodb-js/saslprep@1.4.5':
+    resolution: {integrity: sha512-k64Lbyb7ycCSXHSLzxVdb2xsKGPMvYZfCICXvDsI8Z65CeWQzTEKS4YmGbnqw+U9RBvLPTsB6UCmwkgsDTGWIw==}
 
   '@mswjs/interceptors@0.40.0':
     resolution: {integrity: sha512-EFd6cVbHsgLa6wa4RljGj6Wk75qoHxUSyc5asLyyPSyuhIcdS2Q3Phw6ImS1q+CkALthJRShiYfKANcQMuMqsQ==}
@@ -2356,6 +2290,12 @@ packages:
   '@types/uuid@10.0.0':
     resolution: {integrity: sha512-7gqG38EyHgyP1S+7+xomFtL+ZNHcKv6DwNaCZmJmo1vgMugyF3TCnXVg4t1uk89mLNwnLtnY3TpOpCOyp1/xHQ==}
 
+  '@types/webidl-conversions@7.0.3':
+    resolution: {integrity: sha512-CiJJvcRtIgzadHCYXw7dqEnMNRjhGZlYK05Mj9OyktqV8uVT8fD2BFOB7S1uwBE3Kj2Z+4UyPmFw/Ixgw/LAlA==}
+
+  '@types/whatwg-url@13.0.0':
+    resolution: {integrity: sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==}
+
   '@typescript-eslint/eslint-plugin@8.50.1':
     resolution: {integrity: sha512-PKhLGDq3JAg0Jk/aK890knnqduuI/Qj+udH7wCf0217IGi4gt+acgCyPVe79qoT+qKUvHMDQkwJeKW9fwl8Cyw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -2809,9 +2749,6 @@ packages:
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
-
-  core-js-pure@3.48.0:
-    resolution: {integrity: sha512-1slJgk89tWC51HQ1AEqG+s2VuwpTRr8ocu4n20QUcH1v9lAN0RXen0Q0AABa/DK1I7RrNWLucplOHMx8hfTGTw==}
 
   cors@2.8.5:
     resolution: {integrity: sha512-KIHbLJqu73RGr/hnbrO9uBeixNGuvSQjul/jdFvS/KFSIH1hWVd1ng7zOHx+YrEfInLG7q4n6GHQ9cDtxv/P6g==}
@@ -3904,9 +3841,6 @@ packages:
     resolution: {integrity: sha512-ZZow9HBI5O6EPgSJLUb8n2NKgmVWTwCvHGwFuJlMjvLFqlGG6pjirPhtdsseaLZjSibD8eegzmYpUZwoIlj2cQ==}
     engines: {node: '>=4.0'}
 
-  jwt-decode@3.1.2:
-    resolution: {integrity: sha512-UfpWE/VZn0iP50d8cz9NrZLM9lSWhcJ+0Gt/nm4by88UL+J1SiKN8/5dkjMmbEzwL2CAe+67GsegCbIKtbp75A==}
-
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
 
@@ -4064,6 +3998,9 @@ packages:
     resolution: {integrity: sha512-aisnrDP4GNe06UcKFnV5bfMNPBUw4jsLGaWwWfnH3v02GnBuXX2MCVn5RbrWo0j3pczUilYblq7fQ7Nw2t5XKw==}
     engines: {node: '>= 0.8'}
 
+  memory-pager@1.5.0:
+    resolution: {integrity: sha512-ZS4Bp4r/Zoeq6+NLJpP+0Zzm0pR8whtGPf1XExKLJBAczGMnSi3It14OiNCStjQjM6NU1okjQGSxgEZN8eBYKg==}
+
   merge-descriptors@2.0.0:
     resolution: {integrity: sha512-Snk314V5ayFLhp3fkUREub6WtjBfPdCPY1Ln8/8munuLuiYhsABgBVWsozAG+MWMbVEvcdcpbi9R7ww22l9Q3g==}
     engines: {node: '>=18'}
@@ -4116,6 +4053,37 @@ packages:
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
+
+  mongodb-connection-string-url@7.0.1:
+    resolution: {integrity: sha512-h0AZ9A7IDVwwHyMxmdMXKy+9oNlF0zFoahHiX3vQ8e3KFcSP3VmsmfvtRSuLPxmyv2vjIDxqty8smTgie/SNRQ==}
+    engines: {node: '>=20.19.0'}
+
+  mongodb@7.0.0:
+    resolution: {integrity: sha512-vG/A5cQrvGGvZm2mTnCSz1LUcbOPl83hfB6bxULKQ8oFZauyox/2xbZOoGNl+64m8VBrETkdGCDBdOsCr3F3jg==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      '@aws-sdk/credential-providers': ^3.806.0
+      '@mongodb-js/zstd': ^7.0.0
+      gcp-metadata: ^7.0.1
+      kerberos: ^7.0.0
+      mongodb-client-encryption: '>=7.0.0 <7.1.0'
+      snappy: ^7.3.2
+      socks: ^2.8.6
+    peerDependenciesMeta:
+      '@aws-sdk/credential-providers':
+        optional: true
+      '@mongodb-js/zstd':
+        optional: true
+      gcp-metadata:
+        optional: true
+      kerberos:
+        optional: true
+      mongodb-client-encryption:
+        optional: true
+      snappy:
+        optional: true
+      socks:
+        optional: true
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
@@ -4743,6 +4711,9 @@ packages:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
 
+  sparse-bitfield@3.0.3:
+    resolution: {integrity: sha512-kvzhi7vqKTfkh0PZU+2D2PIllw2ymqJKujUcyPMd9Y75Nv4nPbGJZXNhxsgdQab2BmlDct1YnfQCguEvHr7VsQ==}
+
   split2@4.2.0:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
     engines: {node: '>= 10.x'}
@@ -4872,9 +4843,6 @@ packages:
     resolution: {integrity: sha512-g9ljZiwki/LfxmQADO3dEY1CbpmXT5Hm2fJ+QaGKwSXUylMybePR7/67YW7jOrrvjEgL1Fmz5kzyAjWVWLlucg==}
     engines: {node: '>=6'}
 
-  text-encoding-shim@1.0.5:
-    resolution: {integrity: sha512-H7yYW+jRn4yhu60ygZ2f/eMhXPITRt4QSUTKzLm+eCaDsdX8avmgWpmtmHAzesjBVUTAypz9odu5RKUjX5HNYA==}
-
   tiny-invariant@1.3.3:
     resolution: {integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==}
 
@@ -4904,6 +4872,10 @@ packages:
   tough-cookie@6.0.0:
     resolution: {integrity: sha512-kXuRi1mtaKMrsLUxz3sQYvVl37B0Ns6MzfrtV5DvJceE9bPyspOqk9xxv7XbZWcfLWbFmm997vl83qUWVJA64w==}
     engines: {node: '>=16'}
+
+  tr46@5.1.1:
+    resolution: {integrity: sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==}
+    engines: {node: '>=18'}
 
   transliteration@2.6.0:
     resolution: {integrity: sha512-T6frfMj7N5xNK0l+duIzIWKxkc9ewG72uv7NeOs4dIoysqTnYpwxeVEE5qYdKKmy7hby55ah0wNUoMaLsB2Zjw==}
@@ -5055,9 +5027,13 @@ packages:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
     engines: {node: '>= 8'}
 
-  web-streams-polyfill@4.2.0:
-    resolution: {integrity: sha512-0rYDzGOh9EZpig92umN5g5D/9A1Kff7k0/mzPSSCY8jEQeYkgRMoY7LhbXtUCWzLCMX0TUE9aoHkjFNB7D9pfA==}
-    engines: {node: '>= 8'}
+  webidl-conversions@7.0.0:
+    resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
+    engines: {node: '>=12'}
+
+  whatwg-url@14.2.0:
+    resolution: {integrity: sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==}
+    engines: {node: '>=18'}
 
   which-boxed-primitive@1.1.1:
     resolution: {integrity: sha512-TbX3mj8n0odCBFVlY8AxkqcHASw3L60jIuF8jFP78az3C2YhmGvqbHBpAjTRH2/xqYunrJ9g1jSyjCjpoWzIAA==}
@@ -5853,131 +5829,6 @@ snapshots:
 
   '@cfworker/json-schema@4.1.1': {}
 
-  '@cloudbase/adapter-interface@0.7.1': {}
-
-  '@cloudbase/adapter-wx_mp@1.2.1':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      web-streams-polyfill: 4.2.0
-
-  '@cloudbase/ai@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-      '@mattiasbuelens/web-streams-adapter': 0.1.0
-      text-encoding-shim: 1.0.5
-      web-streams-polyfill: 4.2.0
-
-  '@cloudbase/analytics@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/apis@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/app@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      '@cloudbase/adapter-wx_mp': 1.2.1
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/auth@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-wx_mp': 1.2.1
-      '@cloudbase/oauth': 2.25.3(@cloudbase/utilities@2.25.3)
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/cloudrun@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/database@0.11.0':
-    dependencies:
-      bson: 7.1.1
-
-  '@cloudbase/functions@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      '@cloudbase/cloudrun': 2.25.3
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/js-sdk@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      '@cloudbase/ai': 2.25.3
-      '@cloudbase/analytics': 2.25.3
-      '@cloudbase/apis': 2.25.3
-      '@cloudbase/app': 2.25.3
-      '@cloudbase/auth': 2.25.3
-      '@cloudbase/cloudrun': 2.25.3
-      '@cloudbase/database': 0.11.0
-      '@cloudbase/functions': 2.25.3
-      '@cloudbase/model': 2.25.3
-      '@cloudbase/mysql': 2.25.3
-      '@cloudbase/realtime': 2.25.3
-      '@cloudbase/storage': 2.25.3
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/model@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-      '@cloudbase/wx-cloud-client-sdk': 1.8.4
-
-  '@cloudbase/mysql@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.20.3
-      '@cloudbase/utilities': 2.20.3
-      '@cloudbase/wx-cloud-client-sdk': 1.8.4
-
-  '@cloudbase/oauth@2.25.3(@cloudbase/utilities@2.25.3)':
-    dependencies:
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/realtime@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.25.3
-      lodash: 4.17.21
-
-  '@cloudbase/storage@2.25.3':
-    dependencies:
-      '@cloudbase/types': 2.25.3
-      '@cloudbase/utilities': 2.25.3
-
-  '@cloudbase/types@2.20.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-
-  '@cloudbase/types@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-
-  '@cloudbase/utilities@2.20.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      '@cloudbase/types': 2.20.3
-      jwt-decode: 3.1.2
-
-  '@cloudbase/utilities@2.25.3':
-    dependencies:
-      '@cloudbase/adapter-interface': 0.7.1
-      '@cloudbase/types': 2.25.3
-      jwt-decode: 3.1.2
-
-  '@cloudbase/wx-cloud-client-sdk@1.8.4':
-    dependencies:
-      '@cloudbase/adapter-wx_mp': 1.2.1
-      '@cloudbase/auth': 2.25.3
-      core-js-pure: 3.48.0
-
   '@date-fns/tz@1.4.1': {}
 
   '@dotenvx/dotenvx@1.51.4':
@@ -6428,8 +6279,6 @@ snapshots:
     transitivePeerDependencies:
       - ws
 
-  '@mattiasbuelens/web-streams-adapter@0.1.0': {}
-
   '@modelcontextprotocol/sdk@1.25.1(@cfworker/json-schema@4.1.1)(hono@4.11.3)(zod@3.25.76)':
     dependencies:
       '@hono/node-server': 1.19.7(hono@4.11.3)
@@ -6453,6 +6302,10 @@ snapshots:
     transitivePeerDependencies:
       - hono
       - supports-color
+
+  '@mongodb-js/saslprep@1.4.5':
+    dependencies:
+      sparse-bitfield: 3.0.3
 
   '@mswjs/interceptors@0.40.0':
     dependencies:
@@ -7688,6 +7541,12 @@ snapshots:
 
   '@types/uuid@10.0.0': {}
 
+  '@types/webidl-conversions@7.0.3': {}
+
+  '@types/whatwg-url@13.0.0':
+    dependencies:
+      '@types/webidl-conversions': 7.0.3
+
   '@typescript-eslint/eslint-plugin@8.50.1(@typescript-eslint/parser@8.50.1(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.2
@@ -8139,8 +7998,6 @@ snapshots:
   cookie@0.7.2: {}
 
   cookie@1.1.1: {}
-
-  core-js-pure@3.48.0: {}
 
   cors@2.8.5:
     dependencies:
@@ -9346,8 +9203,6 @@ snapshots:
       object.assign: 4.1.7
       object.values: 1.2.1
 
-  jwt-decode@3.1.2: {}
-
   keyv@4.5.4:
     dependencies:
       json-buffer: 3.0.1
@@ -9467,6 +9322,8 @@ snapshots:
 
   media-typer@1.1.0: {}
 
+  memory-pager@1.5.0: {}
+
   merge-descriptors@2.0.0: {}
 
   merge-stream@2.0.0: {}
@@ -9507,6 +9364,17 @@ snapshots:
       brace-expansion: 2.0.2
 
   minimist@1.2.8: {}
+
+  mongodb-connection-string-url@7.0.1:
+    dependencies:
+      '@types/whatwg-url': 13.0.0
+      whatwg-url: 14.2.0
+
+  mongodb@7.0.0:
+    dependencies:
+      '@mongodb-js/saslprep': 1.4.5
+      bson: 7.1.1
+      mongodb-connection-string-url: 7.0.1
 
   ms@2.1.3: {}
 
@@ -10253,6 +10121,10 @@ snapshots:
 
   source-map@0.6.1: {}
 
+  sparse-bitfield@3.0.3:
+    dependencies:
+      memory-pager: 1.5.0
+
   split2@4.2.0: {}
 
   stable-hash@0.0.5: {}
@@ -10389,8 +10261,6 @@ snapshots:
 
   tapable@2.3.0: {}
 
-  text-encoding-shim@1.0.5: {}
-
   tiny-invariant@1.3.3: {}
 
   tinyexec@1.0.2: {}
@@ -10415,6 +10285,10 @@ snapshots:
   tough-cookie@6.0.0:
     dependencies:
       tldts: 7.0.19
+
+  tr46@5.1.1:
+    dependencies:
+      punycode: 2.3.1
 
   transliteration@2.6.0: {}
 
@@ -10608,7 +10482,12 @@ snapshots:
 
   web-streams-polyfill@3.3.3: {}
 
-  web-streams-polyfill@4.2.0: {}
+  webidl-conversions@7.0.0: {}
+
+  whatwg-url@14.2.0:
+    dependencies:
+      tr46: 5.1.1
+      webidl-conversions: 7.0.0
 
   which-boxed-primitive@1.1.1:
     dependencies:

@@ -15,7 +15,7 @@ export class ConsultationManager {
    */
   async createConsultation(data: InsertConsultation): Promise<Consultation> {
     const validated = insertConsultationSchema.parse(data);
-    const collection = getCollection(this.collectionName);
+    const collection = await getCollection<any>(this.collectionName);
     
     const now = new Date();
     const consultation: Consultation = {
@@ -27,8 +27,8 @@ export class ConsultationManager {
       updatedAt: undefined,
     };
     
-    const result = await collection.add(consultation);
-    consultation.id = result.id;
+    const result = await collection.insertOne(consultation);
+    consultation.id = result.insertedId.toString();
     
     return consultation;
   }
@@ -46,40 +46,33 @@ export class ConsultationManager {
     };
   } = {}): Promise<Consultation[]> {
     const { skip = 0, limit = 10, filters = {} } = options;
-    const collection = getCollection(this.collectionName);
+    const collection = await getCollection<any>(this.collectionName);
     
     // 构建查询条件
-    let query = collection;
+    const query: any = {};
     
     if (filters.status) {
-      query = query.where({
-        status: filters.status
-      });
+      query.status = filters.status;
     }
     
     if (filters.phone) {
-      query = query.where({
-        phone: new RegExp(filters.phone, 'i')
-      });
+      query.phone = { $regex: filters.phone, $options: 'i' };
     }
     
     if (filters.keyword) {
-      const db = collection.db;
-      const command = db.command;
-      query = query.where(command.or([
-        { name: new RegExp(filters.keyword, 'i') },
-        { company: new RegExp(filters.keyword, 'i') },
-        { requirement: new RegExp(filters.keyword, 'i') },
-      ]));
+      query.$or = [
+        { name: { $regex: filters.keyword, $options: 'i' } },
+        { company: { $regex: filters.keyword, $options: 'i' } },
+        { requirement: { $regex: filters.keyword, $options: 'i' } },
+      ];
     }
     
-    const result = await query
-      .orderBy('createdAt', 'desc')
+    return collection
+      .find(query)
+      .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
-      .get();
-    
-    return result.data.map((item: any) => this.normalizeData(item));
+      .toArray();
   }
 
   /**
@@ -90,49 +83,36 @@ export class ConsultationManager {
     phone?: string;
     keyword?: string;
   }): Promise<number> {
-    const collection = getCollection(this.collectionName);
+    const collection = await getCollection<any>(this.collectionName);
     
-    // 构建查询条件
-    let query = collection;
+    const query: any = {};
     
     if (filters?.status) {
-      query = query.where({
-        status: filters.status
-      });
+      query.status = filters.status;
     }
     
     if (filters?.phone) {
-      query = query.where({
-        phone: new RegExp(filters.phone, 'i')
-      });
+      query.phone = { $regex: filters.phone, $options: 'i' };
     }
     
     if (filters?.keyword) {
-      const db = collection.db;
-      const command = db.command;
-      query = query.where(command.or([
-        { name: new RegExp(filters.keyword, 'i') },
-        { company: new RegExp(filters.keyword, 'i') },
-        { requirement: new RegExp(filters.keyword, 'i') },
-      ]));
+      query.$or = [
+        { name: { $regex: filters.keyword, $options: 'i' } },
+        { company: { $regex: filters.keyword, $options: 'i' } },
+        { requirement: { $regex: filters.keyword, $options: 'i' } },
+      ];
     }
     
-    const result = await query.count();
-    return result.total;
+    return collection.countDocuments(query);
   }
 
   /**
    * 根据 ID 获取咨询记录
    */
   async getConsultationById(id: string): Promise<Consultation | null> {
-    const collection = getCollection(this.collectionName);
-    const result = await collection.doc(id).get();
-    
-    if (result.data.length === 0) {
-      return null;
-    }
-    
-    return this.normalizeData(result.data[0]);
+    const collection = await getCollection<any>(this.collectionName);
+    const consultation = await collection.findOne({ _id: id });
+    return consultation || null;
   }
 
   /**
@@ -140,29 +120,29 @@ export class ConsultationManager {
    */
   async updateConsultation(id: string, data: UpdateConsultation): Promise<Consultation | null> {
     const validated = updateConsultationSchema.parse(data);
-    const collection = getCollection(this.collectionName);
+    const collection = await getCollection<any>(this.collectionName);
     
     const updateData: Partial<Consultation> = {
       ...validated,
       updatedAt: new Date(),
     };
     
-    const result = await collection.doc(id).update(updateData);
+    const result = await collection.findOneAndUpdate(
+      { _id: id },
+      { $set: updateData },
+      { returnDocument: 'after' }
+    );
     
-    if (result.updated === 0) {
-      return null;
-    }
-    
-    return this.getConsultationById(id);
+    return result || null;
   }
 
   /**
    * 删除咨询记录
    */
   async deleteConsultation(id: string): Promise<boolean> {
-    const collection = getCollection(this.collectionName);
-    const result = await collection.doc(id).remove();
-    return result.deleted > 0;
+    const collection = await getCollection<any>(this.collectionName);
+    const result = await collection.deleteOne({ _id: id });
+    return result.deletedCount > 0;
   }
 
   /**
@@ -174,32 +154,16 @@ export class ConsultationManager {
     processing: number;
     completed: number;
   }> {
-    const collection = getCollection(this.collectionName);
+    const collection = await getCollection<any>(this.collectionName);
     
     const [total, pending, processing, completed] = await Promise.all([
-      collection.count(),
-      collection.where({ status: 'pending' }).count(),
-      collection.where({ status: 'processing' }).count(),
-      collection.where({ status: 'completed' }).count(),
+      collection.countDocuments({}),
+      collection.countDocuments({ status: 'pending' }),
+      collection.countDocuments({ status: 'processing' }),
+      collection.countDocuments({ status: 'completed' }),
     ]);
     
-    return { 
-      total: total.total, 
-      pending: pending.total, 
-      processing: processing.total, 
-      completed: completed.total 
-    };
-  }
-
-  /**
-   * 规范化数据（处理日期格式）
-   */
-  private normalizeData(data: any): Consultation {
-    return {
-      ...data,
-      createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
-      updatedAt: data.updatedAt ? new Date(data.updatedAt) : undefined,
-    };
+    return { total, pending, processing, completed };
   }
 }
 
