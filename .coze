@@ -10,3 +10,7 @@ deps = ["git"] # -> apt install git
 build = ["bash","./scripts/build.sh"]
 run = ["bash","./scripts/start.sh"]
 deps = ["git"] # -> apt install git
+
+# 自定义域名配置
+[domain]
+name = "saibosc.com"
