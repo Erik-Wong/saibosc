@@ -110,7 +110,7 @@ export class ConsultationManager {
     const validated = updateConsultationSchema.parse(data);
     const [consultation] = await db
       .update(consultations)
-      .set({ ...validated, updatedAt: new Date() })
+      .set({ ...validated, updatedAt: new Date().toISOString() })
       .where(eq(consultations.id, id))
       .returning();
     return consultation || null;

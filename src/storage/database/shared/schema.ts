@@ -1,89 +1,55 @@
-import { sql } from "drizzle-orm";
-import {
-  pgTable,
-  text,
-  varchar,
-  timestamp,
-  boolean,
-  integer,
-  jsonb,
-  index,
-} from "drizzle-orm/pg-core";
-import { createSchemaFactory } from "drizzle-zod";
-import { z } from "zod";
+import { pgTable, index, varchar, text, timestamp, unique, jsonb, integer, boolean } from "drizzle-orm/pg-core"
+import { sql } from "drizzle-orm"
+import { createSchemaFactory } from "drizzle-zod"
+import { z } from "zod"
 
-// 咨询表单数据表
-export const consultations = pgTable(
-  "consultations",
-  {
-    id: varchar("id", { length: 36 })
-      .primaryKey()
-      .default(sql`gen_random_uuid()`),
-    name: varchar("name", { length: 128 }).notNull(),
-    phone: varchar("phone", { length: 20 }).notNull(),
-    company: varchar("company", { length: 255 }).notNull(),
-    requirement: text("requirement").notNull(),
-    status: varchar("status", { length: 50 }).notNull().default("pending"), // pending, processing, completed
-    remark: text("remark"), // 备注信息
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
-      .notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }),
-  },
-  (table) => ({
-    phoneIdx: index("consultations_phone_idx").on(table.phone),
-    statusIdx: index("consultations_status_idx").on(table.status),
-    createdAtIdx: index("consultations_created_at_idx").on(table.createdAt),
-  })
-);
+const gen_random_uuid = () => sql`gen_random_uuid()`
 
-// 网站内容板块表
-export const websiteSections = pgTable(
-  "website_sections",
-  {
-    id: varchar("id", { length: 36 })
-      .primaryKey()
-      .default(sql`gen_random_uuid()`),
-    sectionKey: varchar("section_key", { length: 50 }).notNull().unique(), // 板块唯一标识：advantages, features, workflow, pricing
-    sectionTitle: varchar("section_title", { length: 255 }).notNull(), // 板块标题
-    sectionDescription: text("section_description"), // 板块描述
-    items: jsonb("items").notNull(), // 板块内容项的JSON数组
-    displayOrder: integer("display_order").notNull().default(0), // 显示顺序
-    isActive: boolean("is_active").notNull().default(true), // 是否启用
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
-      .notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }),
-  },
-  (table) => ({
-    sectionKeyIdx: index("website_sections_section_key_idx").on(
-      table.sectionKey
-    ),
-    displayOrderIdx: index("website_sections_display_order_idx").on(
-      table.displayOrder
-    ),
-  })
-);
 
-// 网站主题设置表
-export const themeSettings = pgTable(
-  "theme_settings",
-  {
-    id: varchar("id", { length: 36 })
-      .primaryKey()
-      .default(sql`gen_random_uuid()`),
-    key: varchar("key", { length: 50 }).notNull().unique(), // 设置键：theme
-    value: text("value").notNull(), // 设置值：dark, light
-    description: text("description"), // 设置描述
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
-      .notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }),
-  },
-  (table) => ({
-    keyIdx: index("theme_settings_key_idx").on(table.key),
-  })
-);
+
+export const consultations = pgTable("consultations", {
+	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
+	name: varchar({ length: 128 }).notNull(),
+	phone: varchar({ length: 20 }).notNull(),
+	company: varchar({ length: 255 }).notNull(),
+	requirement: text().notNull(),
+	status: varchar({ length: 50 }).default('pending').notNull(),
+	remark: text(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("consultations_created_at_idx").using("btree", table.createdAt.asc().nullsLast().op("timestamptz_ops")),
+	index("consultations_phone_idx").using("btree", table.phone.asc().nullsLast().op("text_ops")),
+	index("consultations_status_idx").using("btree", table.status.asc().nullsLast().op("text_ops")),
+]);
+
+export const themeSettings = pgTable("theme_settings", {
+	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
+	key: varchar({ length: 50 }).notNull(),
+	value: text().notNull(),
+	description: text(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("theme_settings_key_idx").using("btree", table.key.asc().nullsLast().op("text_ops")),
+	unique("theme_settings_key_key").on(table.key),
+]);
+
+export const websiteSections = pgTable("website_sections", {
+	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
+	sectionKey: varchar("section_key", { length: 50 }).notNull(),
+	sectionTitle: varchar("section_title", { length: 255 }).notNull(),
+	sectionDescription: text("section_description"),
+	items: jsonb().notNull(),
+	displayOrder: integer("display_order").default(0).notNull(),
+	isActive: boolean("is_active").default(true).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("website_sections_display_order_idx").using("btree", table.displayOrder.asc().nullsLast().op("int4_ops")),
+	index("website_sections_section_key_idx").using("btree", table.sectionKey.asc().nullsLast().op("text_ops")),
+	unique("website_sections_section_key_unique").on(table.sectionKey),
+]);
 
 // 使用 createSchemaFactory 配置 date coercion
 const { createInsertSchema: createCoercedInsertSchema } = createSchemaFactory({

@@ -70,7 +70,7 @@ export class WebsiteSectionManager {
     const validated = updateWebsiteSectionSchema.parse(data);
     const [section] = await db
       .update(websiteSections)
-      .set({ ...validated, updatedAt: new Date() })
+      .set({ ...validated, updatedAt: new Date().toISOString() })
       .where(eq(websiteSections.id, id))
       .returning();
     return section || null;

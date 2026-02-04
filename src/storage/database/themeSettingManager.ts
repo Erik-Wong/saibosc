@@ -52,7 +52,7 @@ export class ThemeSettingManager {
         .update(themeSettings)
         .set({
           ...data,
-          updatedAt: new Date(),
+          updatedAt: new Date().toISOString(),
         })
         .where(eq(themeSettings.key, key))
         .returning();
