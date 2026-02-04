@@ -2,7 +2,13 @@ import type { NextConfig } from 'next';
 import path from 'path';
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: path.resolve(__dirname, '../../'),
+  // 设置项目根目录
+  ...(process.env.NODE_ENV === 'development' ? {
+    turbopack: {
+      root: path.resolve(__dirname),
+    },
+  } : {}),
+  // outputFileTracingRoot: path.resolve(__dirname, '../../'),
   /* config options here */
   allowedDevOrigins: ['*.dev.coze.site', 'saibosc.com', 'www.saibosc.com'],
   images: {
