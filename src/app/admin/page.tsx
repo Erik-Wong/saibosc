@@ -191,6 +191,20 @@ export default function AdminPage() {
       }
     };
     loadTheme();
+
+    // 检查并初始化数据库
+    const checkAndInitDatabase = async () => {
+      try {
+        const response = await fetch('/api/database/init');
+        const result = await response.json();
+        if (result.success && result.data.initialized) {
+          console.log('数据库已初始化');
+        }
+      } catch (error) {
+        console.error('检查数据库状态失败:', error);
+      }
+    };
+    checkAndInitDatabase();
   }, []);
 
   // 切换主页主题
@@ -386,6 +400,13 @@ export default function AdminPage() {
             >
               <Palette className="w-4 h-4 mr-2" />
               主题管理
+            </TabsTrigger>
+            <TabsTrigger
+              value="database"
+              className="!text-white opacity-80 hover:!opacity-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:opacity-100 transition-all duration-300 !font-semibold"
+            >
+              <Settings className="w-4 h-4 mr-2" />
+              数据管理
             </TabsTrigger>
           </TabsList>
 
@@ -834,6 +855,177 @@ export default function AdminPage() {
                       )}
                     </Button>
                   </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* 数据管理标签页 */}
+          <TabsContent value="database" className="space-y-6">
+            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-white text-xl font-bold">数据库管理</CardTitle>
+                <CardDescription className="text-slate-300">
+                  初始化、备份和恢复数据库数据
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="pt-6">
+                <div className="space-y-6">
+                  {/* 数据库状态 */}
+                  <div className="p-6 rounded-xl bg-slate-900 border-2 border-slate-700">
+                    <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                      <Settings className="w-5 h-5 text-cyan-400" />
+                      数据库状态
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-slate-800 rounded-lg p-4">
+                        <div className="text-slate-400 text-sm mb-1">网站板块</div>
+                        <div className="text-2xl font-bold text-white">{websiteSections.length}</div>
+                      </div>
+                      <div className="bg-slate-800 rounded-lg p-4">
+                        <div className="text-slate-400 text-sm mb-1">咨询记录</div>
+                        <div className="text-2xl font-bold text-white">{total}</div>
+                      </div>
+                      <div className="bg-slate-800 rounded-lg p-4">
+                        <div className="text-slate-400 text-sm mb-1">主题设置</div>
+                        <div className="text-2xl font-bold text-white">{homepageTheme}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 数据库操作 */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* 初始化数据库 */}
+                    <Card className="bg-slate-800 border-2 border-slate-700 hover:border-cyan-500 transition-all duration-300">
+                      <CardHeader>
+                        <CardTitle className="text-white text-lg font-bold">初始化数据库</CardTitle>
+                        <CardDescription className="text-slate-400">
+                          创建默认的网站板块和主题设置
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-slate-300 text-sm mb-4">
+                          如果数据库为空或数据丢失，可以执行初始化操作来恢复默认数据。
+                        </p>
+                        <Button
+                          onClick={async () => {
+                            if (!confirm('确定要初始化数据库吗？这会创建默认数据。')) return;
+                            try {
+                              const response = await fetch('/api/database/init', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                              });
+                              const result = await response.json();
+                              if (result.success) {
+                                alert('数据库初始化成功！');
+                                loadWebsiteSections();
+                                window.location.reload();
+                              } else {
+                                alert('初始化失败：' + result.error);
+                              }
+                            } catch (error) {
+                              alert('初始化失败，请稍后重试');
+                            }
+                          }}
+                          className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold w-full"
+                        >
+                          初始化数据库
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    {/* 导出数据 */}
+                    <Card className="bg-slate-800 border-2 border-slate-700 hover:border-cyan-500 transition-all duration-300">
+                      <CardHeader>
+                        <CardTitle className="text-white text-lg font-bold">导出数据</CardTitle>
+                        <CardDescription className="text-slate-400">
+                          备份所有数据库数据到 JSON 文件
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-slate-300 text-sm mb-4">
+                          导出所有网站板块、咨询记录和主题设置，用于备份或迁移。
+                        </p>
+                        <Button
+                          onClick={async () => {
+                            try {
+                              const response = await fetch('/api/database/export');
+                              const result = await response.json();
+                              if (result.success) {
+                                const dataStr = JSON.stringify(result.data, null, 2);
+                                const blob = new Blob([dataStr], { type: 'application/json' });
+                                const url = URL.createObjectURL(blob);
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = `database-backup-${new Date().toISOString().split('T')[0]}.json`;
+                                a.click();
+                                URL.revokeObjectURL(url);
+                              } else {
+                                alert('导出失败：' + result.error);
+                              }
+                            } catch (error) {
+                              alert('导出失败，请稍后重试');
+                            }
+                          }}
+                          className="!bg-gradient-to-r from-green-600 to-emerald-700 hover:!from-green-500 hover:!to-emerald-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold w-full"
+                        >
+                          导出数据
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* 导入数据 */}
+                  <Card className="bg-slate-800 border-2 border-slate-700 hover:border-cyan-500 transition-all duration-300">
+                    <CardHeader>
+                      <CardTitle className="text-white text-lg font-bold">导入数据</CardTitle>
+                      <CardDescription className="text-slate-400">
+                        从 JSON 文件恢复数据库数据
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-slate-300 text-sm mb-4">
+                        上传之前导出的 JSON 文件，恢复数据库内容。注意：导入会更新已存在的数据。
+                      </p>
+                      <input
+                        type="file"
+                        accept=".json"
+                        id="importFile"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+
+                          try {
+                            const text = await file.text();
+                            const data = JSON.parse(text);
+                            const response = await fetch('/api/database/import', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify(data),
+                            });
+                            const result = await response.json();
+                            if (result.success) {
+                              alert(result.message);
+                              loadWebsiteSections();
+                              loadConsultations();
+                            } else {
+                              alert('导入失败：' + result.error);
+                            }
+                          } catch (error) {
+                            alert('导入失败，请检查文件格式');
+                          }
+                          e.target.value = '';
+                        }}
+                      />
+                      <Button
+                        onClick={() => document.getElementById('importFile')?.click()}
+                        className="!bg-gradient-to-r from-blue-600 to-indigo-700 hover:!from-blue-500 hover:!to-indigo-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold w-full"
+                      >
+                        选择文件并导入
+                      </Button>
+                    </CardContent>
+                  </Card>
                 </div>
               </CardContent>
             </Card>
