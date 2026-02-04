@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -103,7 +103,7 @@ export default function AdminPage() {
   const [loadingTheme, setLoadingTheme] = useState(false);
 
   // 加载咨询列表
-  const loadConsultations = async () => {
+  const loadConsultations = useCallback(async () => {
     setLoadingConsultations(true);
     try {
       const params = new URLSearchParams({
@@ -118,19 +118,23 @@ export default function AdminPage() {
       const result = await response.json();
 
       if (result.success) {
-        setConsultations(result.data);
+        setConsultations(result.data || []);
         setTotal(result.pagination.total);
         setTotalPages(result.pagination.totalPages);
+      } else {
+        console.error('加载失败:', result.error);
+        setConsultations([]);
       }
     } catch (error) {
       console.error('加载失败:', error);
+      setConsultations([]);
     } finally {
       setLoadingConsultations(false);
     }
-  };
+  }, [page, filters.status, filters.phone, filters.keyword]);
 
   // 加载统计数据
-  const loadStatistics = async () => {
+  const loadStatistics = useCallback(async () => {
     try {
       const response = await fetch('/api/consultations/statistics');
       const result = await response.json();
@@ -140,10 +144,10 @@ export default function AdminPage() {
     } catch (error) {
       console.error('加载统计失败:', error);
     }
-  };
+  }, []);
 
   // 加载网站内容
-  const loadWebsiteSections = async () => {
+  const loadWebsiteSections = useCallback(async () => {
     setLoadingSections(true);
     try {
       const response = await fetch('/api/website-sections');
@@ -160,18 +164,18 @@ export default function AdminPage() {
     } finally {
       setLoadingSections(false);
     }
-  };
+  }, []);
 
   // 加载咨询和统计数据（依赖于 page 和 filters）
   useEffect(() => {
     loadConsultations();
     loadStatistics();
-  }, [page, filters]);
+  }, [loadConsultations, loadStatistics]);
 
   // 加载网站内容（只在组件挂载时加载一次）
   useEffect(() => {
     loadWebsiteSections();
-  }, []);
+  }, [loadWebsiteSections]);
 
   // 加载主题设置
   useEffect(() => {
