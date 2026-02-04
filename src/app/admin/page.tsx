@@ -149,20 +149,29 @@ export default function AdminPage() {
       const response = await fetch('/api/website-sections');
       const result = await response.json();
       if (result.success) {
-        setWebsiteSections(result.data);
+        setWebsiteSections(result.data || []);
+      } else {
+        console.error('加载网站内容失败:', result.error);
+        setWebsiteSections([]);
       }
     } catch (error) {
       console.error('加载网站内容失败:', error);
+      setWebsiteSections([]);
     } finally {
       setLoadingSections(false);
     }
   };
 
+  // 加载咨询和统计数据（依赖于 page 和 filters）
   useEffect(() => {
     loadConsultations();
     loadStatistics();
-    loadWebsiteSections();
   }, [page, filters]);
+
+  // 加载网站内容（只在组件挂载时加载一次）
+  useEffect(() => {
+    loadWebsiteSections();
+  }, []);
 
   // 加载主题设置
   useEffect(() => {
