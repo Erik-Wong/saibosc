@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { websiteSectionManager } from "@/storage/database/websiteSectionManager";
-import { themeSettingManager } from "@/storage/database/themeSettingManager";
 import { ThemeSettingManager } from "@/storage/database/themeSettingManager";
 
 /**
