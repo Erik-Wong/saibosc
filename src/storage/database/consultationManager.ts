@@ -71,16 +71,15 @@ export class ConsultationManager {
       .where(conditions.length > 0 ? and(...conditions) : undefined);
 
     // 查询数据
-    let query = db
+    const query = db
       .select()
       .from(consultations)
       .orderBy(desc(consultations.createdAt));
 
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-    }
-
-    const data = await query.limit(limit).offset(skip);
+    const data = await (conditions.length > 0
+      ? query.where(and(...conditions))
+      : query
+    ).limit(limit).offset(skip);
 
     return {
       data,
