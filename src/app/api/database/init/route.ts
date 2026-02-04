@@ -9,7 +9,15 @@ import { ThemeSettingManager } from "@/storage/database/themeSettingManager";
  */
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // 尝试解析请求体，如果为空则使用默认值
+    let body: { force?: boolean } = {};
+    try {
+      body = await request.json();
+    } catch (e) {
+      // 请求体为空或无效，使用默认值
+      body = {};
+    }
+
     const { force = false } = body;
 
     // 初始化网站板块数据

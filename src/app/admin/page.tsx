@@ -197,7 +197,21 @@ export default function AdminPage() {
       try {
         const response = await fetch('/api/database/init');
         const result = await response.json();
-        if (result.success && result.data.initialized) {
+        if (result.success && !result.data.initialized) {
+          console.log('数据库未初始化，开始初始化...');
+          // 自动初始化数据库
+          const initResponse = await fetch('/api/database/init', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({}),
+          });
+          const initResult = await initResponse.json();
+          if (initResult.success) {
+            console.log('数据库自动初始化成功');
+          } else {
+            console.error('数据库自动初始化失败:', initResult.error);
+          }
+        } else if (result.success && result.data.initialized) {
           console.log('数据库已初始化');
         }
       } catch (error) {
@@ -914,6 +928,7 @@ export default function AdminPage() {
                               const response = await fetch('/api/database/init', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({}),
                               });
                               const result = await response.json();
                               if (result.success) {
