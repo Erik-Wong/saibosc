@@ -117,11 +117,18 @@ function checkEnvVariables() {
 
 // 生成连接字符串
 function getConnectionString() {
-  const host = process.env.PG_HOST || 'localhost';
-  const port = process.env.PG_PORT || '5432';
+  let host = process.env.PG_HOST || 'localhost';
+  let port = process.env.PG_PORT || '5432';
   const database = process.env.PG_DATABASE || 'postgres';
   const user = process.env.PG_USER || 'postgres';
   const password = process.env.PG_PASSWORD || '';
+
+  // 如果 host 包含端口，从 host 中提取
+  if (host.includes(':')) {
+    const [hostPart, portPart] = host.split(':');
+    host = hostPart;
+    port = portPart;
+  }
 
   const ssl = process.env.PG_SSL === 'true' ? '?sslmode=require' : '';
 

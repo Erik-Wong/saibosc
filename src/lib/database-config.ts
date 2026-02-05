@@ -104,9 +104,19 @@ function getConfigFromFile(): DatabaseConfig | null {
  * 从环境变量读取数据库配置
  */
 function getConfigFromEnv(): DatabaseConfig {
+  let host = process.env.PG_HOST || process.env.DATABASE_HOST || 'localhost';
+  let port = parseInt(process.env.PG_PORT || process.env.DATABASE_PORT || '5432');
+
+  // 如果 host 包含端口，从 host 中提取
+  if (host.includes(':')) {
+    const [hostPart, portPart] = host.split(':');
+    host = hostPart;
+    port = parseInt(portPart);
+  }
+
   return {
-    host: process.env.PG_HOST || process.env.DATABASE_HOST || 'localhost',
-    port: parseInt(process.env.PG_PORT || process.env.DATABASE_PORT || '5432'),
+    host,
+    port,
     database: process.env.PG_DATABASE || process.env.DATABASE_NAME || 'saibosc',
     username: process.env.PG_USER || process.env.DATABASE_USER || 'postgres',
     password: process.env.PG_PASSWORD || process.env.DATABASE_PASSWORD || '',
