@@ -571,44 +571,93 @@ export const useStore = create<Store>((set) => ({
 
 ## 部署指南
 
-### 本地开发
+本项目支持多种部署方式，选择最适合你的场景：
+
+### 🐳 方式一：Docker + Docker Compose（推荐）
+
+**适合场景：** 首次部署、快速迭代、需要环境一致性
+
+**快速开始：**
 
 ```bash
-coze dev
+# 1. 配置环境变量
+cp .env.example .env
+nano .env  # 修改 DB_PASSWORD 和 SITE_URL
+
+# 2. 构建并启动
+docker compose up -d
+
+# 3. 初始化数据库
+docker compose exec -T app sh -c "pnpm drizzle-kit push:pg"
+
+# 4. 访问应用
+open http://localhost
 ```
 
-### 生产部署
+**详细文档：** [Docker 部署指南](./docs/docker-deployment-guide.md)
 
-#### 使用 Coze CLI（推荐）
-
-```bash
-coze build   # 构建生产版本
-coze start   # 启动生产服务
+**架构：**
+```
+Internet
+    │
+    ▼
+┌───────────────┐
+│  Nginx 容器    │  ← SSL 证书、静态缓存、反向代理
+│  (端口 80/443) │
+└───────────────┘
+        │
+        ├─────────────┐
+        │             │
+┌───────▼──────┐  ┌──▼──────────┐
+│ Next.js 容器   │  │ PostgreSQL  │
+│ (端口 5000)   │  │ (端口 5432) │
+└──────────────┘  └─────────────┘
 ```
 
-#### 使用 OpenResty（推荐）
+---
 
-如果您的服务器使用 OpenResty，可以按照以下步骤部署：
+### 🖥️ 方式二：1Panel（面板部署）
 
-1. **查看详细文档**：[OpenResty 部署指南](./docs/OPENRESTY_DEPLOYMENT.md)
-2. **配置 Nginx**：参考 [nginx.conf.example](./docs/nginx.conf.example)
-3. **管理进程**：参考 [ecosystem.config.js.example](./docs/ecosystem.config.js.example)
+**适合场景：** 可视化管理、快速部署、需要图形界面
 
-**快速配置：**
+**快速开始：**
+
+1. **安装 1Panel**
 
 ```bash
-# 1. 安装 PM2
-pnpm add -D pm2
+curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh && \
+sh quick_start.sh
+```
 
-# 2. 构建项目
+2. **上传项目文件到 1Panel**
+
+3. **创建 Compose 应用**
+   - 容器 → Compose → 创建 Compose
+   - 路径：`/opt/1panel/apps/docker/saibosc`
+
+4. **启动服务并初始化数据库**
+
+5. **创建网站并配置 SSL**
+
+**详细文档：** [1Panel 部署指南](./docs/1panel-deployment-guide.md)
+
+---
+
+### 🌐 方式三：OpenResty（传统部署）
+
+**适合场景：** 有运维经验、追求极致性能
+
+**快速开始：**
+
+```bash
+# 1. 构建项目
 pnpm build
 
-# 3. 启动服务
-pnpm pm2 start ecosystem.config.js
-
-# 4. 配置 OpenResty 反向代理
-# 参考 docs/nginx.conf.example
+# 2. 使用部署脚本
+sudo ./deploy/deploy.sh production
 ```
+
+**详细文档：** [OpenResty 部署指南](./docs/openresty-deployment-guide.md)
 
 **架构：**
 ```
@@ -617,11 +666,31 @@ pnpm pm2 start ecosystem.config.js
       PostgreSQL
 ```
 
-#### 其他部署选项
+---
 
-- **Vercel**: 适合快速部署和自动扩展
-- **Netlify**: 适合静态站点
-- **Docker**: 适合容器化部署
+### ☁️ 方式四：云服务 PaaS
+
+**适合场景：** 不想管理服务器、需要全球加速
+
+**推荐平台：**
+
+- **Vercel**: [部署指南](https://vercel.com/docs/frameworks/nextjs)
+- **Render**: [部署指南](https://render.com/docs/deploy-nextjs)
+- **Zeet**: [部署指南](https://zeet.co/docs)
+
+---
+
+### 📊 部署方案对比
+
+| 特性 | Docker | 1Panel | OpenResty | Vercel |
+|------|--------|--------|-----------|--------|
+| 部署难度 | ⭐⭐ | ⭐ | ⭐⭐⭐ | ⭐ |
+| 每月成本 | $5-10 | $5-10 | $3-5 | $20+ |
+| 性能 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| 运维要求 | ⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐ |
+| 扩展性 | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+
+---
 
 ## 重要提示
 
@@ -653,5 +722,3 @@ bash scripts/cleanup.sh
 - 清理脚本不会删除任何源代码或业务逻辑
 - 删除的文件会在需要时自动重新生成
 - 建议定期执行以保持项目整洁
-
-详细的清理报告请参考：[docs/CODE_CLEANUP_REPORT.md](./docs/CODE_CLEANUP_REPORT.md)
