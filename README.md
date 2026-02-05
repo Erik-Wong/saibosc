@@ -26,6 +26,83 @@
   - `website_sections` - 网站内容板块
   - `theme_settings` - 主题设置
 
+### 连接外部 PostgreSQL 服务器
+
+如果您需要连接到外部 PostgreSQL 服务器（例如腾讯云数据库、阿里云 RDS 等），请按以下步骤配置：
+
+#### 1. 安装依赖
+
+```bash
+pnpm install pg
+```
+
+#### 2. 配置环境变量
+
+编辑 `.env.local` 文件，添加以下配置：
+
+```bash
+# 数据库主机地址（服务器公网 IP 或域名）
+PG_HOST=your-server-ip
+
+# 数据库端口（默认 5432）
+PG_PORT=5432
+
+# 数据库名称
+PG_DATABASE=saibosc
+
+# 数据库用户名
+PG_USER=saibosc_user
+
+# 数据库密码
+PG_PASSWORD=your_secure_password
+
+# 启用 SSL（如果配置了 SSL）
+PG_SSL=true
+
+# 连接池最大连接数
+PG_MAX_CONNECTIONS=10
+
+# 连接空闲超时时间（毫秒）
+PG_IDLE_TIMEOUT=10000
+```
+
+#### 3. 测试连接
+
+##### 方法一：使用命令行脚本
+
+```bash
+npm run test-db
+```
+
+##### 方法二：使用 Web 界面
+
+启动开发服务器后，访问：
+```
+http://localhost:5000/database-test
+```
+
+##### 方法三：使用 API
+
+```bash
+# 基础连接测试
+curl http://localhost:5000/api/database/test?action=basic
+
+# 完整测试
+curl http://localhost:5000/api/database/test?action=full
+
+# 配置测试
+curl http://localhost:5000/api/database/test?action=config
+
+# 查询测试
+curl http://localhost:5000/api/database/test?action=query
+```
+
+#### 4. 服务器配置
+
+如果需要在服务器上安装和配置 PostgreSQL，请参考详细指南：
+
+👉 [PostgreSQL 服务器配置指南](./docs/postgresql-setup-guide.md)
+
 ### 数据库管理
 
 ```bash
@@ -42,7 +119,20 @@ curl http://localhost:5000/api/database/export > backup.json
 curl -X POST http://localhost:5000/api/database/import -d @backup.json
 ```
 
-详细的数据库配置请参考：[PostgreSQL 配置指南](./docs/POSTGRESQL_SETUP.md)
+### 数据库连接库
+
+本项目支持两种数据库连接方式：
+
+1. **默认方式（推荐）**: 使用 `coze-coding-dev-sdk` 的 `getDb()` 方法
+2. **自定义方式**: 使用 `src/lib/database-connection.ts` 提供的连接工具
+
+自定义连接工具提供：
+- 连接池管理
+- 事务支持
+- 连接状态监控
+- 详细的连接测试
+
+**注意**: 如果配置了外部 PostgreSQL 连接，应用会自动使用自定义连接工具。
 
 ## 快速开始
 
