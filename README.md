@@ -1,6 +1,48 @@
-# projects
+# 赛博生成官网项目
 
 这是一个基于 [Next.js 16](https://nextjs.org) + [shadcn/ui](https://ui.shadcn.com) 的全栈应用项目，由扣子编程 CLI 创建。
+
+## 技术栈
+
+- **框架**: Next.js 16.1.1 (App Router)
+- **数据库**: PostgreSQL 17.5
+- **ORM**: Drizzle ORM
+- **UI 组件**: shadcn/ui (基于 Radix UI)
+- **样式**: Tailwind CSS v4
+- **表单**: React Hook Form + Zod
+- **图标**: Lucide React
+- **包管理器**: pnpm 9+
+- **TypeScript**: 5.x
+
+## 数据库
+
+本项目使用 PostgreSQL 17.5 数据库，已配置完成：
+
+### 数据库信息
+
+- **版本**: PostgreSQL 17.5
+- **数据表**: 3 个
+  - `consultations` - 咨询记录
+  - `website_sections` - 网站内容板块
+  - `theme_settings` - 主题设置
+
+### 数据库管理
+
+```bash
+# 查看数据库信息
+curl http://localhost:5000/api/database/info
+
+# 初始化数据库
+curl -X POST http://localhost:5000/api/database/init
+
+# 导出数据备份
+curl http://localhost:5000/api/database/export > backup.json
+
+# 导入数据恢复
+curl -X POST http://localhost:5000/api/database/import -d @backup.json
+```
+
+详细的数据库配置请参考：[PostgreSQL 配置指南](./docs/POSTGRESQL_SETUP.md)
 
 ## 快速开始
 
