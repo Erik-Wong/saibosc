@@ -39,6 +39,9 @@ RUN apt-get update && apt-get install -y \
     g++ \
     && rm -rf /var/lib/apt/lists/*
 
+# 安装 pnpm
+RUN npm install -g pnpm
+
 # 设置工作目录
 WORKDIR /app
 
@@ -66,6 +69,7 @@ FROM node:20-slim AS runner
 RUN apt-get update && apt-get install -y \
     openssl \
     dumb-init \
+    wget \
     && rm -rf /var/lib/apt/lists/*
 
 # 创建非 root 用户
