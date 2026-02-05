@@ -356,3 +356,28 @@ export const useStore = create<Store>((set) => ({
 3. **遵循 Next.js App Router 规范**，正确区分服务端/客户端组件
 4. **使用 TypeScript** 进行类型安全开发
 5. **使用 `@/` 路径别名** 导入模块（已配置）
+
+## 项目维护
+
+### 代码清理
+
+项目提供了自动清理脚本，用于清理临时文件、重复文档和优化项目结构：
+
+```bash
+# 执行清理脚本
+bash scripts/cleanup.sh
+```
+
+**清理内容包括：**
+- TypeScript 编译缓存文件
+- Next.js 环境类型定义文件
+- 重复的文档文件
+- 重复的 API 端点
+- 临时导出文件
+
+**注意事项：**
+- 清理脚本不会删除任何源代码或业务逻辑
+- 删除的文件会在需要时自动重新生成
+- 建议定期执行以保持项目整洁
+
+详细的清理报告请参考：[docs/CODE_CLEANUP_REPORT.md](./docs/CODE_CLEANUP_REPORT.md)
