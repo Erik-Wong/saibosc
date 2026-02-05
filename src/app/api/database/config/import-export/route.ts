@@ -4,14 +4,21 @@ import { resolve } from 'path';
 import { readdirSync } from 'fs';
 
 /**
- * GET /api/database/config/export
- * 导出数据库配置文件
+ * GET /api/database/config/import-export
+ * 导出数据库配置文件或获取备份列表
  */
 export async function GET(req: NextRequest) {
   try {
     const searchParams = req.nextUrl.searchParams;
     const format = searchParams.get('format') || 'json';
+    const action = searchParams.get('action');
 
+    // 处理获取备份列表
+    if (action === 'backups') {
+      return await getBackups();
+    }
+
+    // 处理导出配置
     const configPath = resolve(process.cwd(), 'database.config.json');
 
     if (!existsSync(configPath)) {
@@ -151,10 +158,9 @@ export async function POST(req: NextRequest) {
 }
 
 /**
- * GET /api/database/config/backups
  * 获取配置备份列表
  */
-export async function getBackups() {
+async function getBackups() {
   try {
     const backupDir = resolve(process.cwd(), 'config-backups');
 
@@ -197,17 +203,4 @@ export async function getBackups() {
       { status: 500 }
     );
   }
-}
-
-// 处理 GET 请求中的 backups 路径
-export async function GET(req: NextRequest) {
-  const searchParams = req.nextUrl.searchParams;
-  const action = searchParams.get('action');
-
-  if (action === 'backups') {
-    return getBackups();
-  }
-
-  // 默认导出逻辑
-  return await GET(req);
 }

@@ -18,6 +18,7 @@ interface TestResult {
   query?: any;
   databases?: any;
   tests?: any;
+  environment?: any;
 }
 
 type TestAction = 'basic' | 'full' | 'config' | 'query';

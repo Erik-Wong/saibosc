@@ -3,7 +3,7 @@
  * 提供自定义的 PostgreSQL 连接方式
  */
 
-import { Client, Pool, PoolClient } from 'pg';
+import { Client, Pool, PoolClient, QueryResultRow } from 'pg';
 import { getDatabaseUrl, getDatabaseConfig, validateDatabaseConfig } from './database-config';
 
 let pool: Pool | null = null;
@@ -67,7 +67,7 @@ export async function getClient(): Promise<PoolClient> {
 /**
  * 执行查询（返回单行）
  */
-export async function queryOne<T = any>(sql: string, params?: any[]): Promise<T | null> {
+export async function queryOne<T extends QueryResultRow = any>(sql: string, params?: any[]): Promise<T | null> {
   const client = await getClient();
   try {
     const result = await client.query<T>(sql, params);
@@ -80,7 +80,7 @@ export async function queryOne<T = any>(sql: string, params?: any[]): Promise<T 
 /**
  * 执行查询（返回多行）
  */
-export async function queryMany<T = any>(sql: string, params?: any[]): Promise<T[]> {
+export async function queryMany<T extends QueryResultRow = any>(sql: string, params?: any[]): Promise<T[]> {
   const client = await getClient();
   try {
     const result = await client.query<T>(sql, params);
