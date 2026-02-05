@@ -1,0 +1,84 @@
+{
+  "description": "数据库配置文件 - 用于配置外部 PostgreSQL 数据库连接",
+  "version": "1.0.0",
+
+  "connections": {
+    "default": {
+      "name": "默认数据库连接",
+      "enabled": true,
+
+      "数据库配置": {
+        "host": "your-server-ip",
+        "port": 5432,
+        "database": "saibosc",
+        "user": "saibosc_user",
+        "password": "your_secure_password"
+      },
+
+      "连接选项": {
+        "ssl": false,
+        "sslmode": "prefer",
+        "connectionTimeoutMillis": 10000
+      },
+
+      "连接池配置": {
+        "max": 10,
+        "min": 2,
+        "idleTimeoutMillis": 10000,
+        "connectionTimeoutMillis": 2000
+      },
+
+      "备注": "配置外部 PostgreSQL 服务器连接"
+    }
+  },
+
+  "备用连接": {
+    "backup": {
+      "name": "备用数据库连接",
+      "enabled": false,
+
+      "数据库配置": {
+        "host": "backup-server-ip",
+        "port": 5432,
+        "database": "saibosc",
+        "user": "saibosc_user",
+        "password": "your_secure_password"
+      },
+
+      "连接选项": {
+        "ssl": false,
+        "sslmode": "prefer",
+        "connectionTimeoutMillis": 10000
+      },
+
+      "连接池配置": {
+        "max": 5,
+        "min": 1,
+        "idleTimeoutMillis": 10000,
+        "connectionTimeoutMillis": 2000
+      }
+    }
+  },
+
+  "配置说明": {
+    "host": "数据库服务器地址（IP 或域名）",
+    "port": "数据库端口（默认 5432）",
+    "database": "数据库名称",
+    "user": "数据库用户名",
+    "password": "数据库密码",
+    "ssl": "是否启用 SSL 加密连接（生产环境建议启用）",
+    "sslmode": "SSL 模式：disable, allow, prefer, require, verify-ca, verify-full",
+    "max": "连接池最大连接数",
+    "min": "连接池最小连接数",
+    "idleTimeoutMillis": "连接空闲超时时间（毫秒）",
+    "connectionTimeoutMillis": "连接超时时间（毫秒）"
+  },
+
+  "安全提示": [
+    "请勿将包含真实密码的配置文件提交到版本控制系统",
+    "生产环境建议使用环境变量配置密码",
+    "启用 SSL 连接以提高安全性",
+    "定期更换数据库密码",
+    "限制数据库访问 IP 地址"
+  ]
+}

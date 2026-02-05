@@ -97,7 +97,64 @@ curl http://localhost:5000/api/database/test?action=config
 curl http://localhost:5000/api/database/test?action=query
 ```
 
-#### 4. 服务器配置
+#### 4. 使用配置文件（推荐）
+
+除了使用环境变量，您还可以使用配置文件管理数据库连接。
+
+##### 创建配置文件
+
+```bash
+# 复制示例文件
+cp database.config.example.json database.config.json
+
+# 或者通过 Web 界面创建
+# 访问：http://localhost:5000/database-config
+```
+
+##### 编辑配置文件
+
+编辑 `database.config.json` 文件：
+
+```json
+{
+  "connections": {
+    "default": {
+      "enabled": true,
+      "数据库配置": {
+        "host": "your-server-ip",
+        "port": 5432,
+        "database": "saibosc",
+        "user": "saibosc_user",
+        "password": "your_secure_password"
+      }
+    }
+  }
+}
+```
+
+##### 配置优先级
+
+配置读取优先级：**配置文件 > 环境变量**
+
+如果配置文件存在，系统将优先使用配置文件中的配置。
+
+##### 配置管理界面
+
+访问配置管理页面：
+```
+http://localhost:5000/database-config
+```
+
+功能包括：
+- 查看当前配置
+- 表单编辑配置
+- JSON 编辑配置
+- 导入/导出配置
+- 配置备份管理
+
+详细配置说明请参考：[数据库配置文件使用指南](./docs/database-config-guide.md)
+
+#### 5. 服务器配置
 
 如果需要在服务器上安装和配置 PostgreSQL，请参考详细指南：
 

@@ -24,6 +24,10 @@ coverage/
 .env.test.local
 .env.production.local
 
+# Database config files
+database.config.json
+config-backups/
+
 # Logs
 logs/
 *.log
