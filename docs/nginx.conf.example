@@ -1,0 +1,234 @@
+# OpenResty 配置示例
+# 用于部署 Next.js 项目（赛博生成）
+
+user root;
+worker_processes auto;
+error_log /var/log/nginx/error.log warn;
+pid /var/run/nginx.pid;
+
+events {
+    worker_connections 1024;
+    use epoll;
+}
+
+http {
+    include /usr/local/openresty/nginx/conf/mime.types;
+    default_type application/octet-stream;
+
+    log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "$http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log /var/log/nginx/access.log main;
+
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    keepalive_timeout 65;
+    types_hash_max_size 2048;
+
+    # Gzip 压缩配置
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_buffers 16 8k;
+    gzip_http_version 1.1;
+    gzip_types text/plain text/css text/xml text/javascript
+               application/json application/javascript application/xml+rss
+               application/rss+xml font/truetype font/opentype
+               application/vnd.ms-fontobject image/svg+xml;
+
+    # 静态资源缓存配置
+    proxy_cache_path /var/cache/nginx/nextjs levels=1:2 keys_zone=nextjs_cache:10m max_size=1g inactive=60m use_temp_path=off;
+
+    # 上游服务器配置（Node.js 服务）
+    upstream nextjs_backend {
+        # 主服务器
+        server 127.0.0.1:5000 max_fails=3 fail_timeout=30s;
+
+        # 负载均衡（可选）
+        # server 127.0.0.1:5001 max_fails=3 fail_timeout=30s;
+        # server 127.0.0.1:5002 max_fails=3 fail_timeout=30s;
+
+        # 保持连接
+        keepalive 32;
+        keepalive_timeout 60s;
+    }
+
+    # HTTP 重定向到 HTTPS
+    server {
+        listen 80;
+        listen [::]:80;
+        server_name saibosc.com www.saibosc.com;
+
+        # Let's Encrypt ACME 挑战
+        location /.well-known/acme-challenge/ {
+            root /var/www/certbot;
+        }
+
+        # 其他所有请求重定向到 HTTPS
+        location / {
+            return 301 https://$server_name$request_uri;
+        }
+    }
+
+    # HTTPS 主服务
+    server {
+        listen 443 ssl http2;
+        listen [::]:443 ssl http2;
+        server_name saibosc.com www.saibosc.com;
+
+        # SSL 证书配置
+        ssl_certificate /etc/letsencrypt/live/saibosc.com/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/saibosc.com/privkey.pem;
+
+        # SSL 协议和加密套件
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384';
+        ssl_prefer_server_ciphers off;
+
+        # SSL 会话缓存
+        ssl_session_cache shared:SSL:10m;
+        ssl_session_timeout 10m;
+
+        # HSTS（可选，需要先测试）
+        # add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+        # 安全头部
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header Referrer-Policy "no-referrer-when-downgrade" always;
+
+        # 静态资源（带缓存）
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|webp)$ {
+            proxy_pass http://nextjs_backend;
+            proxy_cache nextjs_cache;
+            proxy_cache_valid 200 7d;
+            proxy_cache_key "$scheme$request_method$host$request_uri";
+            proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+            add_header X-Cache-Status $upstream_cache_status;
+            add_header Cache-Control "public, max-age=604800, immutable";
+            expires 7d;
+            access_log off;
+        }
+
+        # Next.js 图片优化（_next/image）
+        location /_next/image {
+            proxy_pass http://nextjs_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_cache_bypass $http_upgrade;
+            proxy_read_timeout 300s;
+        }
+
+        # API 路由（不缓存）
+        location /api/ {
+            proxy_pass http://nextjs_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_cache_bypass $http_upgrade;
+
+            # 超时设置
+            proxy_connect_timeout 60s;
+            proxy_send_timeout 60s;
+            proxy_read_timeout 60s;
+
+            # 请求体大小限制
+            client_max_body_size 10M;
+        }
+
+        # 管理平台（可选：添加额外的安全措施）
+        location /admin {
+            # IP 白名单（取消注释并配置）
+            # allow 192.168.1.0/24;
+            # deny all;
+
+            proxy_pass http://nextjs_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_cache_bypass $http_upgrade;
+        }
+
+        # Next.js 静态资源
+        location /_next/static {
+            proxy_pass http://nextjs_backend;
+            proxy_cache nextjs_cache;
+            proxy_cache_valid 200 365d;
+            add_header X-Cache-Status $upstream_cache_status;
+            add_header Cache-Control "public, max-age=31536000, immutable";
+            expires 365d;
+            access_log off;
+        }
+
+        # favicon.ico
+        location = /favicon.ico {
+            proxy_pass http://nextjs_backend;
+            expires 7d;
+            access_log off;
+            log_not_found off;
+        }
+
+        # robots.txt
+        location = /robots.txt {
+            proxy_pass http://nextjs_backend;
+            expires 1d;
+            access_log off;
+            log_not_found off;
+        }
+
+        # 默认路由（Next.js 页面）
+        location / {
+            proxy_pass http://nextjs_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_cache_bypass $http_upgrade;
+
+            # 超时设置
+            proxy_connect_timeout 60s;
+            proxy_send_timeout 60s;
+            proxy_read_timeout 60s;
+        }
+
+        # 健康检查端点
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }
+
+    # 监控和统计端点（可选，需要密码保护）
+    server {
+        listen 8080;
+        server_name localhost;
+        allow 127.0.0.1;
+        deny all;
+
+        location /nginx_status {
+            stub_status on;
+            access_log off;
+        }
+    }
+}

@@ -349,6 +349,60 @@ export const useStore = create<Store>((set) => ({
 - [Tailwind CSS 文档](https://tailwindcss.com/docs)
 - [React Hook Form](https://react-hook-form.com)
 
+## 部署指南
+
+### 本地开发
+
+```bash
+coze dev
+```
+
+### 生产部署
+
+#### 使用 Coze CLI（推荐）
+
+```bash
+coze build   # 构建生产版本
+coze start   # 启动生产服务
+```
+
+#### 使用 OpenResty（推荐）
+
+如果您的服务器使用 OpenResty，可以按照以下步骤部署：
+
+1. **查看详细文档**：[OpenResty 部署指南](./docs/OPENRESTY_DEPLOYMENT.md)
+2. **配置 Nginx**：参考 [nginx.conf.example](./docs/nginx.conf.example)
+3. **管理进程**：参考 [ecosystem.config.js.example](./docs/ecosystem.config.js.example)
+
+**快速配置：**
+
+```bash
+# 1. 安装 PM2
+pnpm add -D pm2
+
+# 2. 构建项目
+pnpm build
+
+# 3. 启动服务
+pnpm pm2 start ecosystem.config.js
+
+# 4. 配置 OpenResty 反向代理
+# 参考 docs/nginx.conf.example
+```
+
+**架构：**
+```
+客户端 → OpenResty (反向代理) → Node.js 服务 (5000端口)
+         ↓
+      PostgreSQL
+```
+
+#### 其他部署选项
+
+- **Vercel**: 适合快速部署和自动扩展
+- **Netlify**: 适合静态站点
+- **Docker**: 适合容器化部署
+
 ## 重要提示
 
 1. **必须使用 pnpm** 作为包管理器
