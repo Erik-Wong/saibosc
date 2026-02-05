@@ -154,7 +154,38 @@ http://localhost:5000/database-config
 
 详细配置说明请参考：[数据库配置文件使用指南](./docs/database-config-guide.md)
 
-#### 5. 服务器配置
+#### 5. 数据迁移
+
+##### 从内置数据库迁移到外部数据库
+
+```bash
+# 使用 API 迁移
+curl http://localhost:5000/api/database/migrate
+
+# 或使用 npm script
+npm run migrate-db:api
+
+# 或使用脚本初始化（创建表和示例数据）
+npm run migrate-db
+```
+
+迁移完成后，外部数据库将包含：
+
+| 表名 | 说明 | 记录数 |
+|------|------|--------|
+| consultations | 咨询记录 | 4 |
+| theme_settings | 主题设置 | 4 |
+| website_sections | 网站板块 | 6 |
+
+##### 验证迁移结果
+
+```bash
+curl http://localhost:5000/api/database/test?action=query
+```
+
+详细迁移指南请参考：[外部数据库迁移指南](./docs/external-database-migration.md)
+
+#### 6. 服务器配置
 
 如果需要在服务器上安装和配置 PostgreSQL，请参考详细指南：
 

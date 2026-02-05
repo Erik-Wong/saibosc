@@ -9,7 +9,9 @@
     "lint": "eslint",
     "start": "bash ./scripts/start.sh",
     "ts-check": "tsc -p tsconfig.json",
-    "test-db": "node scripts/test-db-connection.js"
+    "test-db": "node scripts/test-db-connection.js",
+    "migrate-db": "node scripts/migrate-to-external-db.js",
+    "migrate-db:api": "curl http://localhost:5000/api/database/migrate"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.958.0",
