@@ -8,10 +8,12 @@ const nextConfig: NextConfig = {
       root: path.resolve(__dirname),
     },
   } : {}),
-  // outputFileTracingRoot: path.resolve(__dirname, '../../'),
-  /* config options here */
-  allowedDevOrigins: ['*.dev.coze.site', 'saibosc.com', 'www.saibosc.com'],
+  // 静态导出配置
+  output: 'export',
+  // 跳过中间件以避免动态路由问题
+  // trailingSlash: true,
   images: {
+    unoptimized: true, // 静态导出需要禁用图片优化
     remotePatterns: [
       {
         protocol: 'https',
