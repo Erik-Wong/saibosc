@@ -51,6 +51,13 @@ fi
 # 3. 测试本地构建
 echo ""
 echo "测试本地构建..."
+
+# 检查并安装 pnpm
+if ! command -v pnpm &> /dev/null; then
+    echo "pnpm 未安装，正在安装..."
+    npm install -g pnpm
+fi
+
 if [ -d node_modules ]; then
     log_info "依赖已安装"
 else
