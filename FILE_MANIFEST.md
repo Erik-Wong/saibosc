@@ -8,9 +8,9 @@
 | Nginx 配置文件 | 2 个 |
 | 数据库初始化文件 | 1 个 |
 | 数据库配置文件 | 1 个 |
-| 部署脚本 | 7 个 |
-| 文档文件 | 9 个 |
-| **总计** | **26 个** |
+| 部署脚本 | 8 个 |
+| 文档文件 | 11 个 |
+| **总计** | **28 个** |
 
 ---
 
@@ -56,8 +56,9 @@
 | `scripts/docker-deploy.sh` | ~10KB | ⭐⭐ | Docker 部署脚本 |
 | `scripts/clean-rebuild.sh` | ~2KB | ⭐⭐ | 清理重建 |
 | `scripts/fix-port-conflict.sh` | ~2KB | ⭐ | 端口冲突修复 |
+| `scripts/diagnose-api-connection.sh` | ~6KB | ⭐⭐⭐ | API 连接诊断 |
 
-### 文档文件（14 个）
+### 文档文件（11 个）
 
 #### 根目录文档（4 个）
 
@@ -67,7 +68,7 @@
 | `FIRST_TIME_DEPLOY.md` | ~8.5KB | ⭐⭐⭐ | 第一次部署指南 |
 | `FILE_MANIFEST.md` | ~12KB | ⭐⭐ | 文件清单 |
 
-#### docs/ 目录文档（6 个）
+#### docs/ 目录文档（8 个）
 
 | 文件 | 大小 | 优先级 | 说明 |
 |------|------|--------|------|
@@ -77,6 +78,8 @@
 | `docs/1panel-quick-start.md` | ~11KB | ⭐⭐ | 1Panel 快速开始 |
 | `docs/port-conflict-fix.md` | ~6KB | ⭐ | 端口冲突修复 |
 | `docs/SCRIPTS_GUIDE.md` | ~19KB | ⭐⭐⭐ | 脚本功能指南 |
+| `docs/database-connection-after-fix-database.md` | ~11KB | ⭐⭐⭐ | fix-database.sh 后连接问题 |
+| `docs/api-database-connection-failure.md` | ~13KB | ⭐⭐⭐ | API 数据库连接失败排查 |
 
 ---
 
