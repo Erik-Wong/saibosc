@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
       root: path.resolve(__dirname),
     },
   } : {}),
-  // outputFileTracingRoot: path.resolve(__dirname, '../../'),
+  // Docker 部署必需的配置
+  output: 'standalone',
   /* config options here */
   allowedDevOrigins: ['*.dev.coze.site', 'saibosc.com', 'www.saibosc.com'],
   images: {
