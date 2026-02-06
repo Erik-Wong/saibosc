@@ -70,6 +70,7 @@ services:
       PG_USER: saibosc_user
       PG_PASSWORD: ${DB_PASSWORD:-saibosc_secure_password}
       PG_SSL: "false"
+      PGDATABASE_URL: postgresql://saibosc_user:${DB_PASSWORD:-saibosc_secure_password}@db:5432/website_sbsc
 
       # 应用配置
       NODE_ENV: production

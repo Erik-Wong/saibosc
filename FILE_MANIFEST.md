@@ -9,8 +9,8 @@
 | 数据库初始化文件 | 1 个 |
 | 数据库配置文件 | 1 个 |
 | 部署脚本 | 8 个 |
-| 文档文件 | 11 个 |
-| **总计** | **28 个** |
+| 文档文件 | 12 个 |
+| **总计** | **29 个** |
 
 ---
 
@@ -68,7 +68,7 @@
 | `FIRST_TIME_DEPLOY.md` | ~8.5KB | ⭐⭐⭐ | 第一次部署指南 |
 | `FILE_MANIFEST.md` | ~12KB | ⭐⭐ | 文件清单 |
 
-#### docs/ 目录文档（8 个）
+#### docs/ 目录文档（9 个）
 
 | 文件 | 大小 | 优先级 | 说明 |
 |------|------|--------|------|
@@ -80,6 +80,7 @@
 | `docs/SCRIPTS_GUIDE.md` | ~19KB | ⭐⭐⭐ | 脚本功能指南 |
 | `docs/database-connection-after-fix-database.md` | ~11KB | ⭐⭐⭐ | fix-database.sh 后连接问题 |
 | `docs/api-database-connection-failure.md` | ~13KB | ⭐⭐⭐ | API 数据库连接失败排查 |
+| `docs/pgdatabase-url-missing.md` | ~12KB | ⭐⭐⭐ | PGDATABASE_URL 环境变量问题修复 |
 
 ---
 
