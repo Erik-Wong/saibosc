@@ -131,22 +131,38 @@ function getConfigFromEnv(): DatabaseConfig {
 
 /**
  * 获取数据库配置
- * 优先级：配置文件 > 环境变量
+ * 优先级：环境变量 > 配置文件
  */
 export function getDatabaseConfig(): DatabaseConfig {
-  // 优先从配置文件读取
-  const fileConfig = getConfigFromFile();
+  // 先从环境变量读取（优先）
+  const envConfig = getConfigFromEnv();
 
-  if (fileConfig) {
-    console.log('从配置文件读取数据库配置');
-    return {
-      ...getConfigFromEnv(),
-      ...fileConfig,
-    };
+  // 检查环境变量是否完整配置
+  const hasEnvConfig = (
+    process.env.PG_HOST ||
+    process.env.DATABASE_HOST ||
+    process.env.PG_DATABASE ||
+    process.env.DATABASE_NAME ||
+    process.env.PG_USER ||
+    process.env.DATABASE_USER ||
+    process.env.PG_PASSWORD ||
+    process.env.DATABASE_PASSWORD
+  );
+
+  if (hasEnvConfig) {
+    console.log('从环境变量读取数据库配置');
+    return envConfig;
   }
 
-  // 从环境变量读取
-  console.log('从环境变量读取数据库配置');
+  // 没有环境变量，从配置文件读取（后备）
+  const fileConfig = getConfigFromFile();
+  if (fileConfig) {
+    console.log('从配置文件读取数据库配置（后备）');
+    return fileConfig;
+  }
+
+  // 都没有，返回默认配置
+  console.warn('未找到数据库配置，使用默认配置');
   return getConfigFromEnv();
 }
 
