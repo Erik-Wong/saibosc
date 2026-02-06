@@ -8,9 +8,9 @@
 | Nginx 配置文件 | 2 个 |
 | 数据库初始化文件 | 1 个 |
 | 数据库配置文件 | 1 个 |
-| 部署脚本 | 8 个 |
-| 文档文件 | 14 个 |
-| **总计** | **31 个** |
+| 部署脚本 | 7 个 |
+| 文档文件 | 9 个 |
+| **总计** | **26 个** |
 
 ---
 
@@ -63,29 +63,20 @@
 
 | 文件 | 大小 | 优先级 | 说明 |
 |------|------|--------|------|
-| `README_DEPLOY.md` | ~10KB | ⭐⭐⭐ | 部署快速开始（根目录） |
-| `FIRST_TIME_DEPLOY.md` | ~8KB | ⭐⭐⭐ | 第一次部署指南 |
-| `QUICK_DEPLOY.md` | ~3KB | ⭐⭐⭐ | 快速部署指南 |
-| `TROUBLESHOOTING_FILES_NOT_FOUND.md` | ~6KB | ⭐⭐⭐ | 文件缺失问题解决 |
+| `README_DEPLOY.md` | ~13KB | ⭐⭐⭐ | 部署快速开始 |
+| `FIRST_TIME_DEPLOY.md` | ~8.5KB | ⭐⭐⭐ | 第一次部署指南 |
+| `FILE_MANIFEST.md` | ~12KB | ⭐⭐ | 文件清单 |
 
-#### 项目管理文档（3 个）
-
-| 文件 | 大小 | 优先级 | 说明 |
-|------|------|--------|------|
-| `FILE_MANIFEST.md` | ~6KB | ⭐⭐ | 文件清单 |
-| `DEPLOYMENT_READY_REPORT.md` | ~8KB | ⭐⭐ | 部署就绪报告 |
-| `PRE_DEPLOY_CHECKLIST.md` | ~5KB | ⭐⭐ | 部署前检查清单 |
-
-#### docs/ 目录文档（7 个）
+#### docs/ 目录文档（6 个）
 
 | 文件 | 大小 | 优先级 | 说明 |
 |------|------|--------|------|
 | `docs/deployment-checklist.md` | ~7KB | ⭐⭐⭐ | 部署检查清单 |
 | `docs/database-troubleshooting.md` | ~8KB | ⭐⭐⭐ | 数据库故障排查 |
 | `docs/docker-deployment-guide.md` | ~13KB | ⭐⭐ | Docker 部署详细指南 |
-| `docs/1panel-deployment-guide.md` | ~12KB | ⭐⭐ | 1Panel 部署指南 |
-| `docs/1panel-quick-start.md` | ~10KB | ⭐⭐ | 1Panel 快速开始 |
+| `docs/1panel-quick-start.md` | ~11KB | ⭐⭐ | 1Panel 快速开始 |
 | `docs/port-conflict-fix.md` | ~6KB | ⭐ | 端口冲突修复 |
+| `docs/SCRIPTS_GUIDE.md` | ~19KB | ⭐⭐⭐ | 脚本功能指南 |
 
 ---
 
@@ -204,14 +195,12 @@ bash scripts/fix-database.sh
 
 - ✅ `README_DEPLOY.md` - 快速开始
 - ✅ `FIRST_TIME_DEPLOY.md` - 第一次部署
-- ✅ `QUICK_DEPLOY.md` - 快速部署
-- ✅ `TROUBLESHOOTING_FILES_NOT_FOUND.md` - 文件缺失问题
 - ✅ `docs/deployment-checklist.md` - 检查清单
 - ✅ `docs/database-troubleshooting.md` - 故障排查
 - ✅ `docs/docker-deployment-guide.md` - Docker 指南
-- ✅ `docs/1panel-deployment-guide.md` - 1Panel 指南
 - ✅ `docs/1panel-quick-start.md` - 快速开始
 - ✅ `docs/port-conflict-fix.md` - 端口冲突修复
+- ✅ `docs/SCRIPTS_GUIDE.md` - 脚本功能指南
 
 ---
 
