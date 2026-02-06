@@ -1,0 +1,151 @@
+version: '3.8'
+
+# ================================
+# Docker Compose 配置（使用非标准端口）
+# 适用于端口 80 被占用的情况
+# ================================
+
+services:
+  # --------------------
+  # PostgreSQL 数据库
+  # --------------------
+  db:
+    image: postgres:16-alpine
+    container_name: saibosc-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: website_sbsc
+      POSTGRES_USER: saibosc_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-saibosc_secure_password}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+
+    ports:
+      - "${DB_PORT:-5432}:5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saibosc_user -d website_sbsc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - saibosc-network
+
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+  # --------------------
+  # Next.js 应用
+  # --------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+      args:
+        NODE_ENV: production
+    container_name: saibosc-app
+    restart: unless-stopped
+
+    environment:
+      PG_HOST: db
+      PG_PORT: 5432
+      PG_DATABASE: website_sbsc
+      PG_USER: saibosc_user
+      PG_PASSWORD: ${DB_PASSWORD:-saibosc_secure_password}
+      PG_SSL: "false"
+      NODE_ENV: production
+      PORT: 5000
+      NEXT_TELEMETRY_DISABLED 1
+      NEXT_PUBLIC_SITE_URL: ${SITE_URL:-https://saibosc.com}
+      LOG_LEVEL: info
+
+    volumes:
+      - ./logs/app:/app/logs
+
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:5000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    networks:
+      - saibosc-network
+
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  # --------------------
+  # Nginx 反向代理（使用非标准端口）
+  # --------------------
+  nginx:
+    image: nginx:alpine
+    container_name: saibosc-nginx
+    restart: unless-stopped
+
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./docker/nginx/ssl:/etc/nginx/ssl:ro
+      - ./logs/nginx:/var/log/nginx
+
+    # 使用非标准端口，避免与系统 Nginx 冲突
+    ports:
+      - "8080:80"    # HTTP 使用 8080 端口
+      - "8443:443"   # HTTPS 使用 8443 端口
+
+    depends_on:
+      - app
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+    networks:
+      - saibosc-network
+
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+        reservations:
+          cpus: '0.1'
+          memory: 32M
+
+networks:
+  saibosc-network:
+    driver: bridge
+    name: saibosc-network
+
+volumes:
+  postgres_data:
+    name: saibosc-postgres-data
+    driver: local
