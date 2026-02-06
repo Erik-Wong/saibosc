@@ -248,7 +248,6 @@ CREATE TABLE theme_settings (
 - ✅ `scripts/docker-deploy.sh` - Docker 部署
 - ✅ `scripts/clean-rebuild.sh` - 清理重建
 - ✅ `scripts/fix-port-conflict.sh` - 端口冲突修复
-- ✅ `scripts/init-database.sh` - 数据库初始化
 
 **文档文件：**
 - ✅ `README_DEPLOY.md` - 快速开始指南

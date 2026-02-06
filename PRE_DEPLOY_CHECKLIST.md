@@ -211,7 +211,6 @@ docker compose exec -T db psql -U saibosc_user -d website_sbsc -c "\dt"
 - ✅ `scripts/docker-deploy.sh`
 - ✅ `scripts/clean-rebuild.sh`
 - ✅ `scripts/fix-port-conflict.sh`
-- ✅ `scripts/init-database.sh`
 - ✅ `scripts/verify-deploy-config.sh` ⭐ 新增
 
 ### 文档文件（10 个）

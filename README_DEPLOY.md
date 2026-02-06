@@ -78,8 +78,7 @@ saibosc/
 │   ├── diagnose-database.sh            # ⭐ 数据库诊断
 │   ├── docker-deploy.sh                # Docker 部署
 │   ├── clean-rebuild.sh                # 清理重建
-│   ├── fix-port-conflict.sh            # 端口冲突修复
-│   └── init-database.sh                # 数据库初始化
+│   └── fix-port-conflict.sh            # 端口冲突修复
 └── docs/                               # 文档
     ├── deployment-checklist.md         # 部署检查清单
     ├── database-troubleshooting.md     # 数据库故障排查
@@ -437,7 +436,6 @@ bash scripts/clean-rebuild.sh
 | `scripts/docker-deploy.sh` | ⭐⭐ | Docker 部署脚本 |
 | `scripts/clean-rebuild.sh` | ⭐⭐ | 清理重建 |
 | `scripts/fix-port-conflict.sh` | ⭐ | 端口冲突修复 |
-| `scripts/init-database.sh` | ⭐ | 数据库初始化 |
 
 ### 核心文档（7 个）
 

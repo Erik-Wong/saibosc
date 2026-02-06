@@ -56,7 +56,6 @@
 | `scripts/docker-deploy.sh` | ~10KB | ⭐⭐ | Docker 部署脚本 |
 | `scripts/clean-rebuild.sh` | ~2KB | ⭐⭐ | 清理重建 |
 | `scripts/fix-port-conflict.sh` | ~2KB | ⭐ | 端口冲突修复 |
-| `scripts/init-database.sh` | ~4KB | ⭐ | 数据库初始化 |
 
 ### 文档文件（14 个）
 
@@ -200,7 +199,6 @@ bash scripts/fix-database.sh
 - ✅ `scripts/docker-deploy.sh` - 部署脚本
 - ✅ `scripts/clean-rebuild.sh` - 清理重建
 - ✅ `scripts/fix-port-conflict.sh` - 端口修复
-- ✅ `scripts/init-database.sh` - 初始化数据库
 
 ### 核心文档
 
@@ -334,7 +332,6 @@ saibosc/
 │   ├── docker-deploy.sh                # 部署脚本
 │   ├── clean-rebuild.sh                # 清理重建
 │   ├── fix-port-conflict.sh            # 端口修复
-│   └── init-database.sh                # 初始化数据库
 ├── docs/                               # 文档
 │   ├── deployment-checklist.md         # ⭐ 检查清单
 │   ├── database-troubleshooting.md     # ⭐ 故障排查

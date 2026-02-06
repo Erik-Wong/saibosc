@@ -91,7 +91,6 @@
 - ✅ `scripts/docker-deploy.sh`
 - ✅ `scripts/clean-rebuild.sh`
 - ✅ `scripts/fix-port-conflict.sh`
-- ✅ `scripts/init-database.sh`
 
 ### 文档文件（6 个）
 - ✅ `README_DEPLOY.md`
@@ -187,10 +186,6 @@
    - 端口冲突修复
    - 备用端口切换
 
-6. **`scripts/init-database.sh`** ⭐
-   - 数据库初始化
-   - 手动初始化
-
 ---
 
 ## 部署流程
@@ -250,8 +245,6 @@ cat docs/database-troubleshooting.md
 - ✅ scripts/docker-deploy.sh
 - ✅ scripts/clean-rebuild.sh
 - ✅ scripts/fix-port-conflict.sh
-- ✅ scripts/init-database.sh
-
 ### 文档
 - ✅ README_DEPLOY.md
 - ✅ docs/deployment-checklist.md

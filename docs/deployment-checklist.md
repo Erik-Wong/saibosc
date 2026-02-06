@@ -300,8 +300,7 @@ saibosc/
 │   ├── diagnose-database.sh            # 诊断脚本
 │   ├── docker-deploy.sh                # 部署脚本
 │   ├── clean-rebuild.sh                # 清理重建脚本
-│   ├── fix-port-conflict.sh            # 端口冲突修复脚本
-│   └── init-database.sh                # 数据库初始化脚本
+│   └── fix-port-conflict.sh            # 端口冲突修复脚本
 └── docs/                               # 文档
     ├── database-troubleshooting.md     # 数据库故障排查
     ├── docker-deployment-guide.md      # Docker 部署指南

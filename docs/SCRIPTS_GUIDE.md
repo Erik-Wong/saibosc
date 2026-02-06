@@ -2,7 +2,7 @@
 
 ## 📋 概述
 
-`scripts/` 文件夹包含 8 个部署和运维脚本，用于简化 Docker 环境下的部署、诊断和运维工作。
+`scripts/` 文件夹包含 7 个部署和运维脚本，用于简化 Docker 环境下的部署、诊断和运维工作。
 
 所有脚本都具有：
 - ✅ 可执行权限（755）
@@ -23,7 +23,6 @@
 | `docker-deploy.sh` | ⭐⭐ | Docker 部署和管理 | 完整的部署流程 |
 | `clean-rebuild.sh` | ⭐⭐ | 清理重建 | 完全重置 |
 | `fix-port-conflict.sh` | ⭐ | 端口冲突修复 | 端口问题 |
-| `init-database.sh` | ⭐ | 数据库初始化 | 手动初始化 |
 
 ---
 
@@ -673,88 +672,6 @@ bash scripts/fix-port-conflict.sh
 或使用备用端口配置：
   docker compose -f docker-compose-alt-ports.yml up -d
 ```
-
----
-
-### 8. init-database.sh ⭐
-
-**功能：** 数据库初始化脚本
-
-**用途：**
-- 创建数据库
-- 创建用户
-- 创建表结构
-- 插入初始数据
-
-**使用时机：**
-- 手动初始化数据库
-- 数据库迁移
-- 表结构重建
-
-**使用方法：**
-
-```bash
-# 在项目根目录执行
-bash scripts/init-database.sh
-```
-
-**执行步骤：**
-1. 加载环境变量
-2. 检查数据库连接
-3. 创建数据库（如果不存在）
-4. 创建用户（如果不存在）
-5. 授权
-6. 创建表结构
-7. 插入初始数据
-
-**示例输出：**
-```
-================================
-  数据库初始化
-================================
-
-步骤 1/7: 加载环境变量
-Loading environment variables...
-✓ Environment variables loaded
-
-步骤 2/7: 检查数据库连接
-Checking database connection...
-✓ Database connection successful
-
-步骤 3/7: 创建数据库
-Creating database...
-✓ Database created or already exists
-
-步骤 4/7: 创建用户
-Creating user...
-✓ User created or already exists
-
-步骤 5/7: 授权
-Granting permissions...
-✓ Permissions granted
-
-步骤 6/7: 创建表结构
-Creating tables...
-✓ Tables created
-
-步骤 7/7: 插入初始数据
-Inserting initial data...
-✓ Initial data inserted
-
-================================
-  初始化完成
-================================
-
-Database: website_sbsc
-User: saibosc_user
-Tables: 3
-
-Table list:
-- consultations
-- theme_settings
-- website_sections
-```
-
 ---
 
 ## 📊 脚本对比
@@ -768,7 +685,6 @@ Table list:
 | docker-deploy.sh | ⭐⭐ 中等 | 高 | 日常运维 |
 | clean-rebuild.sh | ⭐⭐ 中等 | 高 | 重置 |
 | fix-port-conflict.sh | ⭐ 简单 | 中 | 端口问题 |
-| init-database.sh | ⭐⭐ 中等 | 高 | 手动初始化 |
 
 ---
 
@@ -933,9 +849,8 @@ bash scripts/docker-deploy.sh restart
 | 5 | `docker-deploy.sh` | 9.9KB | -rwxr-xr-x | ⭐⭐ | Docker 管理 |
 | 6 | `clean-rebuild.sh` | 2.2KB | -rwxr-xr-x | ⭐⭐ | 清理重建 |
 | 7 | `fix-port-conflict.sh` | 2.3KB | -rwxr-xr-x | ⭐ | 端口修复 |
-| 8 | `init-database.sh` | 4.4KB | -rwxr-xr-x | ⭐ | 数据库初始化 |
 
-**总计：** 8 个脚本
+**总计：** 7 个脚本
 **总大小：** 约 47.6KB
 
 ---

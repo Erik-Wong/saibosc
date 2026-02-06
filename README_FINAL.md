@@ -38,7 +38,6 @@
 - ✅ `scripts/docker-deploy.sh` - Docker 部署
 - ✅ `scripts/clean-rebuild.sh` - 清理重建
 - ✅ `scripts/fix-port-conflict.sh` - 端口冲突修复
-- ✅ `scripts/init-database.sh` - 数据库初始化
 
 ### 文档文件（9 个）
 - ✅ `README_DEPLOY.md` - 快速开始指南 ⭐
@@ -309,7 +308,6 @@ saibosc/
 │   ├── docker-deploy.sh                # 部署脚本
 │   ├── clean-rebuild.sh                # 清理重建
 │   ├── fix-port-conflict.sh            # 端口修复
-│   └── init-database.sh                # 初始化数据库
 ├── docs/                               # 文档
 │   ├── deployment-checklist.md         # 部署检查清单
 │   ├── database-troubleshooting.md     # 数据库故障排查
