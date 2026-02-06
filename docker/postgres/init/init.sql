@@ -1,75 +1,107 @@
 -- PostgreSQL 数据库初始化脚本
 -- 用于创建应用所需的数据库表
+-- 与 src/storage/database/shared/schema.ts 保持一致
 
 -- 启用 UUID 扩展
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
--- 创建 consultations 表（咨询记录）
+-- ================================
+-- consultations 表（咨询记录）
+-- ================================
 CREATE TABLE IF NOT EXISTS consultations (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    company VARCHAR(255),
-    message TEXT,
-    status VARCHAR(50) DEFAULT 'pending',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(128) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    company VARCHAR(255) NOT NULL,
+    requirement TEXT NOT NULL,
+    status VARCHAR(50) DEFAULT 'pending' NOT NULL,
+    remark TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE
 );
 
 -- 创建索引
-CREATE INDEX IF NOT EXISTS idx_consultations_status ON consultations(status);
-CREATE INDEX IF NOT EXISTS idx_consultations_created_at ON consultations(created_at);
+CREATE INDEX IF NOT EXISTS consultations_created_at_idx ON consultations(created_at);
+CREATE INDEX IF NOT EXISTS consultations_phone_idx ON consultations(phone);
+CREATE INDEX IF NOT EXISTS consultations_status_idx ON consultations(status);
 
--- 创建 website_sections 表（网站内容板块）
+-- ================================
+-- website_sections 表（网站内容板块）
+-- ================================
 CREATE TABLE IF NOT EXISTS website_sections (
-    id SERIAL PRIMARY KEY,
-    section_type VARCHAR(100) NOT NULL,
-    title TEXT NOT NULL,
-    content TEXT,
-    display_order INTEGER DEFAULT 0,
-    is_active BOOLEAN DEFAULT true,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid(),
+    section_key VARCHAR(50) NOT NULL UNIQUE,
+    section_title VARCHAR(255) NOT NULL,
+    section_description TEXT,
+    items JSONB NOT NULL,
+    display_order INTEGER DEFAULT 0 NOT NULL,
+    is_active BOOLEAN DEFAULT true NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE
 );
 
 -- 创建索引
-CREATE INDEX IF NOT EXISTS idx_website_sections_type ON website_sections(section_type);
-CREATE INDEX IF NOT EXISTS idx_website_sections_active ON website_sections(is_active);
+CREATE INDEX IF NOT EXISTS website_sections_display_order_idx ON website_sections(display_order);
+CREATE INDEX IF NOT EXISTS website_sections_section_key_idx ON website_sections(section_key);
 
--- 创建 theme_settings 表（主题设置）
+-- ================================
+-- theme_settings 表（主题设置）
+-- ================================
 CREATE TABLE IF NOT EXISTS theme_settings (
-    id SERIAL PRIMARY KEY,
-    setting_key VARCHAR(100) UNIQUE NOT NULL,
-    setting_value TEXT,
-    setting_type VARCHAR(50) DEFAULT 'string',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid(),
+    key VARCHAR(50) NOT NULL UNIQUE,
+    value TEXT NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE
 );
 
 -- 创建索引
-CREATE INDEX IF NOT EXISTS idx_theme_settings_key ON theme_settings(setting_key);
+CREATE INDEX IF NOT EXISTS theme_settings_key_idx ON theme_settings(key);
 
+-- ================================
 -- 插入示例数据（仅在表为空时）
+-- ================================
 
 -- 插入网站板块示例数据
-INSERT INTO website_sections (section_type, title, content, display_order)
-SELECT 'hero', '赛博生成', '人工智能重构全球大消费品牌推广新范式', 1
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_type = 'hero');
+INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
+SELECT
+    'hero',
+    '赛博生成',
+    '人工智能重构全球大消费品牌推广新范式',
+    '[]'::jsonb,
+    1,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'hero');
 
-INSERT INTO website_sections (section_type, title, content, display_order)
-SELECT 'core_advantage', '核心优势', '提供标准化的 SaaS 解决方案', 2
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_type = 'core_advantage' AND title = '核心优势');
+INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
+SELECT
+    'core_advantage',
+    '核心优势',
+    '提供标准化的 SaaS 解决方案',
+    '[]'::jsonb,
+    2,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'core_advantage');
 
 -- 插入主题设置示例数据
-INSERT INTO theme_settings (setting_key, setting_value, setting_type)
-SELECT 'theme_mode', 'dark', 'string'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE setting_key = 'theme_mode');
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'theme_mode',
+    'dark',
+    '主题模式：dark/light'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'theme_mode');
 
-INSERT INTO theme_settings (setting_key, setting_value, setting_type)
-SELECT 'primary_color', '#3b82f6', 'string'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE setting_key = 'primary_color');
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'primary_color',
+    '#3b82f6',
+    '主题主色调'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'primary_color');
 
+-- ================================
 -- 创建更新时间触发器函数
+-- ================================
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -79,18 +111,23 @@ END;
 $$ language 'plpgsql';
 
 -- 为 consultations 表创建触发器
+DROP TRIGGER IF EXISTS update_consultations_updated_at ON consultations;
 CREATE TRIGGER update_consultations_updated_at BEFORE UPDATE ON consultations
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 -- 为 website_sections 表创建触发器
+DROP TRIGGER IF EXISTS update_website_sections_updated_at ON website_sections;
 CREATE TRIGGER update_website_sections_updated_at BEFORE UPDATE ON website_sections
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 -- 为 theme_settings 表创建触发器
+DROP TRIGGER IF EXISTS update_theme_settings_updated_at ON theme_settings;
 CREATE TRIGGER update_theme_settings_updated_at BEFORE UPDATE ON theme_settings
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+-- ================================
 -- 显示创建结果
+-- ================================
 SELECT 'Database initialization completed!' AS message;
 SELECT COUNT(*) AS consultation_count FROM consultations;
 SELECT COUNT(*) AS website_sections_count FROM website_sections;
