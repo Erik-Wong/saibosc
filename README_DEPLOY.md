@@ -1,11 +1,17 @@
-# 赛博生成 - 部署指南
+# 赛博生成 - Docker 部署指南
+
+## 📋 项目概述
+
+**项目名称：** 赛博生成（SaiboSC）
+**技术栈：** Next.js 16 + React 19 + TypeScript 5 + Tailwind CSS 4 + PostgreSQL + Docker
+
+---
 
 ## 🚀 快速开始
 
 ### 前提条件
 
 - 已安装 Docker 和 Docker Compose
-- 已安装 1Panel（可选，用于管理）
 - 服务器端口 80、443、5432 可用
 
 ### 一键部署
@@ -34,34 +40,78 @@ bash scripts/fix-database.sh
 
 ---
 
-## 📚 文档
+## 📁 文件结构
 
-### 核心文档（必读）
+```
+saibosc/
+├── Dockerfile                          # Docker 镜像构建
+├── docker-compose.yml                  # 服务编排（标准端口）
+├── docker-compose-alt-ports.yml        # 服务编排（备用端口）
+├── .dockerignore                       # 构建忽略规则
+├── .env.example                        # 环境变量示例
+├── src/                                # 源代码
+├── public/                             # 静态资源
+├── docker/                             # Docker 配置
+│   ├── nginx/
+│   │   ├── nginx.conf
+│   │   └── conf.d/saibosc.conf
+│   └── postgres/
+│       └── init/
+│           └── init.sql
+├── scripts/                            # 部署脚本
+│   ├── fix-database.sh                 # ⭐ 数据库一键修复
+│   ├── diagnose-database.sh            # ⭐ 数据库诊断
+│   ├── docker-deploy.sh                # 部署脚本
+│   ├── clean-rebuild.sh                # 清理重建
+│   ├── fix-port-conflict.sh            # 端口冲突修复
+│   └── init-database.sh                # 数据库初始化
+└── docs/                               # 文档
+    ├── deployment-checklist.md         # 部署检查清单
+    ├── database-troubleshooting.md     # 数据库故障排查
+    ├── docker-deployment-guide.md      # Docker 部署指南
+    ├── 1panel-deployment-guide.md      # 1Panel 部署指南
+    ├── 1panel-quick-start.md           # 1Panel 快速开始
+    └── port-conflict-fix.md            # 端口冲突修复
+```
 
-1. **[部署检查清单](docs/deployment-checklist.md)** ⭐
-   - 完整的部署步骤
-   - 验证清单
-   - 维护命令
+---
 
-2. **[数据库故障排查](docs/database-troubleshooting.md)** 🔍
-   - 常见问题及解决方案
-   - 诊断工具使用
-   - 备份和恢复
+## 🔧 核心配置
 
-3. **[部署摘要](DEPLOYMENT_SUMMARY.md)** 📋
-   - 项目概述
-   - 已创建文件清单
-   - 快速参考
+### 环境变量（.env）
 
-### 详细文档
+```bash
+# 数据库配置
+POSTGRES_DB=website_sbsc
+POSTGRES_USER=saibosc_user
+POSTGRES_PASSWORD=your_secure_password_here
+PG_HOST=db
+PG_PORT=5432
+PG_DATABASE=website_sbsc
+PG_USER=saibosc_user
+PG_PASSWORD=your_secure_password_here
 
-- [Docker 部署指南](docs/docker-deployment-guide.md)
-- [1Panel 部署指南](docs/1panel-deployment-guide.md)
-- [1Panel 快速开始](docs/1panel-quick-start.md)
+# 应用配置
+NODE_ENV=production
+NEXT_PUBLIC_APP_URL=https://your-domain.com
+```
+
+⚠️ **重要：** 部署前请务必修改默认密码！
+
+### 端口映射
+
+| 容器端口 | 宿主机端口 | 服务 |
+|----------|------------|------|
+| 3000 | 8080 | Next.js 应用 |
+| 5432 | 5432 | PostgreSQL |
+| 80 | 80 | Nginx HTTP |
+| 443 | 443 | Nginx HTTPS |
 
 ---
 
 ## 🛠️ 常用命令
+
+### 服务管理
 
 ```bash
 # 查看服务状态
@@ -83,11 +133,45 @@ docker compose start
 docker compose down
 ```
 
+### 数据库操作
+
+```bash
+# 进入数据库
+docker compose exec -T db psql -U saibosc_user -d website_sbsc
+
+# 查看数据库表
+docker compose exec -T db psql -U saibosc_user -d website_sbsc -c "\dt"
+
+# 数据库备份
+docker compose exec -T db pg_dump -U saibosc_user website_sbsc > backup.sql
+
+# 数据库恢复
+cat backup.sql | docker compose exec -T db psql -U saibosc_user -d website_sbsc
+```
+
+### 部署脚本
+
+```bash
+# 一键修复数据库（推荐）
+bash scripts/fix-database.sh
+
+# 诊断数据库问题
+bash scripts/diagnose-database.sh
+
+# 清理重建
+bash scripts/clean-rebuild.sh
+
+# 修复端口冲突
+bash scripts/fix-port-conflict.sh
+```
+
 ---
 
-## 🔧 故障排查
+## 🔍 故障排查
 
-### 数据库连接问题
+### 问题 1: 数据库连接失败
+
+**解决方案：**
 
 ```bash
 # 运行诊断脚本
@@ -97,14 +181,21 @@ bash scripts/diagnose-database.sh
 bash scripts/fix-database.sh
 ```
 
-### 端口冲突
+### 问题 2: 端口冲突
+
+**解决方案：**
 
 ```bash
 # 使用备用端口配置
 docker compose -f docker-compose-alt-ports.yml up -d
+
+# 或运行端口冲突修复脚本
+bash scripts/fix-port-conflict.sh
 ```
 
-### 容器无法启动
+### 问题 3: 容器无法启动
+
+**解决方案：**
 
 ```bash
 # 查看日志
@@ -114,55 +205,74 @@ docker compose logs -f
 bash scripts/clean-rebuild.sh
 ```
 
----
+### 问题 4: 数据库表不存在
 
-## 📦 项目结构
-
-```
-saibosc/
-├── Dockerfile                          # Docker 镜像构建
-├── docker-compose.yml                  # 服务编排
-├── .env.example                        # 环境变量示例
-├── src/                                # 源代码
-├── docker/                             # Docker 配置
-│   ├── nginx/                          # Nginx 配置
-│   └── postgres/                       # PostgreSQL 配置
-├── scripts/                            # 部署脚本
-│   ├── fix-database.sh                 # 数据库一键修复 ⭐
-│   └── diagnose-database.sh            # 数据库诊断 ⭐
-└── docs/                               # 文档
-    ├── deployment-checklist.md         # 部署检查清单 ⭐
-    └── database-troubleshooting.md     # 数据库故障排查 ⭐
-```
-
----
-
-## 📝 配置说明
-
-### 环境变量（.env）
+**解决方案：**
 
 ```bash
-# 数据库配置
-POSTGRES_DB=website_sbsc
-POSTGRES_USER=saibosc_user
-POSTGRES_PASSWORD=your_secure_password_here
-
-# 应用配置
-NODE_ENV=production
-NEXT_PUBLIC_APP_URL=https://your-domain.com
+# 重新初始化数据库
+docker compose cp docker/postgres/init/init.sql db:/tmp/init.sql
+docker compose exec -T db psql -U saibosc_user -d website_sbsc -f /tmp/init.sql
 ```
 
-⚠️ **重要：** 部署前请务必修改默认密码！
+---
+
+## 📖 详细文档
+
+| 文档 | 用途 |
+|------|------|
+| `docs/deployment-checklist.md` | 详细部署步骤 |
+| `docs/database-troubleshooting.md` | 数据库故障排查 |
+| `docs/docker-deployment-guide.md` | Docker 部署详细指南 |
+| `docs/1panel-deployment-guide.md` | 1Panel 部署指南 |
+| `docs/1panel-quick-start.md` | 1Panel 快速开始 |
+| `docs/port-conflict-fix.md` | 端口冲突修复 |
+
+---
+
+## ✅ 部署验证清单
+
+部署完成后，请确认：
+
+- [ ] 所有容器状态为 "Up"
+- [ ] 数据库健康检查通过
+- [ ] 可以访问网站首页
+- [ ] 可以访问管理平台
+- [ ] 数据库表已创建（consultations、website_sections、theme_settings）
+- [ ] 日志中无严重错误
+- [ ] 端口正确映射
+- [ ] 环境变量已配置
 
 ---
 
 ## 🔐 安全建议
 
-1. 修改默认数据库密码
-2. 配置防火墙，只开放必要端口
-3. 启用 SSL 证书
-4. 定期备份数据库
-5. 监控应用日志
+1. **修改默认密码**
+   - 修改 `POSTGRES_PASSWORD` 为强密码
+
+2. **配置防火墙**
+   ```bash
+   # 只开放必要端口
+   ufw allow 80/tcp
+   ufw allow 443/tcp
+   ufw allow 22/tcp
+   ufw enable
+   ```
+
+3. **启用 SSL**
+   - 使用 Let's Encrypt 免费证书
+   - 配置 Nginx SSL
+
+4. **定期备份**
+   ```bash
+   # 创建定时备份脚本
+   # 添加到 crontab
+   0 2 * * * cd /root/saibosc && docker compose exec -T db pg_dump -U saibosc_user website_sbsc > backup_$(date +\%Y\%m\%d).sql
+   ```
+
+5. **监控日志**
+   - 定期查看应用日志
+   - 设置告警通知
 
 ---
 
@@ -170,31 +280,88 @@ NEXT_PUBLIC_APP_URL=https://your-domain.com
 
 如果遇到问题：
 
-1. 查看日志：`docker compose logs -f`
-2. 运行诊断：`bash scripts/diagnose-database.sh`
-3. 查阅文档：参考 `docs/` 目录
-4. 检查配置：`.env` 和 `docker-compose.yml`
+1. **查看日志**
+   ```bash
+   docker compose logs -f
+   ```
+
+2. **运行诊断**
+   ```bash
+   bash scripts/diagnose-database.sh
+   ```
+
+3. **查阅文档**
+   - `docs/database-troubleshooting.md` - 数据库故障排查
+   - `docs/deployment-checklist.md` - 部署检查清单
+
+4. **检查配置**
+   - `.env` 和 `docker-compose.yml`
 
 ---
 
-## ✨ 功能特性
+## 🎯 核心脚本说明
 
-- 🎨 现代化的 UI 设计（shadcn/ui）
-- 🌐 响应式布局，支持多终端
-- 🗄️ PostgreSQL 数据库支持
-- 📝 咨询表单功能
-- ⚙️ 内容动态管理
-- 🎨 主题切换功能
-- 🚀 Next.js 16 + React 19
-- 🐳 Docker 容器化部署
+| 脚本 | 用途 | 使用场景 |
+|------|------|----------|
+| `fix-database.sh` | 一键修复数据库 | 数据库连接问题、初始化失败 |
+| `diagnose-database.sh` | 诊断数据库问题 | 无法确定问题原因时 |
+| `docker-deploy.sh` | Docker 部署 | 首次部署或重新部署 |
+| `clean-rebuild.sh` | 清理重建 | 需要完全重建时 |
+| `fix-port-conflict.sh` | 修复端口冲突 | 端口被占用时 |
+| `init-database.sh` | 初始化数据库 | 需要手动初始化数据库 |
 
 ---
 
-## 📄 许可证
+## 📦 更新应用
 
-Copyright © 2024 赛博生成
+```bash
+# 拉取最新代码
+git pull  # 如果使用 Git
+
+# 重新构建
+docker compose build
+
+# 重启服务
+docker compose up -d
+
+# 或使用部署脚本
+bash scripts/docker-deploy.sh
+```
+
+---
+
+## 🗄️ 数据库表结构
+
+### consultations（咨询记录）
+- id: 主键
+- name: 姓名
+- email: 邮箱
+- company: 公司
+- message: 消息
+- status: 状态
+- created_at: 创建时间
+- updated_at: 更新时间
+
+### website_sections（网站内容板块）
+- id: 主键
+- section_type: 板块类型
+- title: 标题
+- content: 内容
+- display_order: 显示顺序
+- is_active: 是否激活
+- created_at: 创建时间
+- updated_at: 更新时间
+
+### theme_settings（主题设置）
+- id: 主键
+- setting_key: 设置键
+- setting_value: 设置值
+- setting_type: 设置类型
+- created_at: 创建时间
+- updated_at: 更新时间
 
 ---
 
 **部署日期：** 2024-01-01
 **版本：** 1.0.0
+**状态：** ✅ 准备就绪，可以部署
