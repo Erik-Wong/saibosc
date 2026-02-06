@@ -29,8 +29,9 @@ services:
       # 初始化脚本（可选）
       - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
 
-    ports:
-      - "${DB_PORT:-5432}:5432"
+    # 不映射端口到宿主机（仅在 Docker 内部网络中可访问）
+    # ports:
+    #   - "${DB_PORT:-5432}:5432"
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U saibosc_user -d website_sbsc"]
