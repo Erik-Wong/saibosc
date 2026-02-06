@@ -86,7 +86,9 @@ COPY --from=builder /app/.next/static ./.next/static
 # 复制数据库配置和迁移文件
 COPY --from=builder /app/src/db ./src/db
 COPY --from=builder /app/drizzle.config.ts ./drizzle.config.ts
-COPY --from=builder /app/database.config.json ./database.config.json
+
+# 复制数据库配置文件（支持 example 作为后备）
+COPY --from=builder /app/database.config*.json ./
 
 # 复制依赖（只包含 production）
 COPY --from=builder /app/node_modules ./node_modules
