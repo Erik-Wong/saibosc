@@ -1,5 +1,5 @@
 # ================================
-# 多阶段构建 Dockerfile
+# 多阶段构建 Dockerfile（简化版）
 # 阶段 1: 依赖安装
 # 阶段 2: 构建
 # 阶段 3: 运行时
@@ -82,9 +82,6 @@ WORKDIR /app
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-
-# 复制数据库配置文件（如果存在）
-COPY --from=builder /app/database.config*.json ./ 2>/dev/null || echo "database.config.json not found"
 
 # 复制依赖（只包含 production）
 COPY --from=builder /app/node_modules ./node_modules
