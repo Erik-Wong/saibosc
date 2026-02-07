@@ -27,12 +27,30 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
   useEffect(() => {
     const handleBodyOverflow = (isOpen: boolean) => {
       const body = document.body;
+      const navigation = document.getElementById('main-navigation');
+
       if (isOpen) {
-        // 设置body的overflow为hidden
-        body.style.overflow = 'hidden';
+        // 保存当前滚动条宽度
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+        if (scrollbarWidth > 0) {
+          // 设置body的overflow为hidden，并添加对应的padding-right防止页面跳动
+          body.style.overflow = 'hidden';
+          body.style.paddingRight = `${scrollbarWidth}px`;
+
+          // 为导航栏添加相同的padding-right补偿
+          if (navigation) {
+            navigation.style.paddingRight = `${scrollbarWidth}px`;
+          }
+        }
       } else {
         // 恢复原始状态
         body.style.overflow = '';
+        body.style.paddingRight = '';
+
+        if (navigation) {
+          navigation.style.paddingRight = '';
+        }
       }
     };
 
@@ -41,6 +59,11 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     return () => {
       // 清理
       document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      const navigation = document.getElementById('main-navigation');
+      if (navigation) {
+        navigation.style.paddingRight = '';
+      }
     };
   }, [open]);
 
