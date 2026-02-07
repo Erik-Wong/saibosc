@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, ArrowLeft } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, ArrowLeft, Upload, X } from 'lucide-react';
 import { ContentItemEditor } from '@/components/content-item-editor';
 
 interface Consultation {
@@ -41,6 +41,7 @@ interface Partner {
   id: string;
   name: string;
   icon: string;
+  logo: string | null;
   color: string;
   displayOrder: number;
   isActive: boolean;
@@ -128,6 +129,8 @@ export default function AdminPage() {
     displayOrder: 0,
     isActive: true,
   });
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [logoPreview, setLogoPreview] = useState<string>('');
   const [updatingPartner, setUpdatingPartner] = useState(false);
 
   // 主题管理状态
@@ -535,6 +538,7 @@ export default function AdminPage() {
         displayOrder: partner.displayOrder,
         isActive: partner.isActive,
       });
+      setLogoPreview(partner.logo || '');
     } else {
       setPartnerEditData({
         name: '',
@@ -544,6 +548,7 @@ export default function AdminPage() {
         displayOrder: 0,
         isActive: true,
       });
+      setLogoPreview('');
     }
     setPartnerModalOpen(true);
   };
@@ -580,6 +585,56 @@ export default function AdminPage() {
     } finally {
       setUpdatingPartner(false);
     }
+  };
+
+  // 上传logo
+  const handleLogoUpload = async (file: File) => {
+    if (!file) return;
+
+    // 验证文件类型
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
+    if (!allowedTypes.includes(file.type)) {
+      alert('只支持 JPG、PNG、WebP、GIF 格式的图片');
+      return;
+    }
+
+    // 验证文件大小（最大 2MB）
+    const maxSize = 2 * 1024 * 1024;
+    if (file.size > maxSize) {
+      alert('图片大小不能超过 2MB');
+      return;
+    }
+
+    setUploadingLogo(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch('/api/upload/partner-logo', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setPartnerEditData({ ...partnerEditData, logo: result.data.url });
+        setLogoPreview(result.data.url);
+      } else {
+        alert(result.error || '上传失败，请稍后重试');
+      }
+    } catch (error) {
+      console.error('上传logo失败:', error);
+      alert('上传失败，请稍后重试');
+    } finally {
+      setUploadingLogo(false);
+    }
+  };
+
+  // 删除logo
+  const handleLogoRemove = () => {
+    setPartnerEditData({ ...partnerEditData, logo: '' });
+    setLogoPreview('');
   };
 
   // 删除品牌
@@ -1663,14 +1718,87 @@ export default function AdminPage() {
             </div>
             <div className="space-y-2">
               <Label className="text-white opacity-90 font-medium">品牌Logo图片</Label>
-              <Input
-                value={partnerEditData.logo || ''}
-                onChange={(e) => setPartnerEditData({ ...partnerEditData, logo: e.target.value })}
-                placeholder="输入Logo图片URL"
-                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
-              />
+              <div className="space-y-3">
+                {/* Logo预览 */}
+                {(logoPreview || partnerEditData.logo) && (
+                  <div className="relative w-24 h-24 rounded-lg overflow-hidden border-2 border-slate-600 bg-slate-800 flex items-center justify-center">
+                    <img
+                      src={logoPreview || partnerEditData.logo}
+                      alt="Logo预览"
+                      className="w-full h-full object-contain p-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleLogoRemove}
+                      className="absolute top-1 right-1 w-6 h-6 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center transition-colors"
+                      title="删除Logo"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+
+                {/* 上传按钮 */}
+                <div className="flex items-center gap-2">
+                  <input
+                    type="file"
+                    id="partnerLogo"
+                    accept="image/jpeg,image/jpg,image/png,image/webp,image/gif"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleLogoUpload(file);
+                    }}
+                    className="hidden"
+                    disabled={uploadingLogo}
+                  />
+                  <Button
+                    type="button"
+                    onClick={() => document.getElementById('partnerLogo')?.click()}
+                    disabled={uploadingLogo}
+                    variant="outline"
+                    className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
+                  >
+                    {uploadingLogo ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        上传中...
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 mr-2" />
+                        上传Logo
+                      </>
+                    )}
+                  </Button>
+                  {partnerEditData.logo && (
+                    <Button
+                      type="button"
+                      onClick={handleLogoRemove}
+                      variant="outline"
+                      className="!bg-red-100 border-2 border-red-300 !text-red-900 hover:!bg-red-200 hover:!border-red-600 hover:!text-red-900 !font-semibold transition-all"
+                    >
+                      <X className="w-4 h-4 mr-2" />
+                      删除
+                    </Button>
+                  )}
+                </div>
+
+                {/* URL输入（备用） */}
+                <div className="relative">
+                  <Input
+                    value={partnerEditData.logo || ''}
+                    onChange={(e) => {
+                      setPartnerEditData({ ...partnerEditData, logo: e.target.value });
+                      setLogoPreview(e.target.value);
+                    }}
+                    placeholder="或输入Logo图片URL"
+                    className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all pr-20"
+                  />
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-500">URL</span>
+                </div>
+              </div>
               <p className="text-xs text-white opacity-80 mt-1 font-medium">
-                如果有Logo图片，将优先显示Logo，否则显示图标
+                如果有Logo图片，将优先显示Logo，否则显示图标（支持JPG、PNG、WebP、GIF，最大2MB）
               </p>
             </div>
             <div className="space-y-2">
