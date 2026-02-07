@@ -25,6 +25,8 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
   // 处理弹窗打开/关闭时的body滚动
   useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+
     const handleBodyOverflow = (isOpen: boolean) => {
       const body = document.body;
       const navigation = document.getElementById('main-navigation');
@@ -44,13 +46,15 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
           }
         }
       } else {
-        // 恢复原始状态
-        body.style.overflow = '';
-        body.style.paddingRight = '';
+        // 延迟恢复原始状态，等待弹窗关闭动画完成
+        timeoutId = setTimeout(() => {
+          body.style.overflow = '';
+          body.style.paddingRight = '';
 
-        if (navigation) {
-          navigation.style.paddingRight = '';
-        }
+          if (navigation) {
+            navigation.style.paddingRight = '';
+          }
+        }, 200); // 200ms 延迟，等待弹窗关闭动画
       }
     };
 
@@ -58,6 +62,9 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
     return () => {
       // 清理
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
       const navigation = document.getElementById('main-navigation');
