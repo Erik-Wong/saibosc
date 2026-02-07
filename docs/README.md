@@ -28,7 +28,11 @@
 遇到问题？只需运行：
 
 ```bash
+# 智能模式：检查并补充缺失的数据（不会删除现有数据，推荐）
 bash scripts/fix-database.sh
+
+# 强制模式：删除所有数据并重新初始化（会删除所有数据，谨慎使用）
+bash scripts/fix-database.sh --force
 ```
 
 这个命令可以解决所有数据库问题，包括：
@@ -36,6 +40,7 @@ bash scripts/fix-database.sh
 - 数据库连接失败
 - 数据初始化问题
 - 初始数据缺失
+- 后台管理模块显示空数据
 
 ## 初始数据说明
 
@@ -59,7 +64,11 @@ bash scripts/fix-database.sh
 **重新初始化数据：**
 
 ```bash
+# 智能模式：检查并补充缺失的数据（不会删除现有数据）
 bash scripts/fix-database.sh
+
+# 强制模式：删除所有数据并重新初始化（会删除所有数据，谨慎使用）
+bash scripts/fix-database.sh --force
 ```
 
 ## 常用命令

@@ -77,6 +77,7 @@ CREATE INDEX IF NOT EXISTS partners_display_order_idx ON partners(display_order)
 
 -- ================================
 -- 插入完整初始数据
+-- 使用 INSERT ... ON CONFLICT DO NOTHING 避免重复插入
 -- ================================
 
 -- ================================
@@ -85,7 +86,7 @@ CREATE INDEX IF NOT EXISTS partners_display_order_idx ON partners(display_order)
 
 -- Hero 主横幅
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
-SELECT
+VALUES (
     'hero',
     '赛博生成',
     '人工智能重构全球大消费品牌推广新范式',
@@ -102,11 +103,12 @@ SELECT
     ]'::jsonb,
     1,
     true
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'hero');
+)
+ON CONFLICT (section_key) DO NOTHING;
 
 -- 核心优势
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
-SELECT
+VALUES (
     'core_advantage',
     '核心优势',
     '提供标准化的 SaaS 解决方案',
@@ -134,11 +136,12 @@ SELECT
     ]'::jsonb,
     2,
     true
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'core_advantage');
+)
+ON CONFLICT (section_key) DO NOTHING;
 
 -- 核心功能
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
-SELECT
+VALUES (
     'features',
     '核心功能',
     '全面的智能化营销工具',
@@ -187,11 +190,12 @@ SELECT
     ]'::jsonb,
     3,
     true
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'features');
+)
+ON CONFLICT (section_key) DO NOTHING;
 
 -- 使用流程
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
-SELECT
+VALUES (
     'workflow',
     '使用流程',
     '简单四步，开启智能营销之旅',
@@ -223,11 +227,12 @@ SELECT
     ]'::jsonb,
     4,
     true
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'workflow');
+)
+ON CONFLICT (section_key) DO NOTHING;
 
 -- 订阅方案
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
-SELECT
+VALUES (
     'pricing',
     '订阅方案',
     '灵活的定价方案，满足不同规模企业需求',
@@ -277,119 +282,72 @@ SELECT
     ]'::jsonb,
     5,
     true
-WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'pricing');
+)
+ON CONFLICT (section_key) DO NOTHING;
 
 -- ================================
 -- 2. 主题设置数据
 -- ================================
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'theme_mode',
-    'dark',
-    '主题模式：dark/light'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'theme_mode');
+VALUES ('theme_mode', 'dark', '主题模式：dark/light')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'primary_color',
-    '#3b82f6',
-    '主题主色调'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'primary_color');
+VALUES ('primary_color', '#3b82f6', '主题主色调')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'secondary_color',
-    '#8b5cf6',
-    '主题次要颜色'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'secondary_color');
+VALUES ('secondary_color', '#8b5cf6', '主题次要颜色')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'accent_color',
-    '#06b6d4',
-    '主题强调颜色'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'accent_color');
+VALUES ('accent_color', '#06b6d4', '主题强调颜色')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'site_name',
-    '赛博生成',
-    '站点名称'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'site_name');
+VALUES ('site_name', '赛博生成', '站点名称')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'site_description',
-    '人工智能重构全球大消费品牌推广新范式',
-    '站点描述'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'site_description');
+VALUES ('site_description', '人工智能重构全球大消费品牌推广新范式', '站点描述')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'contact_email',
-    'contact@saibosc.com',
-    '联系邮箱'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'contact_email');
+VALUES ('contact_email', 'contact@saibosc.com', '联系邮箱')
+ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO theme_settings (key, value, description)
-SELECT
-    'contact_phone',
-    '400-888-8888',
-    '联系电话'
-WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'contact_phone');
+VALUES ('contact_phone', '400-888-8888', '联系电话')
+ON CONFLICT (key) DO NOTHING;
 
 -- ================================
 -- 3. 合作品牌数据
 -- ================================
 
 INSERT INTO partners (name, logo, display_order, is_active)
-SELECT
-    '食为燕',
-    NULL,
-    1,
-    true
-WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = '食为燕');
+VALUES ('食为燕', NULL, 1, true)
+ON CONFLICT DO NOTHING;
 
 INSERT INTO partners (name, logo, display_order, is_active)
-SELECT
-    'Microsoft',
-    NULL,
-    2,
-    true
-WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Microsoft');
+VALUES ('Microsoft', NULL, 2, true)
+ON CONFLICT DO NOTHING;
 
 INSERT INTO partners (name, logo, display_order, is_active)
-SELECT
-    'Amazon',
-    NULL,
-    3,
-    true
-WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Amazon');
+VALUES ('Amazon', NULL, 3, true)
+ON CONFLICT DO NOTHING;
 
 INSERT INTO partners (name, logo, display_order, is_active)
-SELECT
-    'Apple',
-    NULL,
-    4,
-    true
-WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Apple');
+VALUES ('Apple', NULL, 4, true)
+ON CONFLICT DO NOTHING;
 
 INSERT INTO partners (name, logo, display_order, is_active)
-SELECT
-    'Meta',
-    NULL,
-    5,
-    true
-WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Meta');
+VALUES ('Meta', NULL, 5, true)
+ON CONFLICT DO NOTHING;
 
 INSERT INTO partners (name, logo, display_order, is_active)
-SELECT
-    'Tesla',
-    NULL,
-    6,
-    true
-WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Tesla');
+VALUES ('Tesla', NULL, 6, true)
+ON CONFLICT DO NOTHING;
 
 -- ================================
 -- 创建更新时间触发器函数

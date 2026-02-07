@@ -89,7 +89,8 @@ bash scripts/deploy.sh down
 **遇到以下错误时：**
 - `error: relation "partners" does not exist`
 - `Error: connect ECONNREFUSED`
-- 表不存在、数据丢失
+- 表不存在、数据缺失
+- 后台管理模块显示空数据
 
 **只需运行一个命令：**
 
@@ -99,9 +100,16 @@ bash scripts/fix-database.sh
 
 这个脚本会：
 - ✅ 自动检查所有必需的表
+- ✅ 自动检查每个表的数据是否完整
 - ✅ 自动创建缺失的表
-- ✅ 自动添加示例数据
+- ✅ 自动补充缺失的数据（不会重复插入已存在的数据）
 - ✅ 重启应用服务
+
+**强制重新初始化所有数据（会删除所有现有数据）：**
+
+```bash
+bash scripts/fix-database.sh --force
+```
 
 ### 其他问题
 

@@ -32,8 +32,11 @@ bash scripts/deploy.sh down
 ## 修复命令
 
 ```bash
-# 修复数据库（推荐）
+# 修复数据库（自动检查并补充缺失的数据）- 推荐
 bash scripts/fix-database.sh
+
+# 强制重新初始化数据库（删除所有数据并重新创建）
+bash scripts/fix-database.sh --force
 
 # 验证配置
 bash scripts/verify.sh
@@ -142,7 +145,8 @@ partners              # 合作品牌
 
 | 问题 | 解决方案 |
 |------|----------|
-| 数据库问题（表不存在、连接失败等） | `bash scripts/fix-database.sh` |
+| 数据库问题（表不存在、数据缺失、连接失败等） | `bash scripts/fix-database.sh` |
+| 需要重置所有数据为默认值 | `bash scripts/fix-database.sh --force` |
 | 应用无法启动 | `docker compose logs app` |
 | 端口被占用 | 检查并停止占用进程 |
 | 需要重启 | `docker compose restart` |
