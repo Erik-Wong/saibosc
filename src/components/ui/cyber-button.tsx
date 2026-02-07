@@ -22,7 +22,7 @@ export function CyberButton({
       font-semibold
       border-0
       shadow-[0_0_20px_rgba(6,182,212,0.4)]
-      hover:shadow-[0_0_40px_rgba(6,182,212,0.7)]
+      hover:shadow-[0_0_30px_rgba(6,182,212,0.6),0_0_60px_rgba(6,182,212,0.4),0_0_90px_rgba(6,182,212,0.2)]
       transition-all duration-300
       hover:scale-105
       hover:-translate-y-0.5
@@ -39,7 +39,7 @@ export function CyberButton({
       text-white
       hover:bg-slate-700
       hover:border-cyan-500/70
-      hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]
+      hover:shadow-[0_0_25px_rgba(6,182,212,0.4),0_0_50px_rgba(6,182,212,0.2)]
       hover:text-cyan-50
       transition-all duration-300
       hover:scale-105
@@ -60,7 +60,7 @@ export function CyberButton({
       hover:bg-slate-800/70
       hover:border-cyan-500/70
       hover:text-cyan-400
-      hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]
+      hover:shadow-[0_0_25px_rgba(6,182,212,0.4),0_0_50px_rgba(6,182,212,0.2)]
       hover:font-medium
       hover:scale-105
       hover:-translate-y-0.5
