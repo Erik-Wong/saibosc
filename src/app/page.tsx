@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CyberButton } from '@/components/ui/cyber-button';
+import { EnhancedButton } from '@/components/ui/enhanced-button';
 import { CyberBackground, GradientOrbs, ScrollIndicator, GlowingBorder } from '@/components/ui/cyber-background';
 import { ScrollReveal, CounterAnimation } from '@/components/ui/scroll-reveal';
 import { ConsultationDialog } from '@/components/ui/consultation-dialog';
@@ -144,9 +145,14 @@ export default function Home() {
               ))}
             </div>
             <div className="flex items-center gap-4">
-              <CyberButton variant="primary" size="sm" className="h-9 px-6">
+              <EnhancedButton
+                variant="primary"
+                size="sm"
+                icon={<Rocket className="w-4 h-4" />}
+                onClick={() => setConsultDialogOpen(true)}
+              >
                 立即开始
-              </CyberButton>
+              </EnhancedButton>
             </div>
           </div>
         </div>
@@ -184,15 +190,27 @@ export default function Home() {
           <ScrollReveal direction="up" delay={400}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <GlowingBorder>
-                <CyberButton variant="primary" size="lg" className="h-12 px-8 text-base">
+                <EnhancedButton
+                  variant="glow"
+                  size="lg"
+                  icon={<Sparkles className="w-5 h-5" />}
+                  iconPosition="left"
+                  onClick={() => setConsultDialogOpen(true)}
+                  glowEffect={true}
+                >
                   免费试用
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </CyberButton>
+                </EnhancedButton>
               </GlowingBorder>
-              <CyberButton variant="outline" size="lg" className="h-12 px-8 text-base">
+              <EnhancedButton
+                variant="outline"
+                size="lg"
+                icon={<ChevronRight className="w-4 h-4" />}
+                iconPosition="right"
+                onClick={() => window.location.href = '#features'}
+              >
                 了解更多
-                <ChevronRight className="ml-2 w-4 h-4" />
-              </CyberButton>
+              </EnhancedButton>
             </div>
           </ScrollReveal>
 
@@ -376,9 +394,16 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <CyberButton variant="secondary" className="w-full mt-6">
+                  <EnhancedButton
+                    variant="secondary"
+                    size="md"
+                    icon={<CheckCircle2 className="w-4 h-4" />}
+                    iconPosition="left"
+                    onClick={() => setConsultDialogOpen(true)}
+                    className="w-full mt-6"
+                  >
                     选择基础版
-                  </CyberButton>
+                  </EnhancedButton>
                 </CardContent>
               </Card>
             </ScrollReveal>
@@ -405,9 +430,16 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                    <CyberButton variant="primary" className="w-full mt-6">
+                    <EnhancedButton
+                      variant="primary"
+                      size="md"
+                      icon={<Sparkles className="w-4 h-4" />}
+                      iconPosition="left"
+                      onClick={() => setConsultDialogOpen(true)}
+                      className="w-full mt-6"
+                    >
                       选择高级版
-                    </CyberButton>
+                    </EnhancedButton>
                   </CardContent>
                 </Card>
               </GlowingBorder>
@@ -415,13 +447,17 @@ export default function Home() {
 
             {/* 浮动咨询按钮 */}
             <div className="fixed bottom-8 right-8 z-50">
-              <CyberButton
-                variant="primary"
+              <EnhancedButton
+                variant="glow"
+                size="xl"
+                icon={<MessageCircle className="w-6 h-6" />}
                 onClick={() => setConsultDialogOpen(true)}
-                className="w-14 h-14 rounded-full p-0 shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
+                className="w-16 h-16 rounded-full p-0"
+                glowEffect={true}
+                pulse={true}
               >
-                <MessageCircle className="w-6 h-6" />
-              </CyberButton>
+                咨询
+              </EnhancedButton>
             </div>
           </div>
         </div>
@@ -504,9 +540,16 @@ export default function Home() {
                 搭建全球品牌协同平台，实现跨品牌资源共享
               </p>
               <GlowingBorder>
-                <CyberButton variant="primary" size="lg" className="h-12 px-8 text-base">
+                <EnhancedButton
+                  variant="pulse"
+                  size="xl"
+                  icon={<Sparkles className="w-6 h-6" />}
+                  iconPosition="left"
+                  onClick={() => setConsultDialogOpen(true)}
+                  glowEffect={true}
+                >
                   立即开始体验
-                </CyberButton>
+                </EnhancedButton>
               </GlowingBorder>
             </div>
           </ScrollReveal>
