@@ -132,10 +132,10 @@ export default function Home() {
               </span>
             </div>
             <div className="hidden md:flex items-center gap-8">
-              {['核心功能', '核心优势', '使用流程', '订阅方案', '合作品牌'].map((item, index) => (
+              {['核心优势', '使用流程', '订阅方案', '合作品牌'].map((item, index) => (
                 <a
                   key={item}
-                  href={`#${['features', 'advantages', 'workflow', 'pricing', 'partners'][index]}`}
+                  href={`#${['advantages', 'workflow', 'pricing', 'partners'][index]}`}
                   className={`text-sm ${themeStyles.textSecondary} hover:text-cyan-600 transition-all duration-300 hover:scale-105 relative group`}
                 >
                   {item}
