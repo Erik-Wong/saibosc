@@ -10,7 +10,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, ArrowLeft } from 'lucide-react';
+import { ContentItemEditor } from '@/components/content-item-editor';
 
 interface Consultation {
   id: string;
@@ -104,10 +105,15 @@ export default function AdminPage() {
   const [sectionEditData, setSectionEditData] = useState({
     sectionTitle: '',
     sectionDescription: '',
-    items: '',
     isActive: true,
   });
   const [updatingSection, setUpdatingSection] = useState(false);
+
+  // 内容项编辑状态
+  const [selectedSectionForItems, setSelectedSectionForItems] = useState<WebsiteSection | null>(null);
+  const [selectedContentItem, setSelectedContentItem] = useState<any | null>(null);
+  const [contentItemModalOpen, setContentItemModalOpen] = useState(false);
+  const [updatingContentItem, setUpdatingContentItem] = useState(false);
 
   // 合作品牌数据状态
   const [partners, setPartners] = useState<Partner[]>([]);
@@ -350,7 +356,6 @@ export default function AdminPage() {
     setSectionEditData({
       sectionTitle: section.sectionTitle,
       sectionDescription: section.sectionDescription || '',
-      items: JSON.stringify(section.items, null, 2),
       isActive: section.isActive,
     });
     setSectionModalOpen(true);
@@ -362,15 +367,6 @@ export default function AdminPage() {
 
     setUpdatingSection(true);
     try {
-      let parsedItems;
-      try {
-        parsedItems = JSON.parse(sectionEditData.items);
-      } catch (error) {
-        alert('JSON 格式错误，请检查语法');
-        setUpdatingSection(false);
-        return;
-      }
-
       const response = await fetch(`/api/website-sections/${selectedSection.id}`, {
         method: 'PATCH',
         headers: {
@@ -379,7 +375,6 @@ export default function AdminPage() {
         body: JSON.stringify({
           sectionTitle: sectionEditData.sectionTitle,
           sectionDescription: sectionEditData.sectionDescription,
-          items: parsedItems,
           isActive: sectionEditData.isActive,
         }),
       });
@@ -398,6 +393,107 @@ export default function AdminPage() {
       alert('更新失败，请稍后重试');
     } finally {
       setUpdatingSection(false);
+    }
+  };
+
+  // 打开板块内容项管理
+  const openSectionItems = (section: WebsiteSection) => {
+    setSelectedSectionForItems(section);
+  };
+
+  // 返回板块列表
+  const closeSectionItems = () => {
+    setSelectedSectionForItems(null);
+  };
+
+  // 打开内容项编辑器
+  const openContentItemEditor = (item: any | null = null) => {
+    setSelectedContentItem(item);
+    setContentItemModalOpen(true);
+  };
+
+  // 保存内容项
+  const handleSaveContentItem = async (itemData: any) => {
+    if (!selectedSectionForItems) return;
+
+    setUpdatingContentItem(true);
+    try {
+      const items = selectedSectionForItems.items || [];
+
+      if (selectedContentItem) {
+        // 更新现有内容项
+        const index = items.findIndex(i => i === selectedContentItem);
+        if (index !== -1) {
+          items[index] = itemData;
+        }
+      } else {
+        // 添加新内容项
+        items.push(itemData);
+      }
+
+      const response = await fetch(`/api/website-sections/${selectedSectionForItems.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert(selectedContentItem ? '更新成功' : '添加成功');
+        setContentItemModalOpen(false);
+        loadWebsiteSections();
+        // 更新选中的板块
+        const updatedSection = result.data;
+        setSelectedSectionForItems(updatedSection);
+      } else {
+        alert(result.error || '操作失败，请稍后重试');
+      }
+    } catch (error) {
+      console.error('操作失败:', error);
+      alert('操作失败，请稍后重试');
+    } finally {
+      setUpdatingContentItem(false);
+    }
+  };
+
+  // 删除内容项
+  const handleDeleteContentItem = async (item: any) => {
+    if (!selectedSectionForItems) return;
+    if (!confirm('确定要删除这个内容项吗？')) return;
+
+    try {
+      const items = selectedSectionForItems.items || [];
+      const newItems = items.filter(i => i !== item);
+
+      const response = await fetch(`/api/website-sections/${selectedSectionForItems.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items: newItems,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert('删除成功');
+        loadWebsiteSections();
+        // 更新选中的板块
+        const updatedSection = result.data;
+        setSelectedSectionForItems(updatedSection);
+      } else {
+        alert('删除失败：' + (result.error || '请稍后重试'));
+      }
+    } catch (error) {
+      console.error('删除失败:', error);
+      alert('删除失败，请稍后重试');
     }
   };
 
@@ -758,53 +854,179 @@ export default function AdminPage() {
 
           {/* 内容管理标签页 */}
           <TabsContent value="content" className="space-y-6">
-            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
-              <CardContent className="pt-6">
-                {loadingSections ? (
-                  <div className="flex items-center justify-center py-12">
-                    <Loader2 className="w-8 h-8 animate-spin text-cyan-500" />
+            {!selectedSectionForItems ? (
+              // 板块列表视图
+              <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
+                <CardContent className="pt-6">
+                  {loadingSections ? (
+                    <div className="flex items-center justify-center py-12">
+                      <Loader2 className="w-8 h-8 animate-spin text-cyan-500" />
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {websiteSections.map((section) => (
+                        <div
+                          key={section.id}
+                          className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                        >
+                          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-3 flex-wrap">
+                                <h3 className="text-lg font-semibold text-white">{section.sectionTitle}</h3>
+                                <Badge variant={section.isActive ? "default" : "secondary"} className={section.isActive ? "bg-green-500/40 text-green-100 border-2 border-green-500/70 !font-medium" : "bg-slate-900 text-white opacity-70 border-2 border-slate-700 !font-medium"}>
+                                  {section.isActive ? '✓ 启用' : '✗ 禁用'}
+                                </Badge>
+                                <Badge variant="outline" className="border-2 border-cyan-500/70 text-cyan-100 !font-medium">
+                                  {sectionLabels[section.sectionKey as keyof typeof sectionLabels] || section.sectionKey}
+                                </Badge>
+                              </div>
+                              {section.sectionDescription && (
+                                <p className="text-white opacity-90 mb-2">{section.sectionDescription}</p>
+                              )}
+                              <p className="text-sm text-white opacity-80">
+                                包含 <span className="font-semibold text-white">{Array.isArray(section.items) ? section.items.length : 0}</span> 项内容
+                              </p>
+                            </div>
+                            <div className="flex gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => openSectionModal(section)}
+                                className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
+                              >
+                                <Edit className="w-4 h-4 mr-2" />
+                                编辑板块
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => openSectionItems(section)}
+                                className="!bg-gradient-to-r from-cyan-600 to-blue-700 border-0 hover:from-cyan-500 hover:to-blue-600 !text-white !font-semibold transition-all"
+                              >
+                                <Settings className="w-4 h-4 mr-2" />
+                                管理内容
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ) : (
+              // 内容项列表视图
+              <div className="space-y-6">
+                {/* 返回按钮和标题 */}
+                <div className="flex items-center gap-4">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={closeSectionItems}
+                    className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
+                  >
+                    <ArrowLeft className="w-4 h-4 mr-2" />
+                    返回列表
+                  </Button>
+                  <div>
+                    <h2 className="text-2xl font-bold text-white">{selectedSectionForItems.sectionTitle}</h2>
+                    <p className="text-slate-400 mt-1">{selectedSectionForItems.sectionDescription}</p>
                   </div>
-                ) : (
-                  <div className="space-y-4">
-                    {websiteSections.map((section) => (
+                  <Button
+                    onClick={() => openContentItemEditor()}
+                    className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold ml-auto"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    添加内容项
+                  </Button>
+                </div>
+
+                {/* 内容项列表 */}
+                {selectedSectionForItems.items && selectedSectionForItems.items.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {selectedSectionForItems.items.map((item: any, index: number) => (
                       <div
-                        key={section.id}
+                        key={index}
                         className="bg-slate-900 border-2 border-slate-700 rounded-xl p-5 hover:border-cyan-500 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
-                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                        <div className="flex items-start justify-between mb-3">
                           <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-3 flex-wrap">
-                              <h3 className="text-lg font-semibold text-white">{section.sectionTitle}</h3>
-                              <Badge variant={section.isActive ? "default" : "secondary"} className={section.isActive ? "bg-green-500/40 text-green-100 border-2 border-green-500/70 !font-medium" : "bg-slate-900 text-white opacity-70 border-2 border-slate-700 !font-medium"}>
-                                {section.isActive ? '✓ 启用' : '✗ 禁用'}
-                              </Badge>
-                              <Badge variant="outline" className="border-2 border-cyan-500/70 text-cyan-100 !font-medium">
-                                {sectionLabels[section.sectionKey as keyof typeof sectionLabels] || section.sectionKey}
-                              </Badge>
-                            </div>
-                            {section.sectionDescription && (
-                              <p className="text-white opacity-90 mb-2">{section.sectionDescription}</p>
+                            <h4 className="text-lg font-semibold text-white mb-2">
+                              {item.title || item.step || `项目 ${index + 1}`}
+                            </h4>
+                            {item.desc && (
+                              <p className="text-white opacity-80 text-sm">{item.desc}</p>
                             )}
-                            <p className="text-sm text-white opacity-80">
-                              包含 <span className="font-semibold text-white">{Array.isArray(section.items) ? section.items.length : 0}</span> 项内容
-                            </p>
+                            {item.description && (
+                              <p className="text-white opacity-80 text-sm">{item.description}</p>
+                            )}
                           </div>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => openSectionModal(section)}
-                            className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
-                          >
-                            <Edit className="w-4 h-4 mr-2" />
-                            编辑内容
-                          </Button>
+                          <div className="flex gap-2 ml-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openContentItemEditor(item)}
+                              className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
+                            >
+                              <Edit className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleDeleteContentItem(item)}
+                              className="!bg-red-100 border-2 border-red-300 !text-red-900 hover:!bg-red-200 hover:!border-red-600 hover:!text-red-900 !font-semibold transition-all"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                        {/* 显示额外信息 */}
+                        <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-800">
+                          {item.icon && (
+                            <Badge variant="outline" className="border-2 border-slate-700 text-slate-300 text-xs">
+                              图标: {item.icon}
+                            </Badge>
+                          )}
+                          {item.color && (
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-full bg-${item.color}-500`} style={{ backgroundColor: item.color }} />
+                              <span className="text-xs text-slate-400">{item.color}</span>
+                            </div>
+                          )}
+                          {item.price && (
+                            <Badge variant="outline" className="border-2 border-cyan-500/70 text-cyan-100 text-xs">
+                              ¥{item.price}{item.unit}
+                            </Badge>
+                          )}
+                          {item.step && (
+                            <Badge variant="outline" className="border-2 border-purple-500/70 text-purple-100 text-xs">
+                              步骤 {item.step}
+                            </Badge>
+                          )}
+                          {item.isRecommended && (
+                            <Badge className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white text-xs !font-semibold">
+                              推荐
+                            </Badge>
+                          )}
                         </div>
                       </div>
                     ))}
                   </div>
+                ) : (
+                  <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
+                    <CardContent className="pt-12 pb-12">
+                      <div className="text-center">
+                        <div className="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Settings className="w-8 h-8 text-slate-600" />
+                        </div>
+                        <h3 className="text-xl font-semibold text-white mb-2">暂无内容项</h3>
+                        <p className="text-slate-400 mb-6">点击上方按钮添加第一个内容项</p>
+                      </div>
+                    </CardContent>
+                  </Card>
                 )}
-              </CardContent>
-            </Card>
+              </div>
+            )}
           </TabsContent>
 
           {/* 主题管理标签页 */}
@@ -1324,9 +1546,9 @@ export default function AdminPage() {
         <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600"></div>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-white">编辑网站内容</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-white">编辑板块信息</DialogTitle>
             <DialogDescription className="text-white opacity-90">
-              修改板块标题、描述和内容项（JSON 格式）
+              修改板块标题、描述和启用状态。内容项请在"管理内容"中编辑。
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-5 pt-4">
@@ -1347,19 +1569,6 @@ export default function AdminPage() {
                 rows={3}
                 className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
               />
-            </div>
-            <div className="space-y-2">
-              <Label className="text-white opacity-90 font-medium">内容项（JSON 格式）</Label>
-              <Textarea
-                value={sectionEditData.items}
-                onChange={(e) => setSectionEditData({ ...sectionEditData, items: e.target.value })}
-                placeholder='[{"title": "示例", "desc": "描述"}]'
-                rows={15}
-                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 font-mono text-sm focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 resize-none transition-all"
-              />
-              <p className="text-sm text-white opacity-80 mt-1 font-medium">
-                请输入有效的 JSON 数组格式，包含所有内容项的数据结构
-              </p>
             </div>
             <div className="flex items-center gap-3 py-2">
               <input
@@ -1390,6 +1599,16 @@ export default function AdminPage() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* 内容项编辑器 */}
+      <ContentItemEditor
+        open={contentItemModalOpen}
+        onClose={() => setContentItemModalOpen(false)}
+        onSave={handleSaveContentItem}
+        sectionKey={selectedSectionForItems?.sectionKey || ''}
+        item={selectedContentItem}
+        loading={updatingContentItem}
+      />
 
       {/* 编辑模态窗 - 合作品牌 */}
       <Dialog open={partnerModalOpen} onOpenChange={setPartnerModalOpen}>
