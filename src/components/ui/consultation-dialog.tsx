@@ -25,38 +25,17 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
   // 处理弹窗打开/关闭时的body滚动
   useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-
     const handleBodyOverflow = (isOpen: boolean) => {
       const body = document.body;
-      const navigation = document.getElementById('main-navigation');
 
       if (isOpen) {
-        // 计算滚动条宽度
-        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
-        if (scrollbarWidth > 0) {
-          // 设置body的overflow为hidden
-          body.style.overflow = 'hidden';
-
-          // 添加padding-right补偿
-          body.style.paddingRight = `${scrollbarWidth}px`;
-
-          // 为导航栏添加相同的padding-right补偿
-          if (navigation) {
-            navigation.style.paddingRight = `${scrollbarWidth}px`;
-          }
-        }
+        // 弹窗打开时，添加no-scrollbar类隐藏滚动条
+        body.classList.add('no-scrollbar');
+        body.style.overflow = 'hidden';
       } else {
-        // 延迟恢复原始状态，等待弹窗关闭动画完成
-        timeoutId = setTimeout(() => {
-          body.style.overflow = '';
-          body.style.paddingRight = '';
-
-          if (navigation) {
-            navigation.style.paddingRight = '';
-          }
-        }, 150); // 150ms 延迟，与弹窗关闭动画匹配
+        // 弹窗关闭时，移除no-scrollbar类，显示滚动条
+        body.classList.remove('no-scrollbar');
+        body.style.overflow = '';
       }
     };
 
@@ -64,15 +43,8 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
     return () => {
       // 清理
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
+      document.body.classList.remove('no-scrollbar');
       document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
-      const navigation = document.getElementById('main-navigation');
-      if (navigation) {
-        navigation.style.paddingRight = '';
-      }
     };
   }, [open]);
 

@@ -114,7 +114,7 @@ export default function Home() {
       )}
 
       {/* Navigation */}
-      <nav id="main-navigation" className={`fixed top-0 w-full backdrop-blur-md border-b z-50 ${
+      <nav className={`fixed top-0 w-full backdrop-blur-md border-b z-50 ${
         theme === 'dark' ? 'bg-slate-950/80 border-slate-800' : 'bg-white/80 border-slate-200'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

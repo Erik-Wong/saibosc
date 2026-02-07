@@ -135,6 +135,16 @@
   html {
     scrollbar-gutter: stable;
   }
+
+  /* 隐藏滚动条但保持滚动功能（用于弹窗打开时） */
+  body.no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
   
   /* 标题层级样式 */
   h1 {
