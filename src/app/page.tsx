@@ -225,8 +225,8 @@ export default function Home() {
       }`}>
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">{advantagesSection?.title || '四大维度驱动品牌增长破圈'}</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium text-readable`}>{advantagesSection?.description || '传统agency模式的全面升级，效率、成本、效果、门槛全面优化'}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">{advantagesSection?.sectionTitle || '四大维度驱动品牌增长破圈'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium text-readable`}>{advantagesSection?.sectionDescription || '传统agency模式的全面升级，效率、成本、效果、门槛全面优化'}</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -260,8 +260,8 @@ export default function Home() {
       <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">{featuresSection?.title || '全流程智能化推广支撑'}</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto text-readable`}>{featuresSection?.description || '从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案'}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">{featuresSection?.sectionTitle || '全流程智能化推广支撑'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto text-readable`}>{featuresSection?.sectionDescription || '从基础配置到智能执行，从数据洞察到品牌资产沉淀，一站式解决方案'}</p>
           </ScrollReveal>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -324,8 +324,8 @@ export default function Home() {
       <section id="workflow" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/30 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{workflowSection?.title || '五步开启全球智能推广'}</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto`}>{workflowSection?.description || '简单5步，从注册到效果优化，全程智能化引导'}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{workflowSection?.sectionTitle || '五步开启全球智能推广'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto`}>{workflowSection?.sectionDescription || '简单5步，从注册到效果优化，全程智能化引导'}</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-5 gap-4">
@@ -353,8 +353,8 @@ export default function Home() {
       <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal direction="up" className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{pricingSection?.title || '订阅方案'}</h2>
-            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium`}>{pricingSection?.description || '适配不同阶段品牌需求，灵活选择'}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{pricingSection?.sectionTitle || '订阅方案'}</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto font-medium`}>{pricingSection?.sectionDescription || '适配不同阶段品牌需求，灵活选择'}</p>
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto relative">
