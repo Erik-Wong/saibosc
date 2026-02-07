@@ -28,17 +28,11 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     const handleBodyOverflow = (isOpen: boolean) => {
       const body = document.body;
       if (isOpen) {
-        // 保存当前滚动条宽度
-        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-        // 设置body的overflow为hidden，并添加对应的padding-right防止页面跳动
-        if (scrollbarWidth > 0) {
-          body.style.overflow = 'hidden';
-          body.style.paddingRight = `${scrollbarWidth}px`;
-        }
+        // 设置body的overflow为hidden
+        body.style.overflow = 'hidden';
       } else {
         // 恢复原始状态
         body.style.overflow = '';
-        body.style.paddingRight = '';
       }
     };
 
@@ -47,7 +41,6 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
     return () => {
       // 清理
       document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
     };
   }, [open]);
 
