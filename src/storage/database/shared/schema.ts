@@ -55,6 +55,7 @@ export const partners = pgTable("partners", {
 	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
 	name: varchar({ length: 255 }).notNull(),
 	icon: varchar({ length: 10 }).notNull(),
+	logo: text("logo").$type<string>(),
 	color: varchar({ length: 100 }).notNull(),
 	displayOrder: integer("display_order").default(0).notNull(),
 	isActive: boolean("is_active").default(true).notNull(),
@@ -136,6 +137,7 @@ export const insertPartnerSchema = createCoercedInsertSchema(
 ).pick({
   name: true,
   icon: true,
+  logo: true,
   color: true,
   displayOrder: true,
   isActive: true,
@@ -147,6 +149,7 @@ export const updatePartnerSchema = createCoercedInsertSchema(
   .pick({
     name: true,
     icon: true,
+    logo: true,
     color: true,
     displayOrder: true,
     isActive: true,

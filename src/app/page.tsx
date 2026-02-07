@@ -40,6 +40,10 @@ export default function Home() {
   const [websiteSections, setWebsiteSections] = useState<any[]>([]);
   const [loadingSections, setLoadingSections] = useState(true);
 
+  // 合作品牌数据
+  const [partners, setPartners] = useState<any[]>([]);
+  const [loadingPartners, setLoadingPartners] = useState(true);
+
   // 加载网站内容
   useEffect(() => {
     const loadWebsiteSections = async () => {
@@ -56,6 +60,25 @@ export default function Home() {
       }
     };
     loadWebsiteSections();
+  }, []);
+
+  // 加载合作品牌
+  useEffect(() => {
+    const loadPartners = async () => {
+      try {
+        const response = await fetch('/api/partners?isActive=true&limit=100');
+        const result = await response.json();
+        if (result.success) {
+          setPartners(result.data || []);
+        }
+      } catch (error) {
+        console.error('加载合作品牌失败:', error);
+        setPartners([]);
+      } finally {
+        setLoadingPartners(false);
+      }
+    };
+    loadPartners();
   }, []);
 
   // 获取各个板块的section数据
@@ -455,27 +478,61 @@ export default function Home() {
 
           <ScrollReveal direction="up" delay={100}>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[
-                { name: '苏州志恒', icon: 'Z', color: 'from-cyan-500 to-blue-500' },
-                { name: '上海希咖', icon: 'X', color: 'from-purple-500 to-pink-500' },
-                { name: '中原金服', icon: 'J', color: 'from-amber-500 to-orange-500' },
-                { name: '万联直播', icon: 'W', color: 'from-red-500 to-rose-500' },
-                { name: '善集坊', icon: 'S', color: 'from-green-500 to-emerald-500' },
-                { name: '食为燕', icon: 'Y', color: 'from-teal-500 to-cyan-500' },
-                { name: '雅葆生物', icon: 'B', color: 'from-indigo-500 to-purple-500' },
-                { name: '胜战生物', icon: 'V', color: 'from-blue-500 to-indigo-500' }
-              ].map((brand, index) => (
-                <div key={index} className="group cursor-pointer">
-                  <div className={`bg-gradient-to-br ${brand.color} bg-opacity-10 border border-slate-800 rounded-xl p-8 hover:border-opacity-50 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-center h-32`}>
-                    <div className={`text-4xl font-bold bg-gradient-to-r ${brand.color} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
-                      {brand.icon}
-                    </div>
-                    <div className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
-                      {brand.name}
+              {loadingPartners ? (
+                // 加载中
+                Array(8).fill(0).map((_, index) => (
+                  <div key={index} className="animate-pulse">
+                    <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center h-32" />
+                  </div>
+                ))
+              ) : partners.length > 0 ? (
+                // 显示合作品牌
+                partners.map((partner: any) => (
+                  <div key={partner.id} className="group cursor-pointer">
+                    <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 hover:border-cyan-500/50 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] hover:-translate-y-2 hover:bg-slate-900/80 transition-all duration-300 flex flex-col items-center justify-center h-32">
+                      {partner.logo ? (
+                        // 显示logo图片
+                        <img
+                          src={partner.logo}
+                          alt={partner.name}
+                          className="w-16 h-16 object-contain mb-3 group-hover:scale-110 transition-transform duration-300"
+                        />
+                      ) : (
+                        // 显示字母图标
+                        <div className={`text-4xl font-bold bg-gradient-to-r ${partner.color} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                          {partner.icon}
+                        </div>
+                      )}
+                      <div className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
+                        {partner.name}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))
+              ) : (
+                // 默认合作品牌
+                [
+                  { name: '苏州志恒', icon: 'Z', color: 'from-cyan-500 to-blue-500' },
+                  { name: '上海希咖', icon: 'X', color: 'from-purple-500 to-pink-500' },
+                  { name: '中原金服', icon: 'J', color: 'from-amber-500 to-orange-500' },
+                  { name: '万联直播', icon: 'W', color: 'from-red-500 to-rose-500' },
+                  { name: '善集坊', icon: 'S', color: 'from-green-500 to-emerald-500' },
+                  { name: '食为燕', icon: 'Y', color: 'from-teal-500 to-cyan-500' },
+                  { name: '雅葆生物', icon: 'B', color: 'from-indigo-500 to-purple-500' },
+                  { name: '胜战生物', icon: 'V', color: 'from-blue-500 to-indigo-500' }
+                ].map((brand, index) => (
+                  <div key={index} className="group cursor-pointer">
+                    <div className={`bg-gradient-to-br ${brand.color} bg-opacity-10 border border-slate-800 rounded-xl p-8 hover:border-opacity-50 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-center h-32`}>
+                      <div className={`text-4xl font-bold bg-gradient-to-r ${brand.color} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                        {brand.icon}
+                      </div>
+                      <div className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
+                        {brand.name}
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </ScrollReveal>
         </div>

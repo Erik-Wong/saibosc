@@ -123,6 +123,7 @@ export default function AdminPage() {
   const [partnerEditData, setPartnerEditData] = useState({
     name: '',
     icon: '',
+    logo: '',
     color: '#06b6d4',
     displayOrder: 0,
     isActive: true,
@@ -529,6 +530,7 @@ export default function AdminPage() {
       setPartnerEditData({
         name: partner.name,
         icon: partner.icon,
+        logo: partner.logo || '',
         color: partner.color,
         displayOrder: partner.displayOrder,
         isActive: partner.isActive,
@@ -537,8 +539,9 @@ export default function AdminPage() {
       setPartnerEditData({
         name: '',
         icon: '',
+        logo: '',
         color: '#06b6d4',
-        displayOrder: partners.length,
+        displayOrder: 0,
         isActive: true,
       });
     }
@@ -1268,13 +1271,27 @@ export default function AdminPage() {
                         }`}
                       >
                         <div className="flex items-start justify-between mb-4">
-                          <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl"
-                               style={{
-                                 backgroundColor: `${partner.color}20`,
-                                 border: `2px solid ${partner.color}`
-                               }}>
-                            {partner.icon}
-                          </div>
+                          {partner.logo ? (
+                            // 显示logo图片
+                            <img
+                              src={partner.logo}
+                              alt={partner.name}
+                              className="w-16 h-16 object-contain rounded-xl p-1"
+                              style={{
+                                backgroundColor: `${partner.color}20`,
+                                border: `2px solid ${partner.color}`
+                              }}
+                            />
+                          ) : (
+                            // 显示图标
+                            <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl"
+                                 style={{
+                                   backgroundColor: `${partner.color}20`,
+                                   border: `2px solid ${partner.color}`
+                                 }}>
+                              {partner.icon}
+                            </div>
+                          )}
                           <div className="flex gap-2">
                             <Button
                               variant="outline"
@@ -1642,6 +1659,18 @@ export default function AdminPage() {
               />
               <p className="text-xs text-white opacity-80 mt-1 font-medium">
                 支持表情符号或 SVG 代码
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white opacity-90 font-medium">品牌Logo图片</Label>
+              <Input
+                value={partnerEditData.logo || ''}
+                onChange={(e) => setPartnerEditData({ ...partnerEditData, logo: e.target.value })}
+                placeholder="输入Logo图片URL"
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+              />
+              <p className="text-xs text-white opacity-80 mt-1 font-medium">
+                如果有Logo图片，将优先显示Logo，否则显示图标
               </p>
             </div>
             <div className="space-y-2">
