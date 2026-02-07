@@ -513,7 +513,7 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-4xl mx-auto text-center">
           <ScrollReveal direction="up">
-            <div className="bg-gradient-to-r from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-2xl p-12 hover:shadow-[0_0_60px_rgba(6,182,212,0.3)] transition-shadow duration-500">
+            <div className="border border-cyan-500/20 rounded-2xl p-12 hover:shadow-[0_0_60px_rgba(6,182,212,0.3)] transition-shadow duration-500">
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
                 AI赋能品牌破圈
               </h2>
