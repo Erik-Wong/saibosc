@@ -11,7 +11,24 @@ error: relation "partners" does not exist
 
 ## 解决方案
 
-### 方案 1：使用管理后台修复（推荐）
+### 方案 1：运行创建 partners 表脚本（最简单推荐）
+
+在部署服务器上执行以下命令：
+
+```bash
+cd /path/to/project
+bash scripts/create-partners-table.sh
+```
+
+这个脚本会：
+- 检查数据库是否运行
+- 检查 partners 表是否已存在
+- 执行 SQL 创建表和插入数据
+- 显示创建结果
+
+**为什么不用 `fix-database.sh`**：`fix-database.sh` 脚本会在表已存在时跳过初始化，所以需要使用专门的 `create-partners-table.sh` 脚本。
+
+### 方案 2：使用管理后台修复
 
 1. 访问管理平台：`http://your-domain/admin`
 2. 点击"数据管理"标签页
@@ -19,15 +36,6 @@ error: relation "partners" does not exist
 4. 点击"修复 partners 表"按钮
 5. 确认操作
 6. 等待修复完成
-
-### 方案 2：运行数据库修复脚本
-
-在部署服务器上执行以下命令：
-
-```bash
-cd /path/to/project
-bash scripts/fix-database.sh
-```
 
 ### 方案 3：手动执行 SQL
 
@@ -65,7 +73,17 @@ ON CONFLICT DO NOTHING;
 \q
 ```
 
-### 方案 4：调用 API 端点
+### 方案 4：使用 SQL 文件
+
+在项目根目录执行：
+
+```bash
+# 复制 SQL 文件到容器并执行
+docker compose cp docker/postgres/init/create-partners-table.sql db:/tmp/create-partners-table.sql
+docker compose exec -T db psql -U saibosc_user -d website_sbsc -f /tmp/create-partners-table.sql
+```
+
+### 方案 5：调用 API 端点
 
 使用 curl 或 Postman 调用修复 API：
 
@@ -99,10 +117,15 @@ docker compose exec db psql -U saibosc_user -d website_sbsc -c "SELECT * FROM pa
 ## 注意事项
 
 1. 修复操作会创建 partners 表并添加 6 条示例数据
-2. 如果表已存在，不会重复创建
+2. 如果表已存在，不会重复创建或删除现有数据
 3. 建议在修复前先备份数据库
 
 ## 常见问题
+
+### Q: 为什么 fix-database.sh 脚本没有创建 partners 表？
+A: `fix-database.sh` 脚本会检查表是否已存在，如果存在就会跳过初始化。如果表不存在，脚本也不会自动执行初始化脚本，因为初始化脚本只在数据库首次创建时执行。
+
+**解决方法**：使用 `create-partners-table.sh` 脚本，它可以随时执行。
 
 ### Q: 修复后还是报错？
 A: 请刷新页面，重启应用服务：
@@ -118,3 +141,26 @@ docker compose logs db
 
 ### Q: 如何查看修复是否成功？
 A: 访问管理后台的"合作品牌"标签页，应该能看到示例数据。
+
+## 推荐修复流程
+
+对于已经部署的项目，按以下步骤修复：
+
+1. **首选**：运行 `create-partners-table.sh` 脚本
+   ```bash
+   bash scripts/create-partners-table.sh
+   ```
+
+2. **备选**：使用管理后台修复按钮
+   - 访问 `http://your-domain/admin`
+   - 点击"数据管理" → "修复 partners 表"
+
+3. **验证**：查看合作品牌页面
+   - 访问 `http://your-domain/admin`
+   - 点击"合作品牌"标签页
+   - 确认能看到示例数据
+
+4. **重启应用**（可选）
+   ```bash
+   docker compose restart app
+   ```

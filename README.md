@@ -722,3 +722,49 @@ bash scripts/cleanup.sh
 - 清理脚本不会删除任何源代码或业务逻辑
 - 删除的文件会在需要时自动重新生成
 - 建议定期执行以保持项目整洁
+
+---
+
+## 🚨 常见问题快速修复
+
+### 问题 1：partners 表不存在
+
+**错误信息：** `error: relation "partners" does not exist`
+
+**快速修复：**
+
+```bash
+bash scripts/create-partners-table.sh
+```
+
+详细说明：[修复 partners 表不存在的问题](./docs/FIX_PARTNERS_TABLE.md)
+
+### 问题 2：数据库连接失败
+
+**错误信息：** `Error: connect ECONNREFUSED`
+
+**快速修复：**
+
+```bash
+bash scripts/fix-database.sh
+```
+
+### 问题 3：部署后遇到错误
+
+**快速检查：**
+
+```bash
+# 验证配置
+bash scripts/verify.sh
+
+# 查看日志
+docker compose logs app
+
+# 查看状态
+docker compose ps
+```
+
+**详细文档：**
+- [快速开始指南](./docs/QUICK_START.md)
+- [部署与故障排除](./docs/DEPLOYMENT_TROUBLESHOOTING.md)
+- [快速参考卡片](./docs/CHEATSHEET.md)

@@ -68,7 +68,11 @@ bash scripts/deploy.sh up
 ### 数据库问题
 
 ```bash
+# 通用数据库问题
 bash scripts/fix-database.sh
+
+# 修复 partners 表不存在问题
+bash scripts/create-partners-table.sh
 ```
 
 ### 完全重置（删除所有数据）
