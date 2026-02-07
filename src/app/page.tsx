@@ -625,12 +625,14 @@ export default function Home() {
                         <img
                           src={partner.logo}
                           alt={partner.name}
-                          className="w-16 h-16 object-contain mb-3 group-hover:scale-110 transition-transform duration-300"
+                          className="w-20 h-20 object-contain mb-3 group-hover:scale-110 transition-transform duration-300"
                         />
                       ) : (
-                        // 显示字母图标
-                        <div className={`text-4xl font-bold bg-gradient-to-r ${partner.color} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
-                          {partner.icon}
+                        // 无logo显示占位符
+                        <div className="w-20 h-20 bg-slate-800 rounded-lg flex items-center justify-center mb-3">
+                          <span className="text-2xl font-bold text-slate-500">
+                            {partner.name.charAt(0)}
+                          </span>
                         </div>
                       )}
                       <div className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
@@ -642,20 +644,32 @@ export default function Home() {
               ) : (
                 // 默认合作品牌
                 [
-                  { name: '苏州志恒', icon: 'Z', color: 'from-cyan-500 to-blue-500' },
-                  { name: '上海希咖', icon: 'X', color: 'from-purple-500 to-pink-500' },
-                  { name: '中原金服', icon: 'J', color: 'from-amber-500 to-orange-500' },
-                  { name: '万联直播', icon: 'W', color: 'from-red-500 to-rose-500' },
-                  { name: '善集坊', icon: 'S', color: 'from-green-500 to-emerald-500' },
-                  { name: '食为燕', icon: 'Y', color: 'from-teal-500 to-cyan-500' },
-                  { name: '雅葆生物', icon: 'B', color: 'from-indigo-500 to-purple-500' },
-                  { name: '胜战生物', icon: 'V', color: 'from-blue-500 to-indigo-500' }
+                  { name: '苏州志恒', logo: null },
+                  { name: '上海希咖', logo: null },
+                  { name: '中原金服', logo: null },
+                  { name: '万联直播', logo: null },
+                  { name: '善集坊', logo: null },
+                  { name: '食为燕', logo: null },
+                  { name: '雅葆生物', logo: null },
+                  { name: '胜战生物', logo: null }
                 ].map((brand, index) => (
                   <div key={index} className="group cursor-pointer">
-                    <div className={`bg-gradient-to-br ${brand.color} bg-opacity-10 border border-slate-800 rounded-xl p-8 hover:border-opacity-50 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-center h-32`}>
-                      <div className={`text-4xl font-bold bg-gradient-to-r ${brand.color} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
-                        {brand.icon}
-                      </div>
+                    <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 hover:border-cyan-500/50 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] hover:-translate-y-2 hover:bg-slate-900/80 transition-all duration-300 flex flex-col items-center justify-center h-32">
+                      {brand.logo ? (
+                        // 显示logo图片
+                        <img
+                          src={brand.logo}
+                          alt={brand.name}
+                          className="w-20 h-20 object-contain mb-3 group-hover:scale-110 transition-transform duration-300"
+                        />
+                      ) : (
+                        // 无logo显示首字母占位符
+                        <div className="w-20 h-20 bg-slate-800 rounded-lg flex items-center justify-center mb-3">
+                          <span className="text-2xl font-bold text-slate-500">
+                            {brand.name.charAt(0)}
+                          </span>
+                        </div>
+                      )}
                       <div className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
                         {brand.name}
                       </div>

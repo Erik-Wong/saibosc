@@ -40,9 +40,7 @@ interface WebsiteSection {
 interface Partner {
   id: string;
   name: string;
-  icon: string;
   logo: string | null;
-  color: string;
   displayOrder: number;
   isActive: boolean;
   createdAt: string;
@@ -123,9 +121,7 @@ export default function AdminPage() {
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
   const [partnerEditData, setPartnerEditData] = useState({
     name: '',
-    icon: '',
     logo: '',
-    color: '#06b6d4',
     displayOrder: 0,
     isActive: true,
   });
@@ -532,9 +528,7 @@ export default function AdminPage() {
     if (partner) {
       setPartnerEditData({
         name: partner.name,
-        icon: partner.icon,
         logo: partner.logo || '',
-        color: partner.color,
         displayOrder: partner.displayOrder,
         isActive: partner.isActive,
       });
@@ -542,9 +536,7 @@ export default function AdminPage() {
     } else {
       setPartnerEditData({
         name: '',
-        icon: '',
         logo: '',
-        color: '#06b6d4',
         displayOrder: 0,
         isActive: true,
       });
@@ -1331,20 +1323,14 @@ export default function AdminPage() {
                             <img
                               src={partner.logo}
                               alt={partner.name}
-                              className="w-16 h-16 object-contain rounded-xl p-1"
-                              style={{
-                                backgroundColor: `${partner.color}20`,
-                                border: `2px solid ${partner.color}`
-                              }}
+                              className="w-16 h-16 object-contain rounded-xl p-1 bg-slate-800 border-2 border-slate-700"
                             />
                           ) : (
-                            // 显示图标
-                            <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl"
-                                 style={{
-                                   backgroundColor: `${partner.color}20`,
-                                   border: `2px solid ${partner.color}`
-                                 }}>
-                              {partner.icon}
+                            // 无logo显示占位符
+                            <div className="w-16 h-16 bg-slate-800 rounded-xl flex items-center justify-center border-2 border-slate-700">
+                              <span className="text-2xl font-bold text-slate-500">
+                                {partner.name.charAt(0)}
+                              </span>
                             </div>
                           )}
                           <div className="flex gap-2">
@@ -1705,19 +1691,7 @@ export default function AdminPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-white opacity-90 font-medium">品牌图标（Emoji 或 SVG）</Label>
-              <Input
-                value={partnerEditData.icon}
-                onChange={(e) => setPartnerEditData({ ...partnerEditData, icon: e.target.value })}
-                placeholder="例如：🚀 或 <svg>...</svg>"
-                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
-              />
-              <p className="text-xs text-white opacity-80 mt-1 font-medium">
-                支持表情符号或 SVG 代码
-              </p>
-            </div>
-            <div className="space-y-2">
-              <Label className="text-white opacity-90 font-medium">品牌Logo图片</Label>
+              <Label className="text-white opacity-90 font-medium">品牌Logo图片 <span className="text-red-400">*</span></Label>
               <div className="space-y-3">
                 {/* Logo预览 */}
                 {(logoPreview || partnerEditData.logo) && (
@@ -1798,25 +1772,8 @@ export default function AdminPage() {
                 </div>
               </div>
               <p className="text-xs text-white opacity-80 mt-1 font-medium">
-                如果有Logo图片，将优先显示Logo，否则显示图标（支持JPG、PNG、WebP、GIF，最大2MB）
+                请上传品牌Logo图片（支持JPG、PNG、WebP、GIF，最大2MB）
               </p>
-            </div>
-            <div className="space-y-2">
-              <Label className="text-white opacity-90 font-medium">品牌颜色</Label>
-              <div className="flex gap-2">
-                <Input
-                  type="color"
-                  value={partnerEditData.color}
-                  onChange={(e) => setPartnerEditData({ ...partnerEditData, color: e.target.value })}
-                  className="w-16 h-10 p-1 bg-slate-900 border-2 border-slate-700 cursor-pointer"
-                />
-                <Input
-                  value={partnerEditData.color}
-                  onChange={(e) => setPartnerEditData({ ...partnerEditData, color: e.target.value })}
-                  placeholder="#06b6d4"
-                  className="flex-1 bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
-                />
-              </div>
             </div>
             <div className="space-y-2">
               <Label className="text-white opacity-90 font-medium">显示顺序</Label>
