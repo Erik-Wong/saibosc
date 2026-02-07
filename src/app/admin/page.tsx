@@ -1446,6 +1446,44 @@ export default function AdminPage() {
                       </CardContent>
                     </Card>
 
+                    {/* 修复 partners 表 */}
+                    <Card className="bg-slate-800 border-2 border-slate-700 hover:border-purple-500 transition-all duration-300">
+                      <CardHeader>
+                        <CardTitle className="text-white text-lg font-bold">修复 partners 表</CardTitle>
+                        <CardDescription className="text-slate-400">
+                          创建缺失的 partners 表并添加示例数据
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-slate-300 text-sm mb-4">
+                          如果遇到 "relation \"partners\" does not exist" 错误，请点击此按钮修复。
+                        </p>
+                        <Button
+                          onClick={async () => {
+                            if (!confirm('确定要修复 partners 表吗？这会创建表并添加示例数据。')) return;
+                            try {
+                              const response = await fetch('/api/database/create-partners-table', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                              });
+                              const result = await response.json();
+                              if (result.success) {
+                                alert(`修复成功！partners 表已创建，包含 ${result.data.count} 条数据`);
+                                loadPartners();
+                              } else {
+                                alert('修复失败：' + result.error);
+                              }
+                            } catch (error) {
+                              alert('修复失败，请稍后重试');
+                            }
+                          }}
+                          className="!bg-gradient-to-r from-purple-600 to-pink-700 hover:!from-purple-500 hover:!to-pink-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold w-full"
+                        >
+                          修复 partners 表
+                        </Button>
+                      </CardContent>
+                    </Card>
+
                     {/* 导出数据 */}
                     <Card className="bg-slate-800 border-2 border-slate-700 hover:border-cyan-500 transition-all duration-300">
                       <CardHeader>

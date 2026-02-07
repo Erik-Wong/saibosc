@@ -60,6 +60,22 @@ CREATE TABLE IF NOT EXISTS theme_settings (
 CREATE INDEX IF NOT EXISTS theme_settings_key_idx ON theme_settings(key);
 
 -- ================================
+-- partners 表（合作品牌）
+-- ================================
+CREATE TABLE IF NOT EXISTS partners (
+    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(255) NOT NULL,
+    logo TEXT,
+    display_order INTEGER DEFAULT 0 NOT NULL,
+    is_active BOOLEAN DEFAULT true NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE
+);
+
+-- 创建索引
+CREATE INDEX IF NOT EXISTS partners_display_order_idx ON partners(display_order);
+
+-- ================================
 -- 插入示例数据（仅在表为空时）
 -- ================================
 
@@ -99,6 +115,55 @@ SELECT
     '主题主色调'
 WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'primary_color');
 
+-- 插入合作品牌示例数据
+INSERT INTO partners (name, logo, display_order, is_active)
+SELECT
+    '食为燕',
+    NULL,
+    1,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = '食为燕');
+
+INSERT INTO partners (name, logo, display_order, is_active)
+SELECT
+    'Microsoft',
+    NULL,
+    2,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Microsoft');
+
+INSERT INTO partners (name, logo, display_order, is_active)
+SELECT
+    'Amazon',
+    NULL,
+    3,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Amazon');
+
+INSERT INTO partners (name, logo, display_order, is_active)
+SELECT
+    'Apple',
+    NULL,
+    4,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Apple');
+
+INSERT INTO partners (name, logo, display_order, is_active)
+SELECT
+    'Meta',
+    NULL,
+    5,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Meta');
+
+INSERT INTO partners (name, logo, display_order, is_active)
+SELECT
+    'Tesla',
+    NULL,
+    6,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM partners WHERE name = 'Tesla');
+
 -- ================================
 -- 创建更新时间触发器函数
 -- ================================
@@ -125,6 +190,11 @@ DROP TRIGGER IF EXISTS update_theme_settings_updated_at ON theme_settings;
 CREATE TRIGGER update_theme_settings_updated_at BEFORE UPDATE ON theme_settings
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+-- 为 partners 表创建触发器
+DROP TRIGGER IF EXISTS update_partners_updated_at ON partners;
+CREATE TRIGGER update_partners_updated_at BEFORE UPDATE ON partners
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
 -- ================================
 -- 显示创建结果
 -- ================================
@@ -132,3 +202,4 @@ SELECT 'Database initialization completed!' AS message;
 SELECT COUNT(*) AS consultation_count FROM consultations;
 SELECT COUNT(*) AS website_sections_count FROM website_sections;
 SELECT COUNT(*) AS theme_settings_count FROM theme_settings;
+SELECT COUNT(*) AS partners_count FROM partners;
