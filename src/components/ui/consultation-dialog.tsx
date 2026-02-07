@@ -25,52 +25,20 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
 
   // 处理弹窗打开/关闭时的body滚动
   useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-
     const handleBodyOverflow = (isOpen: boolean) => {
       const body = document.body;
-      const navigation = document.getElementById('main-navigation');
 
       if (isOpen) {
-        // 保存当前滚动条宽度
-        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
-        if (scrollbarWidth > 0) {
-          // 设置body的overflow为hidden，并添加对应的padding-right防止页面跳动
-          body.style.overflow = 'hidden';
-          body.style.paddingRight = `${scrollbarWidth}px`;
-
-          // 为导航栏添加相同的padding-right补偿
-          if (navigation) {
-            navigation.style.paddingRight = `${scrollbarWidth}px`;
-          }
-        }
+        body.style.overflow = 'hidden';
       } else {
-        // 延迟恢复原始状态，等待弹窗关闭动画完成
-        timeoutId = setTimeout(() => {
-          body.style.overflow = '';
-          body.style.paddingRight = '';
-
-          if (navigation) {
-            navigation.style.paddingRight = '';
-          }
-        }, 200); // 200ms 延迟，等待弹窗关闭动画
+        body.style.overflow = '';
       }
     };
 
     handleBodyOverflow(open);
 
     return () => {
-      // 清理
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
       document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
-      const navigation = document.getElementById('main-navigation');
-      if (navigation) {
-        navigation.style.paddingRight = '';
-      }
     };
   }, [open]);
 
