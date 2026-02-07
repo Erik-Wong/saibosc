@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { websiteSectionManager } from "@/storage/database/websiteSectionManager";
 import { ThemeSettingManager } from "@/storage/database/themeSettingManager";
+import { partnerManager } from "@/storage/database/partnerManager";
 
 /**
  * POST /api/database/init
@@ -27,6 +28,68 @@ export async function POST(request: NextRequest) {
     const existingTheme = await ThemeSettingManager.getThemeSetting('theme');
     if (!existingTheme) {
       await ThemeSettingManager.updateThemeSetting('theme', { value: 'dark' });
+    }
+
+    // 初始化默认合作品牌数据（如果没有的话）
+    const { data: existingPartners } = await partnerManager.getPartners({ limit: 1 });
+    if (existingPartners.length === 0 || force) {
+      // 如果是强制初始化，先删除所有品牌
+      if (force) {
+        const { data: allPartners } = await partnerManager.getPartners({ limit: 1000 });
+        for (const partner of allPartners) {
+          await partnerManager.deletePartner(partner.id);
+        }
+      }
+
+      // 创建默认合作品牌
+      const defaultPartners = [
+        {
+          name: 'Google',
+          icon: '🔍',
+          color: '#4285F4',
+          displayOrder: 1,
+          isActive: true,
+        },
+        {
+          name: 'Microsoft',
+          icon: '🪟',
+          color: '#00A4EF',
+          displayOrder: 2,
+          isActive: true,
+        },
+        {
+          name: 'Amazon',
+          icon: '📦',
+          color: '#FF9900',
+          displayOrder: 3,
+          isActive: true,
+        },
+        {
+          name: 'Apple',
+          icon: '🍎',
+          color: '#A2AAAD',
+          displayOrder: 4,
+          isActive: true,
+        },
+        {
+          name: 'Meta',
+          icon: '👥',
+          color: '#0668E1',
+          displayOrder: 5,
+          isActive: true,
+        },
+        {
+          name: 'Tesla',
+          icon: '⚡',
+          color: '#CC0000',
+          displayOrder: 6,
+          isActive: true,
+        },
+      ];
+
+      for (const partner of defaultPartners) {
+        await partnerManager.createPartner(partner);
+      }
     }
 
     return NextResponse.json({
@@ -58,13 +121,15 @@ export async function GET(request: NextRequest) {
     // 检查是否有网站板块数据
     const sections = await websiteSectionManager.getActiveSections();
     const theme = await ThemeSettingManager.getThemeSetting('theme');
+    const { data: partners } = await partnerManager.getPartners({ limit: 1 });
 
     return NextResponse.json({
       success: true,
       data: {
-        initialized: sections.length > 0,
+        initialized: sections.length > 0 && partners.length > 0,
         sectionsCount: sections.length,
         hasTheme: !!theme,
+        partnersCount: partners.length,
       },
     });
   } catch (error: any) {

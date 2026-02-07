@@ -51,6 +51,19 @@ export const websiteSections = pgTable("website_sections", {
 	unique("website_sections_section_key_unique").on(table.sectionKey),
 ]);
 
+export const partners = pgTable("partners", {
+	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
+	name: varchar({ length: 255 }).notNull(),
+	icon: varchar({ length: 10 }).notNull(),
+	color: varchar({ length: 100 }).notNull(),
+	displayOrder: integer("display_order").default(0).notNull(),
+	isActive: boolean("is_active").default(true).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("partners_display_order_idx").using("btree", table.displayOrder.asc().nullsLast().op("int4_ops")),
+]);
+
 // 使用 createSchemaFactory 配置 date coercion
 const { createInsertSchema: createCoercedInsertSchema } = createSchemaFactory({
   coerce: { date: true },
@@ -117,6 +130,29 @@ export const updateThemeSettingSchema = createCoercedInsertSchema(
   })
   .partial();
 
+// Zod schemas for validation - 合作品牌
+export const insertPartnerSchema = createCoercedInsertSchema(
+  partners
+).pick({
+  name: true,
+  icon: true,
+  color: true,
+  displayOrder: true,
+  isActive: true,
+});
+
+export const updatePartnerSchema = createCoercedInsertSchema(
+  partners
+)
+  .pick({
+    name: true,
+    icon: true,
+    color: true,
+    displayOrder: true,
+    isActive: true,
+  })
+  .partial();
+
 // TypeScript types
 export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
@@ -129,3 +165,7 @@ export type UpdateWebsiteSection = z.infer<typeof updateWebsiteSectionSchema>;
 export type ThemeSetting = typeof themeSettings.$inferSelect;
 export type InsertThemeSetting = z.infer<typeof insertThemeSettingSchema>;
 export type UpdateThemeSetting = z.infer<typeof updateThemeSettingSchema>;
+
+export type Partner = typeof partners.$inferSelect;
+export type InsertPartner = z.infer<typeof insertPartnerSchema>;
+export type UpdatePartner = z.infer<typeof updatePartnerSchema>;

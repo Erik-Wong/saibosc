@@ -36,6 +36,17 @@ interface WebsiteSection {
   updatedAt: string | null;
 }
 
+interface Partner {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+  displayOrder: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 interface Statistics {
   total: number;
   pending: number;
@@ -97,6 +108,20 @@ export default function AdminPage() {
     isActive: true,
   });
   const [updatingSection, setUpdatingSection] = useState(false);
+
+  // 合作品牌数据状态
+  const [partners, setPartners] = useState<Partner[]>([]);
+  const [loadingPartners, setLoadingPartners] = useState(false);
+  const [selectedPartner, setSelectedPartner] = useState<Partner | null>(null);
+  const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+  const [partnerEditData, setPartnerEditData] = useState({
+    name: '',
+    icon: '',
+    color: '#06b6d4',
+    displayOrder: 0,
+    isActive: true,
+  });
+  const [updatingPartner, setUpdatingPartner] = useState(false);
 
   // 主题管理状态
   const [homepageTheme, setHomepageTheme] = useState<'dark' | 'light'>('dark');
@@ -219,6 +244,11 @@ export default function AdminPage() {
       }
     };
     checkAndInitDatabase();
+  }, []);
+
+  // 加载合作品牌（只在组件挂载时加载一次）
+  useEffect(() => {
+    loadPartners();
   }, []);
 
   // 切换主页主题
@@ -376,6 +406,103 @@ export default function AdminPage() {
     setPage(1);
   };
 
+  // 加载合作品牌
+  const loadPartners = async () => {
+    setLoadingPartners(true);
+    try {
+      const response = await fetch('/api/partners');
+      const result = await response.json();
+      if (result.success) {
+        setPartners(result.data || []);
+      } else {
+        console.error('加载合作品牌失败:', result.error);
+        setPartners([]);
+      }
+    } catch (error) {
+      console.error('加载合作品牌失败:', error);
+      setPartners([]);
+    } finally {
+      setLoadingPartners(false);
+    }
+  };
+
+  // 打开品牌编辑窗口
+  const openPartnerModal = (partner: Partner | null = null) => {
+    setSelectedPartner(partner);
+    if (partner) {
+      setPartnerEditData({
+        name: partner.name,
+        icon: partner.icon,
+        color: partner.color,
+        displayOrder: partner.displayOrder,
+        isActive: partner.isActive,
+      });
+    } else {
+      setPartnerEditData({
+        name: '',
+        icon: '',
+        color: '#06b6d4',
+        displayOrder: partners.length,
+        isActive: true,
+      });
+    }
+    setPartnerModalOpen(true);
+  };
+
+  // 保存品牌
+  const handleSavePartner = async () => {
+    setUpdatingPartner(true);
+    try {
+      const url = selectedPartner
+        ? `/api/partners/${selectedPartner.id}`
+        : '/api/partners';
+      const method = selectedPartner ? 'PATCH' : 'POST';
+
+      const response = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(partnerEditData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert(selectedPartner ? '更新成功' : '添加成功');
+        setPartnerModalOpen(false);
+        loadPartners();
+      } else {
+        alert(result.error || '操作失败，请稍后重试');
+      }
+    } catch (error) {
+      console.error('操作失败:', error);
+      alert('操作失败，请稍后重试');
+    } finally {
+      setUpdatingPartner(false);
+    }
+  };
+
+  // 删除品牌
+  const handleDeletePartner = async (id: string) => {
+    if (!confirm('确定要删除这个合作品牌吗？')) return;
+    try {
+      const response = await fetch(`/api/partners/${id}`, {
+        method: 'DELETE',
+      });
+      const result = await response.json();
+      if (result.success) {
+        alert('删除成功');
+        loadPartners();
+      } else {
+        alert('删除失败：' + (result.error || '请稍后重试'));
+      }
+    } catch (error) {
+      console.error('删除失败:', error);
+      alert('删除失败，请稍后重试');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       {/* 顶部装饰条 */}
@@ -414,6 +541,13 @@ export default function AdminPage() {
             >
               <Palette className="w-4 h-4 mr-2" />
               主题管理
+            </TabsTrigger>
+            <TabsTrigger
+              value="partners"
+              className="!text-white opacity-80 hover:!opacity-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:opacity-100 transition-all duration-300 !font-semibold"
+            >
+              <Settings className="w-4 h-4 mr-2" />
+              合作品牌
             </TabsTrigger>
             <TabsTrigger
               value="database"
@@ -874,6 +1008,89 @@ export default function AdminPage() {
             </Card>
           </TabsContent>
 
+          {/* 合作品牌标签页 */}
+          <TabsContent value="partners" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-white">合作品牌管理</h2>
+                <p className="text-slate-400 mt-1">管理官网展示的合作品牌信息</p>
+              </div>
+              <Button
+                onClick={() => setPartnerModalOpen(true)}
+                className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                添加品牌
+              </Button>
+            </div>
+
+            <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
+              <CardContent className="pt-6">
+                {loadingPartners ? (
+                  <div className="flex items-center justify-center py-12">
+                    <Loader2 className="w-8 h-8 animate-spin text-cyan-500" />
+                  </div>
+                ) : partners.length === 0 ? (
+                  <div className="text-center py-12 text-white opacity-70 font-medium">
+                    暂无合作品牌，点击上方按钮添加
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {partners.map((partner) => (
+                      <div
+                        key={partner.id}
+                        className={`bg-slate-900 border-2 rounded-xl p-6 hover:bg-slate-900/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${
+                          partner.isActive
+                            ? 'border-slate-700 hover:border-cyan-500'
+                            : 'border-slate-800 opacity-60 hover:border-slate-600'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl"
+                               style={{
+                                 backgroundColor: `${partner.color}20`,
+                                 border: `2px solid ${partner.color}`
+                               }}>
+                            {partner.icon}
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openPartnerModal(partner)}
+                              className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
+                            >
+                              <Edit className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleDeletePartner(partner.id)}
+                              className="!bg-red-100 border-2 border-red-300 !text-red-900 hover:!bg-red-200 hover:!border-red-600 hover:!text-red-900 !font-semibold transition-all"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                        <h3 className="text-xl font-bold text-white mb-2">{partner.name}</h3>
+                        <div className="flex items-center gap-2 text-sm">
+                          <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                            partner.isActive
+                              ? 'bg-green-500/20 text-green-400 border border-green-500/60'
+                              : 'bg-slate-800 text-slate-400 border border-slate-700'
+                          }`}>
+                            {partner.isActive ? '已启用' : '已禁用'}
+                          </span>
+                          <span className="text-slate-400">排序: {partner.displayOrder}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* 数据管理标签页 */}
           <TabsContent value="database" className="space-y-6">
             <Card className="bg-slate-900 border-2 border-slate-700 shadow-xl">
@@ -1168,6 +1385,99 @@ export default function AdminPage() {
                 className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold"
               >
                 {updatingSection ? '保存中...' : '保存'}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* 编辑模态窗 - 合作品牌 */}
+      <Dialog open={partnerModalOpen} onOpenChange={setPartnerModalOpen}>
+        <DialogContent className="bg-slate-900 border-2 border-slate-700 text-white max-w-md shadow-2xl">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600"></div>
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-white">
+              {selectedPartner ? '编辑品牌' : '添加品牌'}
+            </DialogTitle>
+            <DialogDescription className="text-white opacity-90">
+              {selectedPartner ? '修改合作品牌信息' : '添加新的合作品牌'}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-5 pt-4">
+            <div className="space-y-2">
+              <Label className="text-white opacity-90 font-medium">品牌名称</Label>
+              <Input
+                value={partnerEditData.name}
+                onChange={(e) => setPartnerEditData({ ...partnerEditData, name: e.target.value })}
+                placeholder="输入品牌名称"
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white opacity-90 font-medium">品牌图标（Emoji 或 SVG）</Label>
+              <Input
+                value={partnerEditData.icon}
+                onChange={(e) => setPartnerEditData({ ...partnerEditData, icon: e.target.value })}
+                placeholder="例如：🚀 或 <svg>...</svg>"
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+              />
+              <p className="text-xs text-white opacity-80 mt-1 font-medium">
+                支持表情符号或 SVG 代码
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white opacity-90 font-medium">品牌颜色</Label>
+              <div className="flex gap-2">
+                <Input
+                  type="color"
+                  value={partnerEditData.color}
+                  onChange={(e) => setPartnerEditData({ ...partnerEditData, color: e.target.value })}
+                  className="w-16 h-10 p-1 bg-slate-900 border-2 border-slate-700 cursor-pointer"
+                />
+                <Input
+                  value={partnerEditData.color}
+                  onChange={(e) => setPartnerEditData({ ...partnerEditData, color: e.target.value })}
+                  placeholder="#06b6d4"
+                  className="flex-1 bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white opacity-90 font-medium">显示顺序</Label>
+              <Input
+                type="number"
+                value={partnerEditData.displayOrder}
+                onChange={(e) => setPartnerEditData({ ...partnerEditData, displayOrder: parseInt(e.target.value) || 0 })}
+                className="bg-slate-900 border-2 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+              />
+              <p className="text-xs text-white opacity-80 mt-1 font-medium">
+                数字越小越靠前显示
+              </p>
+            </div>
+            <div className="flex items-center gap-3 py-2">
+              <input
+                type="checkbox"
+                id="partnerIsActive"
+                checked={partnerEditData.isActive}
+                onChange={(e) => setPartnerEditData({ ...partnerEditData, isActive: e.target.checked })}
+                className="w-5 h-5 rounded border-2 border-slate-600 text-cyan-500 focus:ring-cyan-500"
+              />
+              <Label htmlFor="partnerIsActive" className="cursor-pointer text-white opacity-90">启用此品牌</Label>
+            </div>
+            <div className="flex gap-3 justify-end pt-4 border-t border-slate-800">
+              <Button
+                variant="outline"
+                onClick={() => setPartnerModalOpen(false)}
+                className="!bg-slate-100 border-2 border-slate-300 !text-slate-900 hover:!bg-slate-200 hover:!border-cyan-600 hover:!text-slate-900 !font-semibold transition-all"
+              >
+                取消
+              </Button>
+              <Button
+                onClick={handleSavePartner}
+                disabled={updatingPartner}
+                className="!bg-gradient-to-r from-cyan-600 to-blue-700 hover:!from-cyan-500 hover:!to-blue-600 border-0 shadow-lg hover:!shadow-xl transition-all !text-white !font-semibold"
+              >
+                {updatingPartner ? '保存中...' : '保存'}
               </Button>
             </div>
           </div>
