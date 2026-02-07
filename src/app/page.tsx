@@ -144,7 +144,12 @@ export default function Home() {
               ))}
             </div>
             <div className="flex items-center gap-4">
-              <CyberButton variant="primary" size="sm" className="h-9 px-6">
+              <CyberButton
+                variant="primary"
+                size="sm"
+                className="h-9 px-6"
+                onClick={() => setConsultDialogOpen(true)}
+              >
                 立即开始
               </CyberButton>
             </div>
@@ -184,7 +189,12 @@ export default function Home() {
           <ScrollReveal direction="up" delay={400}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <GlowingBorder>
-                <CyberButton variant="primary" size="lg" className="h-12 px-8 text-base">
+                <CyberButton
+                  variant="primary"
+                  size="lg"
+                  className="h-12 px-8 text-base"
+                  onClick={() => setConsultDialogOpen(true)}
+                >
                   免费试用
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </CyberButton>
@@ -376,7 +386,11 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <CyberButton variant="secondary" className="w-full mt-6">
+                  <CyberButton
+                    variant="secondary"
+                    className="w-full mt-6"
+                    onClick={() => setConsultDialogOpen(true)}
+                  >
                     选择基础版
                   </CyberButton>
                 </CardContent>
@@ -405,7 +419,11 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                    <CyberButton variant="primary" className="w-full mt-6">
+                    <CyberButton
+                      variant="primary"
+                      className="w-full mt-6"
+                      onClick={() => setConsultDialogOpen(true)}
+                    >
                       选择高级版
                     </CyberButton>
                   </CardContent>
