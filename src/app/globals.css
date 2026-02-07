@@ -132,7 +132,7 @@
   }
 
   /* 滚动条预留空间，防止滚动条出现/消失导致页面抖动 */
-  body {
+  html {
     scrollbar-gutter: stable;
   }
   
