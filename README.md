@@ -21,10 +21,11 @@
 ### 数据库信息
 
 - **版本**: PostgreSQL 17.5
-- **数据表**: 3 个
+- **数据表**: 4 个
   - `consultations` - 咨询记录
   - `website_sections` - 网站内容板块
   - `theme_settings` - 主题设置
+  - `partners` - 合作品牌
 
 ### 连接外部 PostgreSQL 服务器
 
@@ -298,389 +299,157 @@ export default function MyComponent() {
 - 布局：`card`, `separator`, `tabs`, `accordion`, `collapsible`, `scroll-area`
 - 反馈：`alert`, `alert-dialog`, `dialog`, `toast`, `sonner`, `progress`
 - 导航：`dropdown-menu`, `menubar`, `navigation-menu`, `context-menu`
-- 数据展示：`table`, `avatar`, `badge`, `hover-card`, `tooltip`, `popover`
-- 其他：`calendar`, `command`, `carousel`, `resizable`, `sidebar`
 
-详见 `src/components/ui/` 目录下的具体组件实现。
+更多组件请参考 `src/components/ui/` 目录。
 
-### 2. 路由开发
+### 2. 样式开发
 
-Next.js 使用文件系统路由，在 `src/app/` 目录下创建文件夹即可添加路由：
+**使用 Tailwind CSS**
 
-```bash
-# 创建新路由 /about
-src/app/about/page.tsx
-
-# 创建动态路由 /posts/[id]
-src/app/posts/[id]/page.tsx
-
-# 创建路由组（不影响 URL）
-src/app/(marketing)/about/page.tsx
-
-# 创建 API 路由
-src/app/api/users/route.ts
-```
-
-**页面组件示例**
+本项目使用 Tailwind CSS v4 进行样式开发：
 
 ```tsx
-// src/app/about/page.tsx
-import { Button } from '@/components/ui/button';
-
-export const metadata = {
-  title: '关于我们',
-  description: '关于页面描述',
-};
-
-export default function AboutPage() {
-  return (
-    <div>
-      <h1>关于我们</h1>
-      <Button>了解更多</Button>
-    </div>
-  );
-}
-```
-
-**动态路由示例**
-
-```tsx
-// src/app/posts/[id]/page.tsx
-export default async function PostPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-
-  return <div>文章 ID: {id}</div>;
-}
-```
-
-**API 路由示例**
-
-```tsx
-// src/app/api/users/route.ts
-import { NextResponse } from 'next/server';
-
-export async function GET() {
-  return NextResponse.json({ users: [] });
-}
-
-export async function POST(request: Request) {
-  const body = await request.json();
-  return NextResponse.json({ success: true });
-}
-```
-
-### 3. 依赖管理
-
-**必须使用 pnpm 管理依赖**
-
-```bash
-# ✅ 安装依赖
-pnpm install
-
-# ✅ 添加新依赖
-pnpm add package-name
-
-# ✅ 添加开发依赖
-pnpm add -D package-name
-
-# ❌ 禁止使用 npm 或 yarn
-# npm install  # 错误！
-# yarn add     # 错误！
-```
-
-项目已配置 `preinstall` 脚本，使用其他包管理器会报错。
-
-### 4. 样式开发
-
-**使用 Tailwind CSS v4**
-
-本项目使用 Tailwind CSS v4 进行样式开发，并已配置 shadcn 主题变量。
-
-```tsx
-// 使用 Tailwind 类名
-<div className="flex items-center gap-4 p-4 rounded-lg bg-background">
-  <Button className="bg-primary text-primary-foreground">
-    主要按钮
-  </Button>
+// ✅ 推荐：使用 Tailwind CSS
+<div className="flex items-center justify-center p-4 bg-blue-500 rounded-lg">
+  <span className="text-white font-semibold">内容</span>
 </div>
 
-// 使用 cn() 工具函数合并类名
-import { cn } from '@/lib/utils';
-
-<div className={cn(
-  "base-class",
-  condition && "conditional-class",
-  className
-)}>
-  内容
+// ❌ 不推荐：使用内联样式
+<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+  <span style={{ color: 'white', fontWeight: 'bold' }}>内容</span>
 </div>
 ```
 
-**主题变量**
+**自定义颜色**
 
-主题变量定义在 `src/app/globals.css` 中，支持亮色/暗色模式：
-
-- `--background`, `--foreground`
-- `--primary`, `--primary-foreground`
-- `--secondary`, `--secondary-foreground`
-- `--muted`, `--muted-foreground`
-- `--accent`, `--accent-foreground`
-- `--destructive`, `--destructive-foreground`
-- `--border`, `--input`, `--ring`
-
-### 5. 表单开发
-
-推荐使用 `react-hook-form` + `zod` 进行表单开发：
+在 `src/app/globals.css` 中已经预定义了主题颜色变量，可以通过 Tailwind 使用：
 
 ```tsx
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
+<div className="bg-primary text-primary-foreground">主色背景</div>
+<div className="bg-secondary text-secondary-foreground">次色背景</div>
+<div className="bg-accent text-accent-foreground">强调色背景</div>
+```
+
+### 3. 类型安全
+
+**使用 TypeScript**
+
+本项目使用 TypeScript 进行类型安全开发：
+
+```tsx
+// ✅ 推荐：明确定义类型
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+function UserProfile({ user }: { user: User }) {
+  return <div>{user.name}</div>;
+}
+
+// ❌ 不推荐：使用 any
+function UserProfile({ user }: { user: any }) {
+  return <div>{user.name}</div>;
+}
+```
+
+### 4. 路径别名
+
+**使用 @/ 别名**
+
+本项目已配置路径别名，推荐使用 `@/` 开头的路径：
+
+```tsx
+// ✅ 推荐：使用路径别名
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { formatDate } from '@/lib/utils';
 
-const formSchema = z.object({
-  username: z.string().min(2, '用户名至少 2 个字符'),
-  email: z.string().email('请输入有效的邮箱'),
-});
-
-export default function MyForm() {
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-    defaultValues: { username: '', email: '' },
-  });
-
-  const onSubmit = (data: z.infer<typeof formSchema>) => {
-    console.log(data);
-  };
-
-  return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
-      <Input {...form.register('username')} />
-      <Input {...form.register('email')} />
-      <Button type="submit">提交</Button>
-    </form>
-  );
-}
+// ❌ 不推荐：使用相对路径
+import { Button } from '../../../components/ui/button';
+import { formatDate } from '../../../lib/utils';
 ```
 
-### 6. 数据获取
+## 数据库表结构
 
-**服务端组件（推荐）**
+### consultations（咨询记录）
 
-```tsx
-// src/app/posts/page.tsx
-async function getPosts() {
-  const res = await fetch('https://api.example.com/posts', {
-    cache: 'no-store', // 或 'force-cache'
-  });
-  return res.json();
-}
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | VARCHAR(36) | 主键 |
+| name | VARCHAR(128) | 姓名 |
+| phone | VARCHAR(20) | 电话 |
+| company | VARCHAR(255) | 公司 |
+| requirement | TEXT | 需求 |
+| status | VARCHAR(50) | 状态 |
+| remark | TEXT | 备注 |
+| created_at | TIMESTAMP | 创建时间 |
+| updated_at | TIMESTAMP | 更新时间 |
 
-export default async function PostsPage() {
-  const posts = await getPosts();
+### website_sections（网站内容板块）
 
-  return (
-    <div>
-      {posts.map(post => (
-        <div key={post.id}>{post.title}</div>
-      ))}
-    </div>
-  );
-}
-```
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | VARCHAR(36) | 主键 |
+| section_key | VARCHAR(50) | 板块标识 |
+| section_title | VARCHAR(255) | 板块标题 |
+| section_description | TEXT | 板块描述 |
+| items | JSONB | 内容项 |
+| display_order | INTEGER | 显示顺序 |
+| is_active | BOOLEAN | 是否启用 |
+| created_at | TIMESTAMP | 创建时间 |
+| updated_at | TIMESTAMP | 更新时间 |
 
-**客户端组件**
+### theme_settings（主题设置）
 
-```tsx
-'use client';
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | VARCHAR(36) | 主键 |
+| key | VARCHAR(50) | 设置键 |
+| value | TEXT | 设置值 |
+| description | TEXT | 描述 |
+| created_at | TIMESTAMP | 创建时间 |
+| updated_at | TIMESTAMP | 更新时间 |
 
-import { useEffect, useState } from 'react';
+### partners（合作品牌）
 
-export default function ClientComponent() {
-  const [data, setData] = useState(null);
-
-  useEffect(() => {
-    fetch('/api/data')
-      .then(res => res.json())
-      .then(setData);
-  }, []);
-
-  return <div>{JSON.stringify(data)}</div>;
-}
-```
-
-## 常见开发场景
-
-### 添加新页面
-
-1. 在 `src/app/` 下创建文件夹和 `page.tsx`
-2. 使用 shadcn 组件构建 UI
-3. 根据需要添加 `layout.tsx` 和 `loading.tsx`
-
-### 创建业务组件
-
-1. 在 `src/components/` 下创建组件文件（非 UI 组件）
-2. 优先组合使用 `src/components/ui/` 中的基础组件
-3. 使用 TypeScript 定义 Props 类型
-
-### 添加全局状态
-
-推荐使用 React Context 或 Zustand：
-
-```tsx
-// src/lib/store.ts
-import { create } from 'zustand';
-
-interface Store {
-  count: number;
-  increment: () => void;
-}
-
-export const useStore = create<Store>((set) => ({
-  count: 0,
-  increment: () => set((state) => ({ count: state.count + 1 })),
-}));
-```
-
-### 集成数据库
-
-推荐使用 Prisma 或 Drizzle ORM，在 `src/lib/db.ts` 中配置。
-
-## 技术栈
-
-- **框架**: Next.js 16.1.1 (App Router)
-- **UI 组件**: shadcn/ui (基于 Radix UI)
-- **样式**: Tailwind CSS v4
-- **表单**: React Hook Form + Zod
-- **图标**: Lucide React
-- **字体**: Geist Sans & Geist Mono
-- **包管理器**: pnpm 9+
-- **TypeScript**: 5.x
-
-## 参考文档
-
-- [Next.js 官方文档](https://nextjs.org/docs)
-- [shadcn/ui 组件文档](https://ui.shadcn.com)
-- [Tailwind CSS 文档](https://tailwindcss.com/docs)
-- [React Hook Form](https://react-hook-form.com)
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | VARCHAR(36) | 主键 |
+| name | VARCHAR(255) | 品牌名称 |
+| logo | TEXT | Logo URL |
+| display_order | INTEGER | 显示顺序 |
+| is_active | BOOLEAN | 是否启用 |
+| created_at | TIMESTAMP | 创建时间 |
+| updated_at | TIMESTAMP | 更新时间 |
 
 ## 部署指南
 
-本项目支持多种部署方式，选择最适合你的场景：
+### Docker 部署
 
-### 🐳 方式一：Docker + Docker Compose（推荐）
+项目支持使用 Docker 进行快速部署，详见：[快速开始指南](./docs/QUICK_START.md)
 
-**适合场景：** 首次部署、快速迭代、需要环境一致性
+### 环境要求
 
-**快速开始：**
+- Docker 20.10+
+- Docker Compose 2.0+
+- 至少 2GB 可用内存
+- 至少 10GB 可用磁盘空间
 
-```bash
-# 1. 配置环境变量
-cp .env.example .env
-nano .env  # 修改 DB_PASSWORD 和 SITE_URL
-
-# 2. 构建并启动
-docker compose up -d
-
-# 3. 初始化数据库
-docker compose exec -T app sh -c "pnpm drizzle-kit push:pg"
-
-# 4. 访问应用
-open http://localhost
-```
-
-**详细文档：** [Docker 部署指南](./docs/docker-deployment-guide.md)
-
-**架构：**
-```
-Internet
-    │
-    ▼
-┌───────────────┐
-│  Nginx 容器    │  ← SSL 证书、静态缓存、反向代理
-│  (端口 80/443) │
-└───────────────┘
-        │
-        ├─────────────┐
-        │             │
-┌───────▼──────┐  ┌──▼──────────┐
-│ Next.js 容器   │  │ PostgreSQL  │
-│ (端口 5000)   │  │ (端口 5432) │
-└──────────────┘  └─────────────┘
-```
-
----
-
-### 🖥️ 方式二：1Panel（面板部署）
-
-**适合场景：** 可视化管理、快速部署、需要图形界面
-
-**快速开始：**
-
-1. **安装 1Panel**
+### 快速部署
 
 ```bash
-curl -sSL https://resource.fit2cloud.com/1panel/package/quick_start.sh -o quick_start.sh && \
-sh quick_start.sh
+# 1. 验证配置
+bash scripts/verify.sh
+
+# 2. 配置环境变量
+nano .env
+
+# 3. 部署
+bash scripts/deploy.sh init
 ```
 
-2. **上传项目文件到 1Panel**
-
-3. **创建 Compose 应用**
-   - 容器 → Compose → 创建 Compose
-   - 路径：`/opt/1panel/apps/docker/saibosc`
-
-4. **启动服务并初始化数据库**
-
-5. **创建网站并配置 SSL**
-
-**详细文档：** [1Panel 部署指南](./docs/1panel-deployment-guide.md)
-
----
-
-### 🌐 方式三：OpenResty（传统部署）
-
-**适合场景：** 有运维经验、追求极致性能
-
-**快速开始：**
-
-```bash
-# 1. 构建项目
-pnpm build
-
-# 2. 使用部署脚本
-sudo ./deploy/deploy.sh production
-```
-
-**详细文档：** [OpenResty 部署指南](./docs/openresty-deployment-guide.md)
-
-**架构：**
-```
-客户端 → OpenResty (反向代理) → Node.js 服务 (5000端口)
-         ↓
-      PostgreSQL
-```
-
----
-
-### ☁️ 方式四：云服务 PaaS
-
-**适合场景：** 不想管理服务器、需要全球加速
-
-**推荐平台：**
-
-- **Vercel**: [部署指南](https://vercel.com/docs/frameworks/nextjs)
-- **Render**: [部署指南](https://render.com/docs/deploy-nextjs)
-- **Zeet**: [部署指南](https://zeet.co/docs)
-
----
-
-### 📊 部署方案对比
+### 部署方案对比
 
 | 特性 | Docker | 1Panel | OpenResty | Vercel |
 |------|--------|--------|-----------|--------|
@@ -689,41 +458,6 @@ sudo ./deploy/deploy.sh production
 | 性能 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
 | 运维要求 | ⭐⭐ | ⭐ | ⭐⭐⭐⭐ | ⭐ |
 | 扩展性 | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-
----
-
-## 重要提示
-
-1. **必须使用 pnpm** 作为包管理器
-2. **优先使用 shadcn/ui 组件** 而不是从零开发基础组件
-3. **遵循 Next.js App Router 规范**，正确区分服务端/客户端组件
-4. **使用 TypeScript** 进行类型安全开发
-5. **使用 `@/` 路径别名** 导入模块（已配置）
-
-## 项目维护
-
-### 代码清理
-
-项目提供了自动清理脚本，用于清理临时文件、重复文档和优化项目结构：
-
-```bash
-# 执行清理脚本
-bash scripts/cleanup.sh
-```
-
-**清理内容包括：**
-- TypeScript 编译缓存文件
-- Next.js 环境类型定义文件
-- 重复的文档文件
-- 重复的 API 端点
-- 临时导出文件
-
-**注意事项：**
-- 清理脚本不会删除任何源代码或业务逻辑
-- 删除的文件会在需要时自动重新生成
-- 建议定期执行以保持项目整洁
-
----
 
 ## 🚨 常见问题快速修复
 
@@ -742,8 +476,6 @@ bash scripts/fix-database.sh
 - ✅ 自动创建缺失的表
 - ✅ 自动添加示例数据
 - ✅ 重启应用服务
-
-详细说明：[修复数据库表问题](./docs/FIX_PARTNERS_TABLE.md)
 
 ### 问题 2：数据库连接失败
 
@@ -770,7 +502,41 @@ docker compose logs app
 docker compose ps
 ```
 
-**详细文档：**
-- [快速开始指南](./docs/QUICK_START.md)
-- [部署与故障排除](./docs/DEPLOYMENT_TROUBLESHOOTING.md)
-- [快速参考卡片](./docs/CHEATSHEET.md)
+## 📚 文档
+
+- **[快速开始](./docs/QUICK_START.md)** - 首次部署和日常运维
+- **[脚本使用指南](./docs/SCRIPTS_GUIDE.md)** - 所有部署脚本的使用方法
+- **[快速参考卡片](./docs/CHEATSHEET.md)** - 常用命令速查表
+
+## 重要提示
+
+1. **必须使用 pnpm** 作为包管理器
+2. **优先使用 shadcn/ui 组件** 而不是从零开发基础组件
+3. **遵循 Next.js App Router 规范**，正确区分服务端/客户端组件
+4. **使用 TypeScript** 进行类型安全开发
+5. **使用 `@/` 路径别名** 导入模块（已配置）
+
+---
+
+## 项目维护
+
+### 代码清理
+
+项目提供了自动清理脚本，用于清理临时文件、重复文档和优化项目结构：
+
+```bash
+# 执行清理脚本
+bash scripts/cleanup.sh
+```
+
+**清理内容包括：**
+- TypeScript 编译缓存文件
+- Next.js 环境类型定义文件
+- 重复的文档文件
+- 重复的 API 端点
+- 临时导出文件
+
+**注意事项：**
+- 清理脚本不会删除任何源代码或业务逻辑
+- 删除的文件会在需要时自动重新生成
+- 建议定期执行以保持项目整洁

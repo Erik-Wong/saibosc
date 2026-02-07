@@ -1,5 +1,12 @@
 # 快速参考卡片
 
+## 一键修复
+
+```bash
+# 修复所有数据库问题
+bash scripts/fix-database.sh
+```
+
 ## 部署命令
 
 ```bash
@@ -25,7 +32,7 @@ bash scripts/deploy.sh down
 ## 修复命令
 
 ```bash
-# 修复数据库（解决所有数据库问题）
+# 修复数据库（推荐）
 bash scripts/fix-database.sh
 
 # 验证配置
@@ -60,68 +67,19 @@ docker compose exec db pg_dump -U saibosc_user website_sbsc > backup.sql
 cat backup.sql | docker compose exec -T db psql -U saibosc_user -d website_sbsc
 ```
 
-## 常见问题快速修复
-
-### 数据库问题（表不存在、连接失败等）
-
-```bash
-# 一键修复所有数据库问题
-bash scripts/fix-database.sh
-```
-
-### 应用无法启动
-
-```bash
-# 查看日志
-docker compose logs app --tail=50
-
-# 重启应用
-docker compose restart app
-```
-
-### 其他问题
-
-```bash
-# 查看日志
-docker compose logs -f
-
-# 查看状态
-docker compose ps
-
-# 重启服务
-docker compose restart
-```
-
-### 端口被占用
-
-```bash
-# 检查端口占用
-sudo ss -tuln | grep -E ':(80|443|5432) '
-
-# 停止 Nginx（如果是它占用的）
-sudo systemctl stop nginx
-```
-
 ## 文件位置
 
 ```
-项目根目录/
-├── scripts/              # 部署脚本
-│   ├── deploy.sh
-│   ├── create-partners-table.sh
-│   ├── fix-database.sh
-│   ├── verify.sh
-│   └── clean.sh
-├── docker/
-│   └── postgres/
-│       └── init/
-│           ├── init.sql
-│           └── create-partners-table.sql
-└── docs/                 # 文档
-    ├── QUICK_START.md
-    ├── SCRIPTS_GUIDE.md
-    ├── FIX_PARTNERS_TABLE.md
-    └── DEPLOYMENT_TROUBLESHOOTING.md
+scripts/
+├── deploy.sh                    # 部署脚本
+├── fix-database.sh              # 数据库修复
+├── create-partners-table.sh     # 创建 partners 表（备用）
+├── verify.sh                    # 配置验证
+└── clean.sh                     # 清理重建
+
+docker/postgres/init/
+├── init.sql                     # 数据库初始化
+└── create-partners-table.sql    # partners 表脚本（备用）
 ```
 
 ## 访问地址
@@ -129,7 +87,6 @@ sudo systemctl stop nginx
 ```
 主站: http://localhost
 管理平台: http://localhost/admin
-API 健康检查: http://localhost/api/health
 ```
 
 ## 环境变量
@@ -137,14 +94,9 @@ API 健康检查: http://localhost/api/health
 编辑 `.env` 文件：
 
 ```bash
-nano .env
+DB_PASSWORD=your_secure_password
+SITE_URL=https://your-domain.com
 ```
-
-关键配置：
-- `DB_PASSWORD`: 数据库密码（必须修改）
-- `SITE_URL`: 站点域名（必须修改）
-- `PG_HOST`: 数据库主机（默认：db）
-- `PG_PORT`: 数据库端口（默认：5432）
 
 ## 数据库表
 
@@ -155,46 +107,21 @@ theme_settings        # 主题设置
 partners              # 合作品牌
 ```
 
-## 日志位置
+## 常见问题快速修复
 
-```bash
-# 应用日志
-docker compose logs app
+| 问题 | 解决方案 |
+|------|----------|
+| 数据库问题（表不存在、连接失败等） | `bash scripts/fix-database.sh` |
+| 应用无法启动 | `docker compose logs app` |
+| 端口被占用 | 检查并停止占用进程 |
+| 需要重启 | `docker compose restart` |
+| 需要查看日志 | `docker compose logs -f` |
 
-# 数据库日志
-docker compose logs db
-
-# Nginx 日志
-docker compose logs nginx
-
-# 所有日志
-docker compose logs
-```
-
-## 快速验证
-
-```bash
-# 检查所有容器是否运行
-docker compose ps
-
-# 测试数据库连接
-docker compose exec db pg_isready -U saibosc_user -d website_sbsc
-
-# 查看数据库表
-docker compose exec db psql -U saibosc_user -d website_sbsc -c "\dt"
-
-# 测试 API
-curl http://localhost/api/health
-```
-
-## 危险操作（慎用）
+## 危险操作
 
 ```bash
 # 删除所有数据
 docker compose down -v
-
-# 删除所有容器和网络
-docker compose down
 
 # 清理所有 Docker 资源
 docker system prune -a
@@ -203,31 +130,6 @@ docker system prune -a
 bash scripts/clean.sh
 ```
 
-## 获取帮助
-
-```bash
-# 查看脚本帮助
-bash scripts/deploy.sh help
-
-# 验证配置
-bash scripts/verify.sh
-
-# 查看文档
-cat docs/QUICK_START.md
-```
-
-## 速查表索引
-
-| 问题 | 解决方案 |
-|------|----------|
-| 数据库问题（表不存在、连接失败等） | `bash scripts/fix-database.sh` |
-| 应用启动失败 | `docker compose logs app` |
-| 端口被占用 | 检查并停止占用进程 |
-| 需要重启 | `docker compose restart` |
-| 需要查看日志 | `docker compose logs -f` |
-| 需要备份数据 | `docker compose exec db pg_dump ...` |
-| 需要完全重置 | `bash scripts/clean.sh` |
-
 ---
 
-**提示**：将此文档保存为书签，遇到问题时快速查阅！
+**提示**：遇到任何数据库问题，先运行 `bash scripts/fix-database.sh`
