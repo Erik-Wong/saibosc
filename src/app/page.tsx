@@ -522,7 +522,12 @@ export default function Home() {
                 搭建全球品牌协同平台，实现跨品牌资源共享
               </p>
               <GlowingBorder>
-                <CyberButton variant="primary" size="lg" className="h-12 px-8 text-base">
+                <CyberButton
+                  variant="primary"
+                  size="lg"
+                  className="h-12 px-8 text-base"
+                  onClick={() => setConsultDialogOpen(true)}
+                >
                   立即开始体验
                 </CyberButton>
               </GlowingBorder>
