@@ -155,10 +155,10 @@ export default function Home() {
               </span>
             </div>
             <div className="hidden md:flex items-center gap-8">
-              {['核心优势', '使用流程', '订阅方案', '合作品牌'].map((item, index) => (
+              {['赛博生成', '核心优势', '使用流程', '订阅方案', '合作品牌'].map((item, index) => (
                 <a
                   key={item}
-                  href={`#${['advantages', 'workflow', 'pricing', 'partners'][index]}`}
+                  href={`#${['about', 'advantages', 'workflow', 'pricing', 'partners'][index]}`}
                   className={`text-sm ${themeStyles.textSecondary} hover:text-cyan-600 transition-all duration-300 hover:scale-105 relative group`}
                 >
                   {item}
@@ -249,6 +249,136 @@ export default function Home() {
           </ScrollReveal>
 
           <ScrollIndicator />
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal direction="up" className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 tracking-tight">关于赛博生成</h2>
+            <p className={`${themeStyles.textSecondary} max-w-3xl mx-auto font-medium text-readable leading-relaxed`}>
+              赛博生成是面向全球大消费品牌的AI驱动智能推广平台，通过人工智能技术重构品牌出海推广全流程，实现从品牌信息输入到自动投放的全流程智能化。
+            </p>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <ScrollReveal direction="left" delay={200}>
+              <Card className={`${theme === 'dark' ? 'bg-slate-900/60 border-slate-700' : 'bg-white border-slate-200'} hover:border-cyan-500/50 hover:-translate-y-2 transition-all duration-300 h-full`}>
+                <CardHeader>
+                  <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+                    <Cpu className="w-7 h-7 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl">AI智能驱动</CardTitle>
+                  <CardDescription className={`${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                    基于前沿AI技术，实现智能内容创作、精准用户洞察、自动投放优化
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {[
+                      '多语言AI文案创作，1分钟生成专业内容',
+                      'AI图片生成与设计，3分钟输出视觉素材',
+                      '智能视频创作，5分钟完成品牌视频',
+                      'AI用户画像分析，精准定位目标受众'
+                    ].map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-cyan-500 flex-shrink-0 mt-0.5" />
+                        <span className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}`}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </ScrollReveal>
+
+            <ScrollReveal direction="right" delay={300}>
+              <Card className={`${theme === 'dark' ? 'bg-slate-900/60 border-slate-700' : 'bg-white border-slate-200'} hover:border-cyan-500/50 hover:-translate-y-2 transition-all duration-300 h-full`}>
+                <CardHeader>
+                  <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-4">
+                    <Globe className="w-7 h-7 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl">全球渠道覆盖</CardTitle>
+                  <CardDescription className={`${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                    接入全球主流推广渠道，实现多平台同步投放，最大化品牌曝光
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {[
+                      '8大主流渠道：Facebook、Instagram、Google等',
+                      '支持短视频、直播、社交、搜索等多类型',
+                      '自动适配不同平台规则与用户习惯',
+                      '实时数据同步，统一管理投放效果'
+                    ].map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
+                        <span className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}`}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </ScrollReveal>
+
+            <ScrollReveal direction="left" delay={400}>
+              <Card className={`${theme === 'dark' ? 'bg-slate-900/60 border-slate-700' : 'bg-white border-slate-200'} hover:border-cyan-500/50 hover:-translate-y-2 transition-all duration-300 h-full`}>
+                <CardHeader>
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center mb-4">
+                    <TrendingDown className="w-7 h-7 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl">成本效益优化</CardTitle>
+                  <CardDescription className={`${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                    大幅降低推广成本，提升ROI，让品牌以更少的投入获得更好的效果
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {[
+                      '服务费用较传统agency降低70%',
+                      'AI自动化减少人力成本60%',
+                      '精准投放提升转化率50%以上',
+                      '数据驱动优化，持续提升ROI'
+                    ].map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                        <span className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}`}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </ScrollReveal>
+
+            <ScrollReveal direction="right" delay={500}>
+              <Card className={`${theme === 'dark' ? 'bg-slate-900/60 border-slate-700' : 'bg-white border-slate-200'} hover:border-cyan-500/50 hover:-translate-y-2 transition-all duration-300 h-full`}>
+                <CardHeader>
+                  <div className="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-4">
+                    <Shield className="w-7 h-7 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl">安全合规保障</CardTitle>
+                  <CardDescription className={`${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                    严格遵循各地区法律法规，确保品牌推广安全合规，降低风险
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {[
+                      '30+细分行业合规模板，降低法律风险',
+                      '自动适配各国广告政策与监管要求',
+                      '数据安全加密，保护品牌商业机密',
+                      '专业合规团队支持，7×24小时风险监控'
+                    ].map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
+                        <span className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}`}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
