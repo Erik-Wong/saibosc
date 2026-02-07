@@ -8,8 +8,8 @@
 |------|------|----------|
 | `deploy.sh` | 一键部署脚本 | `bash scripts/deploy.sh [命令]` |
 | `verify.sh` | 部署前配置验证 | `bash scripts/verify.sh` |
-| `fix-database.sh` | 数据库一键修复 | `bash scripts/fix-database.sh` |
-| `create-partners-table.sh` | 创建 partners 表 | `bash scripts/create-partners-table.sh` |
+| `fix-database.sh` | 数据库一键修复（推荐） | `bash scripts/fix-database.sh` |
+| `create-partners-table.sh` | 创建 partners 表（备用） | `bash scripts/create-partners-table.sh` |
 | `clean.sh` | 清理重建 | `bash scripts/clean.sh` |
 
 ## 快速开始
@@ -46,11 +46,8 @@ bash scripts/deploy.sh down
 ### 故障处理
 
 ```bash
-# 数据库问题
+# 数据库问题（包括表不存在、连接失败等）
 bash scripts/fix-database.sh
-
-# 创建 partners 表（如果表不存在）
-bash scripts/create-partners-table.sh
 
 # 完全重置（会删除所有数据）
 bash scripts/clean.sh

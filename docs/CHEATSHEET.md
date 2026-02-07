@@ -25,11 +25,8 @@ bash scripts/deploy.sh down
 ## 修复命令
 
 ```bash
-# 修复数据库
+# 修复数据库（解决所有数据库问题）
 bash scripts/fix-database.sh
-
-# 修复 partners 表（最常用）
-bash scripts/create-partners-table.sh
 
 # 验证配置
 bash scripts/verify.sh
@@ -65,10 +62,11 @@ cat backup.sql | docker compose exec -T db psql -U saibosc_user -d website_sbsc
 
 ## 常见问题快速修复
 
-### partners 表不存在
+### 数据库问题（表不存在、连接失败等）
 
 ```bash
-bash scripts/create-partners-table.sh
+# 一键修复所有数据库问题
+bash scripts/fix-database.sh
 ```
 
 ### 应用无法启动
@@ -81,17 +79,17 @@ docker compose logs app --tail=50
 docker compose restart app
 ```
 
-### 数据库连接失败
+### 其他问题
 
 ```bash
-# 检查数据库状态
-docker compose ps db
+# 查看日志
+docker compose logs -f
 
-# 重启数据库
-docker compose restart db
+# 查看状态
+docker compose ps
 
-# 运行修复
-bash scripts/fix-database.sh
+# 重启服务
+docker compose restart
 ```
 
 ### 端口被占用
@@ -222,8 +220,7 @@ cat docs/QUICK_START.md
 
 | 问题 | 解决方案 |
 |------|----------|
-| partners 表不存在 | `bash scripts/create-partners-table.sh` |
-| 数据库连接失败 | `bash scripts/fix-database.sh` |
+| 数据库问题（表不存在、连接失败等） | `bash scripts/fix-database.sh` |
 | 应用启动失败 | `docker compose logs app` |
 | 端口被占用 | 检查并停止占用进程 |
 | 需要重启 | `docker compose restart` |

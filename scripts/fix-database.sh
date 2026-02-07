@@ -2,6 +2,7 @@
 
 # 数据库一键修复脚本
 # 用于修复数据库连接和初始化问题
+# 自动检查缺失的表并执行初始化
 
 set -e
 
@@ -59,6 +60,9 @@ cd "$PROJECT_ROOT"
 
 log_section "数据库一键修复"
 
+# 定义必需的表
+REQUIRED_TABLES=("consultations" "website_sections" "theme_settings" "partners")
+
 # 步骤 1: 停止现有服务
 log_info "停止现有服务..."
 docker compose down
@@ -80,8 +84,6 @@ log_info "检查数据库健康状态..."
 max_attempts=10
 attempt=1
 while [ $attempt -le $max_attempts ]; do
-    log_info "尝试 $attempt/$max_attempts..."
-
     if docker compose exec -T db pg_isready -U saibosc_user -d website_sbsc 2>&1 | grep -q "accepting connections"; then
         log_success "数据库已就绪"
         break
@@ -99,14 +101,35 @@ while [ $attempt -le $max_attempts ]; do
     ((attempt++))
 done
 
-# 步骤 4: 初始化数据库表
-log_section "初始化数据库表"
+# 步骤 4: 检查表状态
+log_section "检查数据表状态"
 
-# 检查表是否存在
-tables=$(docker compose exec -T db psql -U saibosc_user -d website_sbsc -c "\dt" 2>&1)
-if echo "$tables" | grep -q "consultations\|partners"; then
-    log_info "数据库表已存在，跳过初始化"
+# 获取所有表
+all_tables=$(docker compose exec -T db psql -U saibosc_user -d website_sbsc -c "\dt" 2>&1 | awk '{print $3}' | tail -n +3)
+
+missing_tables=()
+existing_tables=()
+
+# 检查每个必需的表
+for table in "${REQUIRED_TABLES[@]}"; do
+    if echo "$all_tables" | grep -q "^${table}$"; then
+        existing_tables+=("$table")
+        log_success "$table 表已存在"
+    else
+        missing_tables+=("$table")
+        log_warn "$table 表不存在"
+    fi
+done
+
+echo ""
+if [ ${#missing_tables[@]} -eq 0 ]; then
+    log_success "所有必需的表都已存在，跳过初始化"
 else
+    log_warn "发现 ${#missing_tables[@]} 个缺失的表，开始初始化..."
+    echo "缺失的表: ${missing_tables[*]}"
+    echo ""
+
+    # 步骤 5: 初始化数据库表
     log_info "执行数据库初始化脚本..."
 
     if [ -f docker/postgres/init/init.sql ]; then
@@ -115,6 +138,11 @@ else
 
         if [ $? -eq 0 ]; then
             log_success "数据库表初始化成功"
+            echo ""
+            log_info "已创建的表："
+            for table in "${missing_tables[@]}"; do
+                log_success "  ✓ $table"
+            done
         else
             log_error "数据库表初始化失败"
             exit 1
@@ -127,10 +155,10 @@ fi
 
 # 显示表列表
 echo ""
-log_info "当前数据库表："
+log_info "当前数据库表列表："
 docker compose exec -T db psql -U saibosc_user -d website_sbsc -c "\dt"
 
-# 步骤 5: 启动应用
+# 步骤 6: 启动应用
 log_section "启动应用"
 docker compose up -d app nginx
 
@@ -148,7 +176,7 @@ else
     log_error "应用容器启动失败"
 fi
 
-# 步骤 6: 验证连接
+# 步骤 7: 验证连接
 log_section "验证连接"
 
 # 测试数据库连接

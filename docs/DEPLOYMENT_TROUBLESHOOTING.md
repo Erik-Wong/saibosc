@@ -55,7 +55,7 @@ curl http://localhost
 
 ## 常见问题
 
-### 问题 1：partners 表不存在
+### 问题 1：数据库表不存在
 
 **错误信息：**
 ```
@@ -65,9 +65,15 @@ error: relation "partners" does not exist
 **解决方案：**
 
 ```bash
-# 运行专用修复脚本
-bash scripts/create-partners-table.sh
+# 一键修复所有数据库问题
+bash scripts/fix-database.sh
 ```
+
+这个脚本会：
+- ✅ 自动检查所有必需的表是否存在
+- ✅ 自动创建缺失的表
+- ✅ 自动添加示例数据
+- ✅ 重启应用服务
 
 详细说明：[FIX_PARTNERS_TABLE.md](./FIX_PARTNERS_TABLE.md)
 
@@ -122,11 +128,19 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 **解决方案：**
 
 ```bash
+# 一键修复（推荐）
+bash scripts/fix-database.sh
+
+# 或者手动检查
 # 检查数据库容器状态
 docker compose ps db
 
 # 重启数据库
 docker compose restart db
+
+# 等待数据库就绪
+docker compose exec db pg_isready -U saibosc_user -d website_sbsc
+```
 
 # 等待数据库就绪
 docker compose exec db pg_isready -U saibosc_user -d website_sbsc
@@ -139,27 +153,30 @@ bash scripts/fix-database.sh
 
 ## 数据库问题
 
-### 问题：数据库初始化失败
+### 问题：数据库初始化失败或表缺失
 
 **解决方案：**
 
 ```bash
-# 1. 停止所有服务
-docker compose down
-
-# 2. 删除数据卷（注意：会删除所有数据）
-docker volume rm saibosc-postgres-data
-
-# 3. 重新部署
-bash scripts/deploy.sh init
+# 一键修复所有数据库问题
+bash scripts/fix-database.sh
 ```
+
+这个脚本会自动：
+- 检查所有必需的表是否存在
+- 创建缺失的表
+- 添加示例数据
+- 重启应用服务
 
 ### 问题：数据库迁移失败
 
 **解决方案：**
 
 ```bash
-# 手动执行 SQL
+# 一键修复（推荐）
+bash scripts/fix-database.sh
+
+# 或者手动执行 SQL
 docker compose cp docker/postgres/init/init.sql db:/tmp/init.sql
 docker compose exec -T db psql -U saibosc_user -d website_sbsc -f /tmp/init.sql
 ```

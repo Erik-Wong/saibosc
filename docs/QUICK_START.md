@@ -65,21 +65,30 @@ bash scripts/deploy.sh up
 
 ## 故障处理
 
-### 数据库问题
+### 数据库问题（最常见）
+
+**遇到以下错误时：**
+- `error: relation "partners" does not exist`
+- `Error: connect ECONNREFUSED`
+- 表不存在、数据丢失
+
+**只需运行一个命令：**
 
 ```bash
-# 通用数据库问题
 bash scripts/fix-database.sh
-
-# 修复 partners 表不存在问题
-bash scripts/create-partners-table.sh
 ```
 
-### 完全重置（删除所有数据）
+这个脚本会：
+- ✅ 检查所有必需的表是否存在
+- ✅ 自动创建缺失的表
+- ✅ 自动添加示例数据
+- ✅ 重启应用服务
+
+### 其他问题
 
 ```bash
+# 完全重置（会删除所有数据）
 bash scripts/clean.sh
-bash scripts/deploy.sh init
 ```
 
 ## 常用 Docker 命令
@@ -196,5 +205,6 @@ bash scripts/deploy.sh help
 查看详细文档：
 
 - [脚本使用指南](./SCRIPTS_GUIDE.md)
-- [Docker 部署指南](./DEPLOYMENT.md)
-- [故障排除指南](./TROUBLESHOOTING.md)
+- [部署与故障排除](./DEPLOYMENT_TROUBLESHOOTING.md)
+- [数据库问题修复](./FIX_PARTNERS_TABLE.md)
+- [快速参考卡片](./CHEATSHEET.md)

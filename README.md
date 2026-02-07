@@ -727,17 +727,23 @@ bash scripts/cleanup.sh
 
 ## 🚨 常见问题快速修复
 
-### 问题 1：partners 表不存在
+### 问题 1：数据库表不存在（如 partners 表）
 
 **错误信息：** `error: relation "partners" does not exist`
 
-**快速修复：**
+**快速修复（只需一个命令）：**
 
 ```bash
-bash scripts/create-partners-table.sh
+bash scripts/fix-database.sh
 ```
 
-详细说明：[修复 partners 表不存在的问题](./docs/FIX_PARTNERS_TABLE.md)
+这个脚本会：
+- ✅ 自动检查所有必需的表
+- ✅ 自动创建缺失的表
+- ✅ 自动添加示例数据
+- ✅ 重启应用服务
+
+详细说明：[修复数据库表问题](./docs/FIX_PARTNERS_TABLE.md)
 
 ### 问题 2：数据库连接失败
 
@@ -751,11 +757,11 @@ bash scripts/fix-database.sh
 
 ### 问题 3：部署后遇到错误
 
-**快速检查：**
+**快速修复：**
 
 ```bash
-# 验证配置
-bash scripts/verify.sh
+# 修复数据库（解决大部分问题）
+bash scripts/fix-database.sh
 
 # 查看日志
 docker compose logs app
