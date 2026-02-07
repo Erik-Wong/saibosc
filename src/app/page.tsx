@@ -166,7 +166,8 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <div className="flex items-center gap-4">
+            {/* 暂时隐藏导航栏的立即开始按钮 */}
+            {/* <div className="flex items-center gap-4">
               <CyberButton
                 variant="primary"
                 size="sm"
@@ -175,7 +176,7 @@ export default function Home() {
               >
                 立即开始
               </CyberButton>
-            </div>
+            </div> */}
           </div>
         </div>
       </nav>
@@ -222,10 +223,11 @@ export default function Home() {
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </CyberButton>
               </GlowingBorder>
-              <CyberButton variant="outline" size="lg" className="h-12 px-8 text-base">
+              {/* 暂时隐藏了解更多按钮 */}
+              {/* <CyberButton variant="outline" size="lg" className="h-12 px-8 text-base">
                 了解更多
                 <ChevronRight className="ml-2 w-4 h-4" />
-              </CyberButton>
+              </CyberButton> */}
             </div>
           </ScrollReveal>
 
@@ -584,8 +586,8 @@ export default function Home() {
               </GlowingBorder>
             </ScrollReveal>
 
-            {/* 浮动咨询按钮 */}
-            <div className="fixed bottom-8 right-8 z-50">
+            {/* 暂时隐藏浮动咨询按钮 */}
+            {/* <div className="fixed bottom-8 right-8 z-50">
               <CyberButton
                 variant="primary"
                 onClick={() => setConsultDialogOpen(true)}
@@ -593,7 +595,7 @@ export default function Home() {
               >
                 <MessageCircle className="w-6 h-6" />
               </CyberButton>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
