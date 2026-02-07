@@ -2,13 +2,13 @@
 
 ## 📋 概述
 
-`scripts/` 文件夹包含 7 个部署和运维脚本，用于简化 Docker 环境下的部署、诊断和运维工作。
+`scripts/` 文件夹包含 4 个精简的部署和运维脚本，用于简化 Docker 环境下的部署和运维工作。
 
 所有脚本都具有：
 - ✅ 可执行权限（755）
 - ✅ 彩色输出（便于识别）
 - ✅ 错误处理
-- ✅ 详细的日志输出
+- ✅ 自动查找项目根目录
 
 ---
 
@@ -16,139 +16,173 @@
 
 | 脚本名 | 优先级 | 用途 | 使用场景 |
 |--------|--------|------|----------|
-| `prepare-deploy.sh` | ⭐⭐⭐ | 部署准备，创建部署包 | 首次部署前 |
-| `verify-deploy-config.sh` | ⭐⭐⭐ | 配置验证，智能查找项目根目录 | 部署前检查 |
+| `deploy.sh` | ⭐⭐⭐ | 一键部署脚本 | 首次部署、日常管理 |
+| `verify.sh` | ⭐⭐⭐ | 部署前配置验证 | 部署前检查 |
 | `fix-database.sh` | ⭐⭐⭐ | 数据库一键修复 | 数据库问题 |
-| `diagnose-database.sh` | ⭐⭐⭐ | 数据库诊断工具 | 排查问题 |
-| `docker-deploy.sh` | ⭐⭐ | Docker 部署和管理 | 完整的部署流程 |
-| `clean-rebuild.sh` | ⭐⭐ | 清理重建 | 完全重置 |
-| `fix-port-conflict.sh` | ⭐ | 端口冲突修复 | 端口问题 |
+| `clean.sh` | ⭐⭐ | 清理重建 | 完全重置 |
 
 ---
 
 ## 📖 详细说明
 
-### 1. prepare-deploy.sh ⭐⭐⭐
+### 1. deploy.sh ⭐⭐⭐
 
-**功能：** 部署包准备脚本
+**功能：** 一键部署脚本
 
 **用途：**
-- 检查必要文件完整性
-- 自动创建 .env 文件
-- 自动生成部署包（tar.gz）
-- 提供上传命令
-- 生成快速部署脚本 `deploy-to-server.sh`
-
-**使用时机：**
-- 首次部署前
-- 更新部署前
-- 创建备份包
+- 首次部署初始化
+- 启动/停止/重启服务
+- 查看日志和状态
+- 日常运维管理
 
 **使用方法：**
 
 ```bash
 # 在项目根目录执行
-bash scripts/prepare-deploy.sh
+bash scripts/deploy.sh [命令]
 ```
 
-**输出：**
-- 部署包：`saibosc-deploy-YYYYMMDD-HHMMSS.tar.gz`
-- 快速部署脚本：`deploy-to-server.sh`
+**可用命令：**
 
-**示例输出：**
+| 命令 | 说明 |
+|------|------|
+| `init` | 首次部署，初始化环境（默认） |
+| `up` | 启动所有服务 |
+| `down` | 停止所有服务 |
+| `restart` | 重启所有服务 |
+| `logs` | 查看日志（实时） |
+| `status` | 查看服务状态 |
+| `help` | 显示帮助信息 |
+
+**使用示例：**
+
+```bash
+# 首次部署
+bash scripts/deploy.sh init
+
+# 启动服务
+bash scripts/deploy.sh up
+
+# 查看日志
+bash scripts/deploy.sh logs
+
+# 查看状态
+bash scripts/deploy.sh status
+
+# 停止服务
+bash scripts/deploy.sh down
+```
+
+**部署流程：**
+
+1. 检查必要文件
+2. 创建 .env 文件（如果不存在）
+3. 创建必要目录
+4. 启动数据库
+5. 初始化数据库表
+6. 启动应用和 Nginx
+
+**输出示例：**
+
 ```
 ================================
-  部署包准备
+  首次部署初始化
 ================================
 
-✓ Dockerfile 存在
-✓ docker-compose.yml 存在
-✓ ...
-✓ 部署包已创建: saibosc-deploy-20240101-120000.tar.gz (大小: 2.5MB)
+[✓] Dockerfile
+[✓] docker-compose.yml
+[✓] .env.example
+[✓] database.config.json
+[✓] docker/postgres/init/init.sql
+
+[✓] 已创建 .env 文件
+[!] 请修改 .env 文件中的 DB_PASSWORD 和 SITE_URL
+
+[✓] 目录创建完成
 
 ================================
-  下一步操作
+  启动数据库
 ================================
 
-→ 选择上传方式：
+[→] 等待数据库启动（20秒）...
+    20 秒
+    ...
 
-1️⃣  使用 SCP 上传：
-   scp saibosc-deploy-*.tar.gz root@your-server-ip:/root/
-
-2️⃣  使用 rsync 上传：
-   rsync -avz saibosc-deploy-*.tar.gz root@your-server-ip:/root/
-
-3️⃣  使用 1Panel 文件管理器：
-   登录 1Panel → 文件 → 上传 saibosc-deploy-*.tar.gz
-
-4️⃣  直接上传目录（不打包）：
-   scp -r . root@your-server-ip:/root/saibosc
+[✓] 数据库已就绪
 
 ================================
-  服务器端部署命令
+  启动应用
 ================================
 
-→ 上传后，在服务器上执行：
+[→] 等待应用启动（15秒）...
+    15 秒
+    ...
 
-# 1. 解压部署包
-cd /root
-tar -xzf saibosc-deploy-*.tar.gz
-mv ${DEPLOY_PACKAGE%.tar.gz} saibosc
-cd saibosc
+[✓] 应用容器已启动
 
-# 2. 配置环境变量
-nano .env
-# 修改 DB_PASSWORD 和 SITE_URL
+================================
+  部署完成
+================================
 
-# 3. 验证配置
-bash scripts/verify-deploy-config.sh
-
-# 4. 一键部署
-bash scripts/fix-database.sh
+访问地址：
+  主站: http://localhost
+  管理平台: http://localhost/admin
 ```
 
 ---
 
-### 2. verify-deploy-config.sh ⭐⭐⭐
+### 2. verify.sh ⭐⭐⭐
 
-**功能：** 部署前配置验证脚本（智能版）
+**功能：** 部署前配置验证脚本
 
 **用途：**
-- 自动查找项目根目录（不限制运行目录）
-- 检查 Docker 和 Docker Compose 环境
+- 检查 Docker 环境
 - 检查核心文件完整性
 - 检查环境变量配置
 - 检查端口占用
 - 检查配置文件一致性
-- 检查数据库初始化脚本
 
 **使用时机：**
-- 部署前检查
+- 首次部署前
 - 配置变更后验证
 - 排查配置问题
 
 **使用方法：**
 
 ```bash
-# 可以在任意目录运行（会自动查找项目根目录）
-bash scripts/verify-deploy-config.sh
-
-# 或进入项目根目录
-cd /path/to/saibosc
-bash scripts/verify-deploy-config.sh
+# 在项目根目录执行
+bash scripts/verify.sh
 ```
 
 **检查项目：**
-1. Docker 和 Docker Compose 环境
-2. 核心文件（Dockerfile, docker-compose.yml 等）
-3. scripts 和 docs 目录
-4. .env 文件配置
-5. 端口占用（80, 443, 5432）
-6. database.config.json 配置
-7. docker-compose.yml 配置
-8. 数据库初始化脚本
 
-**示例输出：**
+1. **Docker 环境**
+   - Docker 是否安装
+   - Docker Compose 是否安装
+
+2. **核心文件**
+   - Dockerfile
+   - docker-compose.yml
+   - .env.example
+   - database.config.json
+   - docker/postgres/init/init.sql
+
+3. **环境变量配置**
+   - .env 文件是否存在
+   - DB_PASSWORD 是否为默认值
+   - SITE_URL 是否为默认值
+
+4. **端口占用**
+   - 端口 80
+   - 端口 443
+   - 端口 5432
+
+5. **配置文件一致性**
+   - database.config.json 配置
+   - docker-compose.yml 网络配置
+
+**输出示例：**
+
 ```
 ================================
   部署前配置验证
@@ -161,98 +195,76 @@ bash scripts/verify-deploy-config.sh
   1. 检查 Docker 环境
 ================================
 
-✓ Docker 已安装
+[✓] Docker 已安装
   Docker version 24.0.7
-✓ Docker Compose 已安装
+[✓] Docker Compose 已安装
   Docker Compose version v2.21.0
 
 ================================
   2. 检查核心文件
 ================================
 
-✓ Dockerfile 存在
-✓ docker-compose.yml 存在
-✓ .env.example 存在
-✓ docker/postgres/init/init.sql 存在
-✓ database.config.json 存在
-✓ scripts 目录存在，包含 8 个脚本
-✓ docs 目录存在，包含 6 个文档
+[✓] Dockerfile 存在
+[✓] docker-compose.yml 存在
+[✓] .env.example 存在
+[✓] database.config.json 存在
+[✓] docker/postgres/init/init.sql 存在
+[✓] scripts 目录存在，包含 4 个脚本
 
 ================================
   3. 检查环境变量配置
 ================================
 
-✓ .env 文件已创建
-✓ DB_PASSWORD 已修改
-✓ SITE_URL 已配置
+[✓] .env 文件已创建
+[✓] DB_PASSWORD 已修改
+[✓] SITE_URL 已配置
 
 ================================
   4. 检查端口占用
 ================================
 
-✓ 端口 80 可用
-✓ 端口 443 可用
-✓ 端口 5432 可用
+[✓] 端口 80 可用
+[✓] 端口 443 可用
+[✓] 端口 5432 可用
 
 ================================
   5. 检查配置文件一致性
 ================================
 
-✓ database.config.json 中的 host 配置正确（db）
-✓ database.config.json 中的 user 配置正确（saibosc_user）
-✓ database.config.json 中的 database 配置正确（website_sbsc）
+[✓] database.config.json 配置正确
+[✓] docker-compose.yml 网络配置正确
 
 ================================
-  6. 检查 docker-compose.yml 配置
+  验证完成
 ================================
 
-✓ docker-compose.yml 中的数据库名称配置正确
-✓ docker-compose.yml 中的数据库用户配置正确
-✓ docker-compose.yml 中的 PG_HOST 配置正确
+检查结果：
+  错误: 0
+  警告: 0
 
-================================
-  7. 检查数据库初始化脚本
-================================
-
-✓ init.sql 使用 UUID 主键
-✓ init.sql 包含 3 个表
-
-================================
-  验证总结
-================================
-
-✅ 所有检查通过，可以部署！
+[✓] 所有检查通过，可以开始部署
 
 下一步：
-→ 1. 运行一键部署: bash scripts/fix-database.sh
-→ 2. 或手动启动: docker compose up -d
+  运行部署命令: bash scripts/deploy.sh init
 ```
-
-**错误处理：**
-- 自动提示修复方法
-- 显示缺失的文件
-- 提供配置建议
 
 ---
 
 ### 3. fix-database.sh ⭐⭐⭐
 
-**功能：** 一键修复数据库连接问题
+**功能：** 数据库一键修复脚本
 
 **用途：**
-- 停止所有服务
-- 创建必要的目录
-- 启动数据库
-- 等待数据库启动
-- 初始化数据库表
-- 启动应用
-- 验证连接
+- 修复数据库连接问题
+- 重新初始化数据库表
+- 诊断数据库状态
+- 恢复数据库服务
 
 **使用时机：**
-- 首次部署
 - 数据库连接失败
-- 数据库表缺失
-- 完全重建
+- 数据库表丢失
+- 数据库服务异常
+- 首次部署后数据库问题
 
 **使用方法：**
 
@@ -261,600 +273,245 @@ bash scripts/verify-deploy-config.sh
 bash scripts/fix-database.sh
 ```
 
-**执行步骤：**
-1. 停止所有服务
-2. 创建必要的目录（docker/postgres/data, logs/）
-3. 检查环境变量配置
-4. 启动数据库
-5. 等待数据库启动（20-30秒）
-6. 检查数据库健康状态
-7. 初始化数据库表
-8. 启动应用
-9. 验证数据库连接
+**修复流程：**
 
-**示例输出：**
+1. 停止现有服务
+2. 启动数据库
+3. 检查数据库健康状态
+4. 初始化数据库表（如果不存在）
+5. 启动应用
+6. 验证连接
+
+**输出示例：**
+
 ```
 ================================
-  数据库连接问题一键修复
+  数据库一键修复
 ================================
 
-步骤 1/6: 停止现有服务
-Stopping all services...
-✓ Services stopped
-
-步骤 2/6: 创建必要的目录
-Creating directories...
-✓ Directories created
-
-步骤 3/6: 检查环境变量配置
-Checking environment variables...
-✓ Environment variables configured
-
-步骤 4/6: 启动数据库
-Starting database...
-✓ Database started
-
-步骤 5/6: 初始化数据库表
-Initializing database tables...
-✓ Tables initialized
-
-步骤 6/6: 启动应用
-Starting application...
-✓ Application started
+[✓] 服务已停止
 
 ================================
-  验证数据库连接
+  启动数据库
 ================================
 
-→ 测试数据库查询
-✓ Database connection successful
-  Consultation count: 0
+[→] 等待数据库启动（20秒）...
+    20 秒
+    ...
 
-→ 检查应用日志
-  Recent logs:
-  ✓ Application logs checked
+[→] 尝试 1/10...
+[✓] 数据库已就绪
+
+================================
+  初始化数据库表
+================================
+
+[✓] 数据库表已存在，跳过初始化
+
+当前数据库表：
+                          List of relations
+ Schema |                    Name                     | Type  |  Owner
+--------+---------------------------------------------+-------+-------------
+ public | consultations                              | table | saibosc_user
+ public | partners                                   | table | saibosc_user
+ public | theme_settings                             | table | saibosc_user
+ public | website_sections                           | table | saibosc_user
+(4 rows)
+
+================================
+  启动应用
+================================
+
+[→] 等待应用启动（15秒）...
+    15 秒
+    ...
+
+[✓] 应用容器已启动
+
+================================
+  验证连接
+================================
+
+[→] 测试数据库查询...
+[✓] 数据库连接正常
+  咨询记录数: 0
+
+[→] 检查应用日志...
+[✓] 应用日志正常
 
 ================================
   修复完成
 ================================
 
-Service status:
-NAME                STATUS
-saibosc-db-1        Up (healthy)
-saibosc-app-1       Up (healthy)
+服务状态：
+NAME              IMAGE                 STATUS
+saibosc-app       saibosc-app:latest   Up
+saibosc-db        postgres:16-alpine   Up
+saibosc-nginx     nginx:alpine         Up
 
-Access addresses:
-  Main site: http://localhost
-  Admin panel: http://localhost/admin
+访问地址：
+  主站: http://localhost
+  管理平台: http://localhost/admin
 
-Common commands:
-  View logs: docker compose logs -f
-  Restart services: docker compose restart
-  Stop services: docker compose down
-
-If you still have problems, please run the diagnostic script:
-  bash scripts/diagnose-database.sh
+常用命令：
+  查看日志: docker compose logs -f
+  重启服务: docker compose restart
+  停止服务: docker compose down
 ```
 
 ---
 
-### 4. diagnose-database.sh ⭐⭐⭐
+### 4. clean.sh ⭐⭐
 
-**功能：** 数据库连接问题诊断脚本
-
-**用途：**
-- 检查数据库容器状态
-- 测试数据库连接
-- 检查数据库配置
-- 检查数据库表
-- 检查应用连接
-- 检查网络连接
-
-**使用时机：**
-- 数据库连接失败
-- 无法确定问题原因
-- 需要详细诊断信息
-
-**使用方法：**
-
-```bash
-# 在项目根目录执行
-bash scripts/diagnose-database.sh
-```
-
-**诊断项目：**
-1. 数据库容器状态
-2. 数据库连接测试
-3. 数据库配置
-4. 数据库表
-5. 应用连接
-6. 网络连接
-
-**示例输出：**
-```
-================================
-  数据库连接诊断工具
-================================
-
-================================
-1. 检查数据库容器
-================================
-
-[✓] 数据库容器正在运行
-
-Health Status: healthy
-Started at: 2024-01-01 12:00:00
-
-================================
-2. 测试数据库连接
-================================
-
-[→] 测试 PostgreSQL 连接
-[✓] PostgreSQL 接受连接
-
-[→] 测试数据库查询
-[✓] 数据库查询成功
-
-================================
-3. 检查数据库配置
-================================
-
-[→] 检查环境变量配置
-  PG_HOST: db
-  PG_PORT: 5432
-  PG_DATABASE: website_sbsc
-  PG_USER: saibosc_user
-  PG_PASSWORD: ******
-
-[✓] 环境变量配置正确
-
-================================
-4. 检查数据库表
-================================
-
-[→] 列出所有数据库表
-Schema |       Name        | Type  |  Owner
---------+-------------------+-------+------------
-public | consultations    | table | saibosc_user
-public | theme_settings    | table | saibosc_user
-public | website_sections  | table | saibosc_user
-
-[✓] 数据库表存在
-
-Current table list:
-- consultations
-- theme_settings
-- website_sections
-
-================================
-5. 检查应用连接
-================================
-
-[→] 检查应用环境变量
-  PG_HOST=db
-  PG_PORT=5432
-  PG_DATABASE=website_sbsc
-  PG_USER=saibosc_user
-  PG_PASSWORD=******
-
-[→] 检查应用日志中的数据库连接
-
-Database related logs (recent 10):
-...
-
-================================
-6. 检查网络连接
-================================
-
-[→] 检查 Docker 网络
-[✓] Docker 网络 saibosc-network 存在
-
-[→] 检查容器是否在同一网络中
-[✓] 数据库和应用容器在同一网络中
-
-================================
-修复建议
-================================
-
-Database connection normal!
-
-If the application still cannot connect, possible reasons:
-1. Application code's connection configuration issue
-2. Application container needs to restart to apply new configuration
-
-Suggestions:
-  docker compose restart app
-```
-
----
-
-### 5. docker-deploy.sh ⭐⭐
-
-**功能：** Docker 部署和管理脚本
-
-**用途：**
-- 安装 Docker 环境
-- 部署应用
-- 更新应用
-- 停止/启动/重启服务
-- 查看日志
-- 备份/恢复数据库
-- 健康检查
-- 清理资源
-
-**使用时机：**
-- 完整的部署流程
-- 需要多功能管理工具
-
-**使用方法：**
-
-```bash
-# 查看帮助
-bash scripts/docker-deploy.sh help
-
-# 安装 Docker
-bash scripts/docker-deploy.sh install
-
-# 部署应用
-bash scripts/docker-deploy.sh deploy
-
-# 更新应用
-bash scripts/docker-deploy.sh update
-
-# 查看日志
-bash scripts/docker-deploy.sh logs
-
-# 备份数据库
-bash scripts/docker-deploy.sh backup
-
-# 恢复数据库
-bash scripts/docker-deploy.sh restore
-
-# 健康检查
-bash scripts/docker-deploy.sh health
-
-# 清理资源
-bash scripts/docker-deploy.sh cleanup
-```
-
-**支持的操作：**
-- `install` - 安装 Docker 和 Docker Compose
-- `deploy` - 部署应用
-- `update` - 更新应用
-- `stop` - 停止所有服务
-- `start` - 启动所有服务
-- `restart` - 重启所有服务
-- `logs` - 查看日志
-- `backup` - 备份数据库
-- `restore` - 恢复数据库
-- `health` - 健康检查
-- `cleanup` - 清理资源
-- `help` - 显示帮助信息
-
----
-
-### 6. clean-rebuild.sh ⭐⭐
-
-**功能：** 清理并重建 Docker 环境
+**功能：** 清理重建脚本
 
 **用途：**
 - 彻底清理 Docker 缓存
-- 停止并删除容器和卷
-- 清理构建缓存
-- 清理所有未使用的镜像
-- 清理未使用的网络
-- 清理所有未使用的资源
+- 删除所有容器和卷（包括数据库数据）
+- 重新构建所有镜像
+- 完全重置环境
 
 **使用时机：**
-- 需要完全重置
-- 解决缓存问题
-- 释放磁盘空间
+- 需要完全重置环境
+- 构建缓存导致问题
+- 数据库数据需要清空
+- 测试纯净环境部署
 
 **使用方法：**
 
 ```bash
 # 在项目根目录执行
-bash scripts/clean-rebuild.sh
+bash scripts/clean.sh
 ```
 
-**执行步骤：**
-1. 停止所有服务
-2. 删除所有容器
-3. 删除所有卷
-4. 清理构建缓存
-5. 清理未使用的镜像
-6. 清理未使用的网络
-7. 清理所有未使用的资源
+**警告：** 此操作将删除所有数据（包括数据库数据），请谨慎使用！
 
-**示例输出：**
+**清理流程：**
+
+1. 显示警告并等待确认
+2. 停止并删除所有容器和卷
+3. 清理构建缓存
+4. 清理未使用的镜像
+5. 清理未使用的网络
+6. 清理所有未使用的资源
+7. 显示当前 Docker 状态
+8. 重新构建所有镜像
+
+**输出示例：**
+
 ```
 ================================
-  彻底清理并重新构建
+  清理 Docker 缓存并重新构建
 ================================
 
-步骤 1/7: 停止所有服务
-Stopping all services...
-✓ Services stopped
+[!] 此操作将：
+  1. 停止并删除所有容器
+  2. 删除所有数据卷（包括数据库数据）
+  3. 清理构建缓存
+  4. 重新构建所有镜像
 
-步骤 2/7: 删除所有容器
-Removing all containers...
-✓ Containers removed
+确认继续？(yes/no): yes
 
-步骤 3/7: 删除所有卷
-Removing all volumes...
-✓ Volumes removed
-
-步骤 4/7: 清理构建缓存
-Cleaning build cache...
-✓ Build cache cleaned
-
-步骤 5/7: 清理未使用的镜像
-Cleaning unused images...
-✓ Unused images cleaned
-
-步骤 6/7: 清理未使用的网络
-Cleaning unused networks...
-✓ Unused networks cleaned
-
-步骤 7/7: 清理所有未使用的资源
-Cleaning all unused resources...
-✓ All unused resources cleaned
+[✓] 容器和卷已删除
+[✓] 构建缓存已清理
+[✓] 未使用的镜像已清理
+[✓] 未使用的网络已清理
+[✓] 所有未使用的资源已清理
 
 ================================
-  清理完成
+  当前 Docker 状态
 ================================
 
-Disk space freed: 2.5GB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          0         0         0B        0B
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
 
-Next steps:
-  1. Start services: docker compose up -d
-  2. Or use fix script: bash scripts/fix-database.sh
+================================
+  开始重新构建
+================================
+
+# => => naming to docker.io/library/saibosc-app:latest
+# => exporting to image
+# => => writing image sha256:xxx
+# => => naming to docker.io/library/saibosc-app:latest
+
+================================
+  构建成功！
+================================
+
+下一步：
+  1. 首次部署: bash scripts/deploy.sh init
+  2. 或者仅启动: docker compose up -d
+  3. 查看状态: docker compose ps
+  4. 查看日志: docker compose logs app
 ```
-
-⚠️ **警告：** 此操作会删除所有数据，请先备份！
 
 ---
 
-### 7. fix-port-conflict.sh ⭐
+## 🎯 使用场景
 
-**功能：** 端口冲突修复脚本
-
-**用途：**
-- 检查端口占用
-- 识别占用端口的进程
-- 提供修复建议
-
-**使用时机：**
-- 端口冲突
-- 容器无法启动
-
-**使用方法：**
+### 场景 1: 首次部署
 
 ```bash
-# 在项目根目录执行
-bash scripts/fix-port-conflict.sh
+# 1. 验证配置
+bash scripts/verify.sh
+
+# 2. 首次部署
+bash scripts/deploy.sh init
+
+# 3. 查看状态
+bash scripts/deploy.sh status
 ```
 
-**检查的端口：**
-- 80 (HTTP)
-- 443 (HTTPS)
-- 5432 (PostgreSQL)
-- 8080 (备用 HTTP)
-- 8443 (备用 HTTPS)
-
-**示例输出：**
-```
-================================
-  端口冲突检测和修复
-================================
-
-检查的端口: 80, 443, 5432, 8080, 8443
-
-================================
-检测结果
-================================
-
-端口 80: ✅ 可用
-端口 443: ✅ 可用
-端口 5432: ✅ 可用
-端口 8080: ✅ 可用
-端口 8443: ✅ 可用
-
-================================
-修复建议
-================================
-
-所有端口均可用，无需修复。
-
-如果仍遇到端口冲突，请手动检查：
-  netstat -tulpn | grep -E ':(80|443|5432)'
-
-或使用备用端口配置：
-  docker compose -f docker-compose-alt-ports.yml up -d
-```
----
-
-## 📊 脚本对比
-
-| 脚本 | 难度 | 自动化程度 | 使用频率 |
-|------|------|------------|----------|
-| prepare-deploy.sh | ⭐ 简单 | 高 | 首次部署前 |
-| verify-deploy-config.sh | ⭐ 简单 | 高 | 部署前 |
-| fix-database.sh | ⭐ 简单 | 高 | 数据库问题 |
-| diagnose-database.sh | ⭐⭐ 中等 | 中 | 排查问题 |
-| docker-deploy.sh | ⭐⭐ 中等 | 高 | 日常运维 |
-| clean-rebuild.sh | ⭐⭐ 中等 | 高 | 重置 |
-| fix-port-conflict.sh | ⭐ 简单 | 中 | 端口问题 |
-
----
-
-## 🎯 使用场景指南
-
-### 场景 1: 第一次部署
+### 场景 2: 数据库问题
 
 ```bash
-# 1. 准备部署包
-bash scripts/prepare-deploy.sh
-
-# 2. 上传到服务器
-scp saibosc-deploy-*.tar.gz root@your-server-ip:/root/
-
-# 3. 在服务器上解压并配置
-ssh root@your-server-ip
-cd /root
-tar -xzf saibosc-deploy-*.tar.gz
-mv saibosc-deploy-* saibosc
-cd saibosc
-cp .env.example .env
-nano .env
-
-# 4. 验证配置
-bash scripts/verify-deploy-config.sh
-
-# 5. 一键部署
+# 修复数据库
 bash scripts/fix-database.sh
+
+# 查看日志
+docker compose logs -f db
 ```
 
-### 场景 2: 数据库连接失败
+### 场景 3: 日常运维
 
 ```bash
-# 1. 运行诊断
-bash scripts/diagnose-database.sh
+# 查看日志
+bash scripts/deploy.sh logs
 
-# 2. 根据诊断结果修复
-bash scripts/fix-database.sh
-```
+# 重启服务
+bash scripts/deploy.sh restart
 
-### 场景 3: 端口冲突
-
-```bash
-# 1. 检查端口占用
-bash scripts/fix-port-conflict.sh
-
-# 2. 使用备用端口配置
-docker compose -f docker-compose-alt-ports.yml up -d
+# 查看状态
+bash scripts/deploy.sh status
 ```
 
 ### 场景 4: 完全重置
 
 ```bash
-# ⚠️ 警告：会删除所有数据
-bash scripts/clean-rebuild.sh
+# 清理重建（会删除所有数据）
+bash scripts/clean.sh
 
 # 重新部署
-bash scripts/fix-database.sh
-```
-
-### 场景 5: 日常运维
-
-```bash
-# 查看日志
-bash scripts/docker-deploy.sh logs
-
-# 备份数据库
-bash scripts/docker-deploy.sh backup
-
-# 重启服务
-bash scripts/docker-deploy.sh restart
+bash scripts/deploy.sh init
 ```
 
 ---
 
-## 🔧 脚本依赖
+## ⚠️ 注意事项
 
-### 系统要求
-
-- Bash 4.0+
-- Docker 20.10+
-- Docker Compose 2.0+
-
-### 必要的文件
-
-所有脚本都需要以下文件存在：
-- `Dockerfile`
-- `docker-compose.yml`
-- `.env.example`
-- `database.config.json`
-- `docker/postgres/init/init.sql`
-
-### 环境变量
-
-部分脚本需要以下环境变量：
-- `DB_PASSWORD` - 数据库密码
-- `SITE_URL` - 站点 URL
-- `PG_HOST` - 数据库主机
-- `PG_PORT` - 数据库端口
-- `PG_DATABASE` - 数据库名称
-- `PG_USER` - 数据库用户
+1. **首次部署前**必须先运行 `verify.sh` 检查配置
+2. **修改 .env 文件**后需要重启服务：`bash scripts/deploy.sh restart`
+3. **clean.sh 会删除所有数据**，包括数据库数据，请谨慎使用
+4. **查看日志**时按 `Ctrl+C` 退出
+5. **端口占用**问题需要手动解决，不要自动停止其他服务
 
 ---
 
-## 📝 注意事项
+## 🔗 相关文档
 
-1. **执行权限**
-   - 所有脚本都已设置可执行权限（755）
-   - 如果遇到权限问题，运行：`chmod +x scripts/*.sh`
-
-2. **运行目录**
-   - 大多数脚本需要在项目根目录运行
-   - `verify-deploy-config.sh` 可以在任意目录运行（会自动查找项目根目录）
-
-3. **错误处理**
-   - 所有脚本都有错误处理机制
-   - 遇到错误会显示详细的错误信息
-
-4. **日志输出**
-   - 所有脚本都有彩色输出
-   - ✓ 绿色表示成功
-   - ✗ 红色表示错误
-   - ! 黄色表示警告
-   * → 蓝色表示信息
-
-5. **数据备份**
-   - 在运行 `clean-rebuild.sh` 前务必备份数据
-   - 建议定期运行备份脚本
-
----
-
-## 📞 获取帮助
-
-如果脚本遇到问题：
-
-1. **查看脚本帮助**
-   ```bash
-   bash scripts/docker-deploy.sh help
-   ```
-
-2. **查看详细日志**
-   ```bash
-   # 大多数脚本支持详细日志
-   bash scripts/verify-deploy-config.sh 2>&1 | tee deploy-check.log
-   ```
-
-3. **查看文档**
-   - [README_DEPLOY.md](../README_DEPLOY.md)
-   - [FIRST_TIME_DEPLOY.md](../FIRST_TIME_DEPLOY.md)
-   - [docs/database-troubleshooting.md](../docs/database-troubleshooting.md)
-
----
-
-## ✅ 脚本清单
-
-| # | 脚本名 | 大小 | 权限 | 优先级 | 用途 |
-|---|--------|------|------|--------|------|
-| 1 | `prepare-deploy.sh` | 7.1KB | -rwxr-xr-x | ⭐⭐⭐ | 部署准备 |
-| 2 | `verify-deploy-config.sh` | 8.8KB | -rwxr-xr-x | ⭐⭐⭐ | 配置验证 |
-| 3 | `fix-database.sh` | 4.5KB | -rwxr-xr-x | ⭐⭐⭐ | 数据库修复 |
-| 4 | `diagnose-database.sh` | 8.4KB | -rwxr-xr-x | ⭐⭐⭐ | 数据库诊断 |
-| 5 | `docker-deploy.sh` | 9.9KB | -rwxr-xr-x | ⭐⭐ | Docker 管理 |
-| 6 | `clean-rebuild.sh` | 2.2KB | -rwxr-xr-x | ⭐⭐ | 清理重建 |
-| 7 | `fix-port-conflict.sh` | 2.3KB | -rwxr-xr-x | ⭐ | 端口修复 |
-
-**总计：** 7 个脚本
-**总大小：** 约 47.6KB
-
----
-
-**文档版本：** 1.0.0
-**更新时间：** 2024-01-01
-**状态：** ✅ 所有脚本功能完整
+- [Docker 部署指南](./DEPLOYMENT.md)
+- [故障排除指南](./TROUBLESHOOTING.md)
+- [数据库配置说明](./DATABASE_SETUP.md)
