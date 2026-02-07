@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CyberButton } from '@/components/ui/cyber-button';
 import { Input } from '@/components/ui/input';
@@ -22,6 +22,34 @@ export function ConsultationDialog({ open, onOpenChange }: ConsultationDialogPro
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // 处理弹窗打开/关闭时的body滚动
+  useEffect(() => {
+    const handleBodyOverflow = (isOpen: boolean) => {
+      const body = document.body;
+      if (isOpen) {
+        // 保存当前滚动条宽度
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        // 设置body的overflow为hidden，并添加对应的padding-right防止页面跳动
+        if (scrollbarWidth > 0) {
+          body.style.overflow = 'hidden';
+          body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+      } else {
+        // 恢复原始状态
+        body.style.overflow = '';
+        body.style.paddingRight = '';
+      }
+    };
+
+    handleBodyOverflow(open);
+
+    return () => {
+      // 清理
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
+  }, [open]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
