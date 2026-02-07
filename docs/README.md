@@ -35,6 +35,32 @@ bash scripts/fix-database.sh
 - 表不存在（如 partners 表）
 - 数据库连接失败
 - 数据初始化问题
+- 初始数据缺失
+
+## 初始数据说明
+
+系统会在首次部署时自动创建以下初始数据：
+
+### 网站板块（website_sections）
+- Hero - 主横幅
+- Core Advantage - 核心优势（4项）
+- Features - 核心功能（4项）
+- Workflow - 使用流程（4步）
+- Pricing - 订阅方案（3个套餐）
+
+### 主题设置（theme_settings）
+- 主题模式、配色方案
+- 站点名称和描述
+- 联系邮箱和电话
+
+### 合作品牌（partners）
+- 6个示例品牌（可在管理平台上传Logo）
+
+**重新初始化数据：**
+
+```bash
+bash scripts/fix-database.sh
+```
 
 ## 常用命令
 

@@ -102,10 +102,41 @@ SITE_URL=https://your-domain.com
 
 ```
 consultations         # 咨询记录
-website_sections      # 网站板块
-theme_settings        # 主题设置
+website_sections      # 网站板块（Hero、核心优势、功能、流程、定价）
+theme_settings        # 主题设置（主题、配色、站点信息、联系方式）
 partners              # 合作品牌
 ```
+
+## 初始数据说明
+
+部署后系统会自动创建以下初始数据：
+
+### 网站板块（website_sections）
+- `hero` - 主横幅
+- `core_advantage` - 核心优势（4个）
+- `features` - 核心功能（4个）
+- `workflow` - 使用流程（4步）
+- `pricing` - 订阅方案（3个）
+
+### 主题设置（theme_settings）
+- `theme_mode` - 主题模式（默认：dark）
+- `primary_color` - 主色调（默认：#3b82f6）
+- `secondary_color` - 次要颜色（默认：#8b5cf6）
+- `accent_color` - 强调颜色（默认：#06b6d4）
+- `site_name` - 站点名称（默认：赛博生成）
+- `site_description` - 站点描述
+- `contact_email` - 联系邮箱
+- `contact_phone` - 联系电话
+
+### 合作品牌（partners）
+- 食为燕
+- Microsoft
+- Amazon
+- Apple
+- Meta
+- Tesla
+
+**注意：** 如需重新初始化这些数据，运行 `bash scripts/fix-database.sh`
 
 ## 常见问题快速修复
 

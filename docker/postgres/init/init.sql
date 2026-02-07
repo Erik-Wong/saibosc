@@ -76,31 +76,213 @@ CREATE TABLE IF NOT EXISTS partners (
 CREATE INDEX IF NOT EXISTS partners_display_order_idx ON partners(display_order);
 
 -- ================================
--- 插入示例数据（仅在表为空时）
+-- 插入完整初始数据
 -- ================================
 
--- 插入网站板块示例数据
+-- ================================
+-- 1. 网站板块数据
+-- ================================
+
+-- Hero 主横幅
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
 SELECT
     'hero',
     '赛博生成',
     '人工智能重构全球大消费品牌推广新范式',
-    '[]'::jsonb,
+    '[
+        {
+            "title": "人工智能重构全球大消费品牌推广新范式",
+            "subtitle": "赛博生成",
+            "description": "提供标准化 SaaS 解决方案，从品牌信息输入到自动投放，全流程智能化",
+            "cta": {
+                "primary": "立即开始",
+                "secondary": "了解更多"
+            }
+        }
+    ]'::jsonb,
     1,
     true
 WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'hero');
 
+-- 核心优势
 INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
 SELECT
     'core_advantage',
     '核心优势',
     '提供标准化的 SaaS 解决方案',
-    '[]'::jsonb,
+    '[
+        {
+            "icon": "🎯",
+            "title": "精准定位",
+            "description": "基于 AI 分析，精准定位目标用户群体，提升广告投放效果"
+        },
+        {
+            "icon": "🚀",
+            "title": "高效执行",
+            "description": "自动化工作流，从创意生成到投放执行，大幅提升营销效率"
+        },
+        {
+            "icon": "📊",
+            "title": "数据驱动",
+            "description": "实时数据分析，优化投放策略，持续提升 ROI"
+        },
+        {
+            "icon": "💡",
+            "title": "智能创意",
+            "description": "AI 自动生成多样化创意内容，激发品牌无限可能"
+        }
+    ]'::jsonb,
     2,
     true
 WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'core_advantage');
 
--- 插入主题设置示例数据
+-- 核心功能
+INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
+SELECT
+    'features',
+    '核心功能',
+    '全面的智能化营销工具',
+    '[
+        {
+            "icon": "🤖",
+            "title": "AI 内容生成",
+            "description": "智能生成广告文案、图片、视频等多种形式的内容",
+            "features": [
+                "文案自动生成",
+                "图片智能创作",
+                "视频自动剪辑"
+            ]
+        },
+        {
+            "icon": "📱",
+            "title": "多平台投放",
+            "description": "支持主流社交媒体和广告平台，一站式管理",
+            "features": [
+                "微信生态",
+                "抖音/快手",
+                "微博/小红书",
+                "广告投放平台"
+            ]
+        },
+        {
+            "icon": "🎨",
+            "title": "创意管理",
+            "description": "集中管理所有创意素材，快速迭代优化",
+            "features": [
+                "素材库管理",
+                "创意 A/B 测试",
+                "效果实时追踪"
+            ]
+        },
+        {
+            "icon": "📈",
+            "title": "数据分析",
+            "description": "全面的数据分析报表，洞察营销效果",
+            "features": [
+                "投放效果分析",
+                "用户画像洞察",
+                "ROI 智能优化"
+            ]
+        }
+    ]'::jsonb,
+    3,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'features');
+
+-- 使用流程
+INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
+SELECT
+    'workflow',
+    '使用流程',
+    '简单四步，开启智能营销之旅',
+    '[
+        {
+            "step": 1,
+            "title": "品牌信息输入",
+            "description": "输入品牌基本信息，系统自动学习品牌调性",
+            "icon": "📝"
+        },
+        {
+            "step": 2,
+            "title": "智能策略生成",
+            "description": "AI 分析品牌和目标用户，生成营销策略",
+            "icon": "🧠"
+        },
+        {
+            "step": 3,
+            "title": "创意内容制作",
+            "description": "自动生成多样化创意内容，快速准备物料",
+            "icon": "🎨"
+        },
+        {
+            "step": 4,
+            "title": "自动投放优化",
+            "description": "一键投放，智能优化，持续提升效果",
+            "icon": "🚀"
+        }
+    ]'::jsonb,
+    4,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'workflow');
+
+-- 订阅方案
+INSERT INTO website_sections (section_key, section_title, section_description, items, display_order, is_active)
+SELECT
+    'pricing',
+    '订阅方案',
+    '灵活的定价方案，满足不同规模企业需求',
+    '[
+        {
+            "name": "基础版",
+            "price": "¥2,999",
+            "period": "/月",
+            "description": "适合初创团队",
+            "features": [
+                "5个品牌账号",
+                "50条AI内容/月",
+                "基础数据分析",
+                "邮件支持"
+            ],
+            "popular": false
+        },
+        {
+            "name": "专业版",
+            "price": "¥8,999",
+            "period": "/月",
+            "description": "适合成长型企业",
+            "features": [
+                "20个品牌账号",
+                "500条AI内容/月",
+                "高级数据分析",
+                "多平台投放",
+                "优先技术支持"
+            ],
+            "popular": true
+        },
+        {
+            "name": "企业版",
+            "price": "¥19,999",
+            "period": "/月",
+            "description": "适合大型企业",
+            "features": [
+                "无限品牌账号",
+                "无限AI内容",
+                "企业级数据分析",
+                "全平台投放",
+                "专属客户经理",
+                "定制化服务"
+            ],
+            "popular": false
+        }
+    ]'::jsonb,
+    5,
+    true
+WHERE NOT EXISTS (SELECT 1 FROM website_sections WHERE section_key = 'pricing');
+
+-- ================================
+-- 2. 主题设置数据
+-- ================================
+
 INSERT INTO theme_settings (key, value, description)
 SELECT
     'theme_mode',
@@ -115,7 +297,52 @@ SELECT
     '主题主色调'
 WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'primary_color');
 
--- 插入合作品牌示例数据
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'secondary_color',
+    '#8b5cf6',
+    '主题次要颜色'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'secondary_color');
+
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'accent_color',
+    '#06b6d4',
+    '主题强调颜色'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'accent_color');
+
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'site_name',
+    '赛博生成',
+    '站点名称'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'site_name');
+
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'site_description',
+    '人工智能重构全球大消费品牌推广新范式',
+    '站点描述'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'site_description');
+
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'contact_email',
+    'contact@saibosc.com',
+    '联系邮箱'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'contact_email');
+
+INSERT INTO theme_settings (key, value, description)
+SELECT
+    'contact_phone',
+    '400-888-8888',
+    '联系电话'
+WHERE NOT EXISTS (SELECT 1 FROM theme_settings WHERE key = 'contact_phone');
+
+-- ================================
+-- 3. 合作品牌数据
+-- ================================
+
 INSERT INTO partners (name, logo, display_order, is_active)
 SELECT
     '食为燕',
@@ -199,7 +426,6 @@ CREATE TRIGGER update_partners_updated_at BEFORE UPDATE ON partners
 -- 显示创建结果
 -- ================================
 SELECT 'Database initialization completed!' AS message;
-SELECT COUNT(*) AS consultation_count FROM consultations;
 SELECT COUNT(*) AS website_sections_count FROM website_sections;
 SELECT COUNT(*) AS theme_settings_count FROM theme_settings;
 SELECT COUNT(*) AS partners_count FROM partners;
