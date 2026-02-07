@@ -156,7 +156,6 @@ export function ScrollIndicator() {
 export function GlowingBorder({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={cn('relative group', className)}>
-      <div className="absolute -inset-[1px] bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg blur opacity-0 group-hover:opacity-75 transition-all duration-500" />
       <div className="relative">{children}</div>
     </div>
   );
