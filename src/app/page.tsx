@@ -132,10 +132,10 @@ export default function Home() {
               </span>
             </div>
             <div className="hidden md:flex items-center gap-8">
-              {['核心功能', '核心优势', '使用流程', '订阅方案'].map((item, index) => (
+              {['核心功能', '核心优势', '使用流程', '订阅方案', '合作品牌'].map((item, index) => (
                 <a
                   key={item}
-                  href={`#${['features', 'advantages', 'workflow', 'pricing'][index]}`}
+                  href={`#${['features', 'advantages', 'workflow', 'pricing', 'partners'][index]}`}
                   className={`text-sm ${themeStyles.textSecondary} hover:text-cyan-600 transition-all duration-300 hover:scale-105 relative group`}
                 >
                   {item}
@@ -424,6 +424,42 @@ export default function Home() {
               </CyberButton>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Partners */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal direction="up" className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">合作品牌</h2>
+            <p className={`${themeStyles.textSecondary} max-w-2xl mx-auto`}>与行业领先企业携手，共创品牌推广新未来</p>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={100}>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {[
+                { name: '苏州志恒', icon: 'Z', color: 'from-cyan-500 to-blue-500' },
+                { name: '上海希咖', icon: 'X', color: 'from-purple-500 to-pink-500' },
+                { name: '中原金服', icon: 'J', color: 'from-amber-500 to-orange-500' },
+                { name: '万联直播', icon: 'W', color: 'from-red-500 to-rose-500' },
+                { name: '善集坊', icon: 'S', color: 'from-green-500 to-emerald-500' },
+                { name: '食为燕', icon: 'Y', color: 'from-teal-500 to-cyan-500' },
+                { name: '雅葆生物', icon: 'B', color: 'from-indigo-500 to-purple-500' },
+                { name: '胜战生物', icon: 'V', color: 'from-blue-500 to-indigo-500' }
+              ].map((brand, index) => (
+                <div key={index} className="group cursor-pointer">
+                  <div className={`bg-gradient-to-br ${brand.color} bg-opacity-10 border border-slate-800 rounded-xl p-8 hover:border-opacity-50 hover:shadow-[0_10px_40px_rgba(6,182,212,0.2)] hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-center h-32`}>
+                    <div className={`text-4xl font-bold bg-gradient-to-r ${brand.color} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                      {brand.icon}
+                    </div>
+                    <div className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
+                      {brand.name}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
