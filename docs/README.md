@@ -23,43 +23,9 @@
 | [SCRIPTS_GUIDE.md](./SCRIPTS_GUIDE.md) | 脚本使用指南 | 了解所有脚本功能 |
 | [CHEATSHEET.md](./CHEATSHEET.md) | 快速参考卡片 | 快速查找命令 |
 
-## 快速诊断
-
-遇到问题？先运行诊断脚本：
-
-```bash
-bash scripts/diagnose.sh
-```
-
-这个脚本会检查：
-- Docker 环境
-- 容器状态
-- 应用健康
-- 端口占用
-- SSL 证书
-- 数据库数据
-
 ## 快速修复
 
-### 502 错误
-
-**问题：** 访问网站时出现 502 Bad Gateway 错误
-
-**解决方案：**
-
-```bash
-# 切换到 HTTP 模式
-bash scripts/switch-nginx-mode.sh http
-
-# 或重启 Nginx
-docker compose restart nginx
-```
-
-### 数据库问题
-
-**问题：** 数据库连接失败、表不存在、数据缺失
-
-**解决方案：**
+遇到问题？只需运行：
 
 ```bash
 # 智能模式：检查并补充缺失的数据（不会删除现有数据，推荐）
@@ -68,6 +34,13 @@ bash scripts/fix-database.sh
 # 强制模式：删除所有数据并重新初始化（会删除所有数据，谨慎使用）
 bash scripts/fix-database.sh --force
 ```
+
+这个命令可以解决所有数据库问题，包括：
+- 表不存在（如 partners 表）
+- 数据库连接失败
+- 数据初始化问题
+- 初始数据缺失
+- 后台管理模块显示空数据
 
 ## 初始数据说明
 

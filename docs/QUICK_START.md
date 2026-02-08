@@ -58,13 +58,6 @@ bash scripts/fix-database.sh
 
 ## 日常运维
 
-### 快速诊断
-
-```bash
-# 运行快速诊断，检查项目状态
-bash scripts/diagnose.sh
-```
-
 ### 查看状态
 
 ```bash
@@ -90,28 +83,6 @@ bash scripts/deploy.sh down
 ```
 
 ## 故障修复
-
-### 502 错误（Nginx 无法连接到应用）
-
-**问题：** 访问网站时出现 502 Bad Gateway 错误
-
-**原因：** Nginx 配置中启用了 HTTPS，但没有 SSL 证书文件
-
-**解决方案：**
-
-```bash
-# 方法 1：使用快捷脚本切换到 HTTP 模式（推荐）
-bash scripts/switch-nginx-mode.sh http
-
-# 方法 2：重启 Nginx 服务
-docker compose restart nginx
-```
-
-**说明：** 默认配置已切换为 HTTP 模式，可以直接通过 http://localhost 访问。如果需要 HTTPS，请先配置 SSL 证书，然后运行：
-
-```bash
-bash scripts/switch-nginx-mode.sh https
-```
 
 ### 数据库问题（最常见）
 
