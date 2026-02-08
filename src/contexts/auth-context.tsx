@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 
 interface User {
   id: string;
@@ -24,6 +25,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const pathname = usePathname();
 
   const checkAuth = async () => {
     try {
@@ -43,8 +45,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    checkAuth();
-  }, []);
+    // 只在非登录页面检查登录状态
+    if (pathname !== '/admin/login') {
+      checkAuth();
+    } else {
+      setLoading(false);
+    }
+  }, [pathname]);
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {

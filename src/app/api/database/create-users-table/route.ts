@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
     // 插入初始管理员账号（如果不存在）
     const checkUserSQL = `SELECT COUNT(*) as count FROM users WHERE username = 'admin';`;
     const checkResult = await db.execute(checkUserSQL);
-    const userCount = parseInt(checkResult.rows[0]?.count || '0');
+    const userCount = parseInt(String(checkResult.rows[0]?.count || '0'));
 
     if (userCount === 0) {
       // 创建默认管理员账号
@@ -121,7 +121,7 @@ export async function GET(request: NextRequest) {
       // 获取用户数
       const countSQL = `SELECT COUNT(*) as count FROM users;`;
       const countResult = await db.execute(countSQL);
-      const count = parseInt(countResult.rows[0]?.count || '0');
+      const count = parseInt(String(countResult.rows[0]?.count || '0'));
 
       return NextResponse.json({
         success: true,

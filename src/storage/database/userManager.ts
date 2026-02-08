@@ -16,7 +16,7 @@ export class UserManager {
    * 根据用户名查找用户
    */
   async findByUsername(username: string): Promise<User | null> {
-    const db = getDb();
+    const db = await getDb();
     const result = await db
       .select()
       .from(users)
@@ -29,7 +29,7 @@ export class UserManager {
    * 根据ID查找用户
    */
   async findById(id: string): Promise<User | null> {
-    const db = getDb();
+    const db = await getDb();
     const result = await db
       .select()
       .from(users)
@@ -42,7 +42,7 @@ export class UserManager {
    * 创建用户
    */
   async createUser(data: InsertUser): Promise<User> {
-    const db = getDb();
+    const db = await getDb();
     const result = await db
       .insert(users)
       .values(data)
@@ -54,7 +54,7 @@ export class UserManager {
    * 更新用户
    */
   async updateUser(id: string, data: UpdateUser): Promise<User | null> {
-    const db = getDb();
+    const db = await getDb();
     const result = await db
       .update(users)
       .set(data)
@@ -67,7 +67,7 @@ export class UserManager {
    * 删除用户
    */
   async deleteUser(id: string): Promise<boolean> {
-    const db = getDb();
+    const db = await getDb();
     const result = await db
       .delete(users)
       .where(eq(users.id, id))
@@ -83,7 +83,7 @@ export class UserManager {
     page?: number;
     limit?: number;
   }): Promise<{ users: User[]; total: number }> {
-    const db = getDb();
+    const db = await getDb();
     const { keyword = '', page = 1, limit = 20 } = options;
     const offset = (page - 1) * limit;
 
@@ -121,7 +121,7 @@ export class UserManager {
    * 获取所有用户
    */
   async getAllUsers(): Promise<User[]> {
-    const db = getDb();
+    const db = await getDb();
     return db
       .select()
       .from(users)

@@ -7,17 +7,18 @@ import { Loader2 } from 'lucide-react';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
+  skip?: boolean;
 }
 
-export function ProtectedRoute({ children }: ProtectedRouteProps) {
+export function ProtectedRoute({ children, skip = false }: ProtectedRouteProps) {
   const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!skip && !loading && !user) {
       router.push('/admin/login');
     }
-  }, [user, loading, router]);
+  }, [user, loading, router, skip]);
 
   if (loading) {
     return (
@@ -27,7 +28,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     );
   }
 
-  if (!user) {
+  if (!skip && !user) {
     return null;
   }
 
