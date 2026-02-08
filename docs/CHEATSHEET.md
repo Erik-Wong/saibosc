@@ -1,5 +1,12 @@
 # 快速参考卡片
 
+## 快速诊断
+
+```bash
+# 运行快速诊断，检查项目状态
+bash scripts/diagnose.sh
+```
+
 ## 一键修复
 
 ```bash
@@ -145,6 +152,7 @@ partners              # 合作品牌
 
 | 问题 | 解决方案 |
 |------|----------|
+| 502 错误（Nginx 无法连接到应用） | `docker compose restart nginx` 或 `bash scripts/switch-nginx-mode.sh http` |
 | 数据库问题（表不存在、数据缺失、连接失败等） | `bash scripts/fix-database.sh` |
 | 需要重置所有数据为默认值 | `bash scripts/fix-database.sh --force` |
 | 应用无法启动 | `docker compose logs app` |
