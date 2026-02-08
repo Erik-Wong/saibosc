@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/storage/database';
+import { getDb } from 'coze-coding-dev-sdk';
 import { users } from '@/storage/database/shared/schema';
 import { eq } from 'drizzle-orm';
 import { verifyPassword, hashPassword } from '@/lib/password';
@@ -23,6 +23,9 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       );
     }
+
+    // 获取数据库连接
+    const db = await getDb();
 
     // 查询用户
     const userResult = await db

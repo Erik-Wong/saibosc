@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/storage/database';
+import { getDb } from 'coze-coding-dev-sdk';
 import { users } from '@/storage/database/shared/schema';
 import { eq } from 'drizzle-orm';
 import { cookies } from 'next/headers';
@@ -15,6 +15,9 @@ export async function GET() {
         { status: 401 }
       );
     }
+
+    // 获取数据库连接
+    const db = await getDb();
 
     // 查询用户
     const userResult = await db

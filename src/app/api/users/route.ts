@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/storage/database';
+import { getDb } from 'coze-coding-dev-sdk';
 import { users } from '@/storage/database/shared/schema';
 import { cookies } from 'next/headers';
 import { eq, like, or } from 'drizzle-orm';
@@ -16,6 +16,9 @@ export async function GET(request: NextRequest) {
         { status: 401 }
       );
     }
+
+    // 获取数据库连接
+    const db = await getDb();
 
     // 检查当前用户权限
     const currentUserResult = await db
@@ -95,6 +98,9 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       );
     }
+
+    // 获取数据库连接
+    const db = await getDb();
 
     // 检查当前用户权限
     const currentUserResult = await db

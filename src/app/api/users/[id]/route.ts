@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/storage/database';
+import { getDb } from 'coze-coding-dev-sdk';
 import { users } from '@/storage/database/shared/schema';
 import { cookies } from 'next/headers';
 import { eq } from 'drizzle-orm';
@@ -29,6 +29,9 @@ export async function PUT(
         { status: 401 }
       );
     }
+
+    // 获取数据库连接
+    const db = await getDb();
 
     // 检查当前用户权限
     const currentUserResult = await db
@@ -123,6 +126,9 @@ export async function DELETE(
         { status: 401 }
       );
     }
+
+    // 获取数据库连接
+    const db = await getDb();
 
     // 检查当前用户权限
     const currentUserResult = await db
