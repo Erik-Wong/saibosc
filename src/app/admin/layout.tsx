@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { ProtectedRoute } from '@/components/protected-route';
 
 export default function AdminLayout({
   children,
@@ -16,8 +17,10 @@ export default function AdminLayout({
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white !important">
-      {children}
-    </div>
+    <ProtectedRoute>
+      <div className="min-h-screen bg-slate-950 text-white !important">
+        {children}
+      </div>
+    </ProtectedRoute>
   );
 }

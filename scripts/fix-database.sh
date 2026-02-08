@@ -101,6 +101,7 @@ declare -A MIN_RECORDS=(
     ["website_sections"]=5
     ["theme_settings"]=8
     ["partners"]=6
+    ["users"]=1
 )
 
 # 步骤 1: 停止现有服务

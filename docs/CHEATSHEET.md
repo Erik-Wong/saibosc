@@ -108,6 +108,7 @@ consultations         # 咨询记录
 website_sections      # 网站板块（Hero、核心优势、功能、流程、定价）
 theme_settings        # 主题设置（主题、配色、站点信息、联系方式）
 partners              # 合作品牌
+users                 # 用户管理（管理员账号）
 ```
 
 ## 初始数据说明

@@ -76,6 +76,23 @@ CREATE TABLE IF NOT EXISTS partners (
 CREATE INDEX IF NOT EXISTS partners_display_order_idx ON partners(display_order);
 
 -- ================================
+-- users 表（用户管理）
+-- ================================
+CREATE TABLE IF NOT EXISTS users (
+    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid(),
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    role VARCHAR(20) DEFAULT 'admin' NOT NULL,
+    is_active BOOLEAN DEFAULT true NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE
+);
+
+-- 创建索引
+CREATE INDEX IF NOT EXISTS users_username_idx ON users(username);
+
+-- ================================
 -- 插入完整初始数据
 -- 使用 INSERT ... ON CONFLICT DO NOTHING 避免重复插入
 -- ================================
@@ -380,6 +397,19 @@ DROP TRIGGER IF EXISTS update_partners_updated_at ON partners;
 CREATE TRIGGER update_partners_updated_at BEFORE UPDATE ON partners
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+-- 为 users 表创建触发器
+DROP TRIGGER IF EXISTS update_users_updated_at ON users;
+CREATE TRIGGER update_users_updated_at BEFORE UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- ================================
+-- 插入初始管理员账号
+-- ================================
+-- 默认管理员账号：admin / admin123
+INSERT INTO users (username, password, email, role, is_active)
+VALUES ('admin', '$2b$10$MfSuWaaYRvshp1VJUHTfDeWYw3qD/iADEcSUeBHLqF7V7nHzYfOhi', 'admin@saibosc.com', 'admin', true)
+ON CONFLICT (username) DO NOTHING;
+
 -- ================================
 -- 显示创建结果
 -- ================================
@@ -387,3 +417,4 @@ SELECT 'Database initialization completed!' AS message;
 SELECT COUNT(*) AS website_sections_count FROM website_sections;
 SELECT COUNT(*) AS theme_settings_count FROM theme_settings;
 SELECT COUNT(*) AS partners_count FROM partners;
+SELECT COUNT(*) AS users_count FROM users;

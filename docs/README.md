@@ -61,6 +61,12 @@ bash scripts/fix-database.sh --force
 ### 合作品牌（partners）
 - 6个示例品牌（可在管理平台上传Logo）
 
+### 初始管理员账号（users）
+- 用户名：admin
+- 密码：admin123
+- 角色：管理员
+- 邮箱：admin@saibosc.com
+
 **重新初始化数据：**
 
 ```bash
@@ -70,6 +76,20 @@ bash scripts/fix-database.sh
 # 强制模式：删除所有数据并重新初始化（会删除所有数据，谨慎使用）
 bash scripts/fix-database.sh --force
 ```
+
+## 后台管理
+
+### 访问管理平台
+- 管理平台：http://localhost/admin
+- 默认账号：admin / admin123
+
+### 管理功能
+- **咨询管理**：查看和处理客户咨询
+- **内容管理**：编辑网站各个板块的内容
+- **主题管理**：配置网站主题和配色
+- **合作品牌**：管理合作伙伴Logo和信息
+- **数据管理**：初始化和修复数据库
+- **用户管理**：管理管理员账号和密码
 
 ## 常用命令
 

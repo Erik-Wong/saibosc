@@ -63,6 +63,20 @@ export const partners = pgTable("partners", {
 	index("partners_display_order_idx").using("btree", table.displayOrder.asc().nullsLast().op("int4_ops")),
 ]);
 
+export const users = pgTable("users", {
+	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
+	username: varchar({ length: 50 }).notNull(),
+	password: varchar({ length: 255 }).notNull(),
+	email: varchar({ length: 255 }),
+	role: varchar({ length: 20 }).default('admin').notNull(),
+	isActive: boolean("is_active").default(true).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true, mode: 'string' }),
+}, (table) => [
+	index("users_username_idx").using("btree", table.username.asc().nullsLast().op("text_ops")),
+	unique("users_username_unique").on(table.username),
+]);
+
 // 使用 createSchemaFactory 配置 date coercion
 const { createInsertSchema: createCoercedInsertSchema } = createSchemaFactory({
   coerce: { date: true },
@@ -150,6 +164,28 @@ export const updatePartnerSchema = createCoercedInsertSchema(
   })
   .partial();
 
+// Zod schemas for validation - 用户
+export const insertUserSchema = createCoercedInsertSchema(
+  users
+).pick({
+  username: true,
+  password: true,
+  email: true,
+  role: true,
+  isActive: true,
+});
+
+export const updateUserSchema = createCoercedInsertSchema(
+  users
+)
+  .pick({
+    password: true,
+    email: true,
+    role: true,
+    isActive: true,
+  })
+  .partial();
+
 // TypeScript types
 export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
@@ -166,3 +202,7 @@ export type UpdateThemeSetting = z.infer<typeof updateThemeSettingSchema>;
 export type Partner = typeof partners.$inferSelect;
 export type InsertPartner = z.infer<typeof insertPartnerSchema>;
 export type UpdatePartner = z.infer<typeof updatePartnerSchema>;
+
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type UpdateUser = z.infer<typeof updateUserSchema>;

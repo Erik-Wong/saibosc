@@ -10,8 +10,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, ArrowLeft, Upload, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, ArrowLeft, Upload, X, LogOut, Users, User } from 'lucide-react';
 import { ContentItemEditor } from '@/components/content-item-editor';
+import { UsersManagement } from '@/components/users-management';
+import { useAuth } from '@/contexts/auth-context';
+import { toast } from 'sonner';
 
 interface Consultation {
   id: string;
@@ -68,6 +71,18 @@ const sectionLabels = {
 };
 
 export default function AdminPage() {
+  const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    if (!confirm('确定要退出登录吗？')) {
+      return;
+    }
+
+    await logout();
+    toast.success('已退出登录');
+    window.location.href = '/admin/login';
+  };
+
   const [activeTab, setActiveTab] = useState('consultations');
 
   // 咨询数据状态
@@ -663,6 +678,21 @@ export default function AdminPage() {
             </div>
             <h1 className="text-3xl font-bold text-white">管理平台</h1>
           </div>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 text-slate-400">
+              <User className="w-4 h-4" />
+              <span className="text-sm">{user?.username}</span>
+            </div>
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              size="sm"
+              className="bg-red-600/20 border-red-600/60 text-red-400 hover:bg-red-600/30 hover:text-red-300"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              退出登录
+            </Button>
+          </div>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
@@ -701,6 +731,13 @@ export default function AdminPage() {
             >
               <Settings className="w-4 h-4 mr-2" />
               数据管理
+            </TabsTrigger>
+            <TabsTrigger
+              value="users"
+              className="!text-white opacity-80 hover:!opacity-100 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:opacity-100 transition-all duration-300 !font-semibold"
+            >
+              <Users className="w-4 h-4 mr-2" />
+              用户管理
             </TabsTrigger>
           </TabsList>
 
@@ -1579,6 +1616,11 @@ export default function AdminPage() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* 用户管理标签页 */}
+          <TabsContent value="users" className="space-y-6">
+            <UsersManagement />
           </TabsContent>
         </Tabs>
       </div>
