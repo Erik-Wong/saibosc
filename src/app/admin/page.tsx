@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ChevronLeft, ChevronRight, Search, Edit, Trash2, Clock, CheckCircle2, Loader2, Plus, Settings, Palette, ArrowLeft, Upload, X, LogOut, Users, User } from 'lucide-react';
 import { ContentItemEditor } from '@/components/content-item-editor';
-import { UsersManagement } from '@/components/users-management';
+import UsersManagement from '@/components/users-management';
 import { useAuth } from '@/contexts/auth-context';
 import { toast } from 'sonner';
 
