@@ -60,7 +60,10 @@ export function ContentItemEditor({
   const handleSave = () => {
     onSave({
       ...formData,
-      items: sectionKey === 'features' ? subItems.filter(i => i.trim()) : undefined,
+      // features 和 pricing 都需要保存 items（功能特性列表）
+      items: (sectionKey === 'features' || sectionKey === 'pricing')
+        ? subItems.filter(i => i.trim())
+        : undefined,
     });
   };
 

@@ -527,13 +527,31 @@ export default function AdminPage() {
       const items = selectedSectionForItems.items || [];
 
       if (selectedContentItem) {
-        // 更新现有内容项
-        const index = items.findIndex(i => i === selectedContentItem);
+        // 更新现有内容项 - 使用 id 或标题来查找
+        const index = items.findIndex((i: any) => {
+          // 如果有 id，使用 id 比较
+          if (itemData.id && i.id) {
+            return i.id === itemData.id;
+          }
+          // 否则使用标题比较
+          if (itemData.title && i.title) {
+            return i.title === selectedContentItem.title;
+          }
+          return i === selectedContentItem;
+        });
+
         if (index !== -1) {
+          // 保留原有 id（如果有）
+          if (items[index].id) {
+            itemData.id = items[index].id;
+          }
           items[index] = itemData;
         }
       } else {
-        // 添加新内容项
+        // 添加新内容项 - 生成临时 id
+        if (!itemData.id) {
+          itemData.id = `temp-${Date.now()}-${Math.random()}`;
+        }
         items.push(itemData);
       }
 
