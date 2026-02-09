@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { consultationManager } from "@/storage/database/consultationManager";
+import { notificationManager } from "@/storage/database/notificationManager";
 import { insertConsultationSchema } from "@/storage/database/shared/schema";
 
 /**
@@ -16,6 +17,14 @@ export async function POST(request: NextRequest) {
     // 创建咨询记录
     const consultation = await consultationManager.createConsultation(
       validatedData
+    );
+
+    // 创建通知
+    await notificationManager.createConsultationNotification(
+      consultation.id,
+      consultation.name,
+      consultation.phone,
+      consultation.company
     );
 
     return NextResponse.json({

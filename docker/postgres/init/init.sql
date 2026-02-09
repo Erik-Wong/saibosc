@@ -93,6 +93,23 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE INDEX IF NOT EXISTS users_username_idx ON users(username);
 
 -- ================================
+-- notifications 表（通知）
+-- ================================
+CREATE TABLE IF NOT EXISTS notifications (
+    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid(),
+    type VARCHAR(50) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    is_read BOOLEAN DEFAULT false NOT NULL,
+    related_id VARCHAR(36),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+-- 创建索引
+CREATE INDEX IF NOT EXISTS notifications_created_at_idx ON notifications(created_at DESC);
+CREATE INDEX IF NOT EXISTS notifications_is_read_idx ON notifications(is_read);
+
+-- ================================
 -- 插入完整初始数据
 -- 使用 INSERT ... ON CONFLICT DO NOTHING 避免重复插入
 -- ================================

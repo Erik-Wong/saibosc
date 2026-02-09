@@ -77,6 +77,19 @@ export const users = pgTable("users", {
 	unique("users_username_unique").on(table.username),
 ]);
 
+export const notifications = pgTable("notifications", {
+	id: varchar({ length: 36 }).default(gen_random_uuid()).primaryKey().notNull(),
+	type: varchar({ length: 50 }).notNull(),
+	title: varchar({ length: 255 }).notNull(),
+	content: text().notNull(),
+	isRead: boolean("is_read").default(false).notNull(),
+	relatedId: varchar("related_id", { length: 36 }),
+	createdAt: timestamp("created_at", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
+}, (table) => [
+	index("notifications_created_at_idx").using("btree", table.createdAt.desc().nullsLast().op("timestamptz_ops")),
+	index("notifications_is_read_idx").using("btree", table.isRead.asc().nullsLast().op("bool_ops")),
+]);
+
 // 使用 createSchemaFactory 配置 date coercion
 const { createInsertSchema: createCoercedInsertSchema } = createSchemaFactory({
   coerce: { date: true },
@@ -186,6 +199,25 @@ export const updateUserSchema = createCoercedInsertSchema(
   })
   .partial();
 
+// Zod schemas for validation - 通知
+export const insertNotificationSchema = createCoercedInsertSchema(
+  notifications
+).pick({
+  type: true,
+  title: true,
+  content: true,
+  isRead: true,
+  relatedId: true,
+});
+
+export const updateNotificationSchema = createCoercedInsertSchema(
+  notifications
+)
+  .pick({
+    isRead: true,
+  })
+  .partial();
+
 // TypeScript types
 export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
@@ -206,3 +238,7 @@ export type UpdatePartner = z.infer<typeof updatePartnerSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type UpdateUser = z.infer<typeof updateUserSchema>;
+
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type UpdateNotification = z.infer<typeof updateNotificationSchema>;

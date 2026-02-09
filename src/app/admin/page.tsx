@@ -148,6 +148,12 @@ export default function AdminPage() {
   const [homepageTheme, setHomepageTheme] = useState<'dark' | 'light'>('dark');
   const [loadingTheme, setLoadingTheme] = useState(false);
 
+  // 通知管理状态
+  const [notifications, setNotifications] = useState<any[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notificationPanelOpen, setNotificationPanelOpen] = useState(false);
+  const [loadingNotifications, setLoadingNotifications] = useState(false);
+
   // 加载咨询列表
   const loadConsultations = useCallback(async () => {
     setLoadingConsultations(true);
@@ -271,6 +277,91 @@ export default function AdminPage() {
   useEffect(() => {
     loadPartners();
   }, []);
+
+  // 加载未读通知数量
+  useEffect(() => {
+    const loadUnreadCount = async () => {
+      try {
+        const response = await fetch('/api/notifications/unread-count');
+        if (response.ok) {
+          const result = await response.json();
+          setUnreadCount(result.data || 0);
+        }
+      } catch (error) {
+        console.error('加载未读通知数量失败:', error);
+      }
+    };
+    loadUnreadCount();
+
+    // 每30秒刷新一次未读通知数量
+    const interval = setInterval(loadUnreadCount, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // 加载通知列表
+  const loadNotifications = async () => {
+    setLoadingNotifications(true);
+    try {
+      const response = await fetch('/api/notifications?limit=50');
+      const result = await response.json();
+      if (result.success) {
+        setNotifications(result.data || []);
+      }
+    } catch (error) {
+      console.error('加载通知列表失败:', error);
+    } finally {
+      setLoadingNotifications(false);
+    }
+  };
+
+  // 标记通知为已读
+  const markNotificationAsRead = async (id: string) => {
+    try {
+      const response = await fetch(`/api/notifications/${id}/read`, {
+        method: 'POST',
+      });
+      if (response.ok) {
+        setNotifications(notifications.map(n => n.id === id ? { ...n, isRead: true } : n));
+        setUnreadCount(Math.max(0, unreadCount - 1));
+      }
+    } catch (error) {
+      console.error('标记通知失败:', error);
+    }
+  };
+
+  // 标记所有通知为已读
+  const markAllNotificationsAsRead = async () => {
+    try {
+      const response = await fetch('/api/notifications/mark-all-read', {
+        method: 'POST',
+      });
+      if (response.ok) {
+        setNotifications(notifications.map(n => ({ ...n, isRead: true })));
+        setUnreadCount(0);
+      }
+    } catch (error) {
+      console.error('标记所有通知失败:', error);
+    }
+  };
+
+  // 删除通知
+  const deleteNotification = async (id: string) => {
+    try {
+      const response = await fetch(`/api/notifications/${id}`, {
+        method: 'DELETE',
+      });
+      if (response.ok) {
+        setNotifications(notifications.filter(n => n.id !== id));
+        // 如果删除的是未读通知，减少未读数量
+        const notification = notifications.find(n => n.id === id);
+        if (notification && !notification.isRead) {
+          setUnreadCount(Math.max(0, unreadCount - 1));
+        }
+      }
+    } catch (error) {
+      console.error('删除通知失败:', error);
+    }
+  };
 
   // 切换主页主题
   const handleThemeChange = async (newTheme: 'dark' | 'light') => {
@@ -679,6 +770,111 @@ export default function AdminPage() {
             <h1 className="text-3xl font-bold text-white">管理平台</h1>
           </div>
           <div className="flex items-center gap-4">
+            {/* 通知图标 */}
+            <div className="relative">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setNotificationPanelOpen(!notificationPanelOpen);
+                  if (!notificationPanelOpen) {
+                    loadNotifications();
+                  }
+                }}
+                className="bg-slate-800/50 border-2 border-slate-700 text-slate-300 hover:bg-slate-700/50 hover:text-slate-200 relative"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
+              </Button>
+
+              {/* 通知面板 */}
+              {notificationPanelOpen && (
+                <div className="absolute right-0 top-full mt-2 w-96 bg-slate-900 border-2 border-slate-700 rounded-xl shadow-2xl z-50 max-h-96 overflow-hidden">
+                  <div className="p-4 border-b border-slate-700 flex justify-between items-center">
+                    <h3 className="text-white font-semibold">通知</h3>
+                    <div className="flex gap-2">
+                      {unreadCount > 0 && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={markAllNotificationsAsRead}
+                          className="!text-xs !bg-slate-800 !border-slate-600 !text-slate-300 hover:!bg-slate-700"
+                        >
+                          全部已读
+                        </Button>
+                      )}
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setNotificationPanelOpen(false)}
+                        className="!text-xs !bg-slate-800 !border-slate-600 !text-slate-300 hover:!bg-slate-700"
+                      >
+                        关闭
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="overflow-y-auto max-h-72 scrollbar-gutter">
+                    {loadingNotifications ? (
+                      <div className="flex items-center justify-center py-8">
+                        <Loader2 className="w-6 h-6 animate-spin text-cyan-500" />
+                      </div>
+                    ) : notifications.length === 0 ? (
+                      <div className="text-center py-8 text-slate-400 text-sm">
+                        暂无通知
+                      </div>
+                    ) : (
+                      <div className="divide-y divide-slate-700">
+                        {notifications.map((notification) => (
+                          <div
+                            key={notification.id}
+                            className={`p-4 hover:bg-slate-800/50 cursor-pointer transition-colors ${
+                              !notification.isRead ? 'bg-slate-800/30' : ''
+                            }`}
+                            onClick={() => markNotificationAsRead(notification.id)}
+                          >
+                            <div className="flex justify-between items-start gap-2">
+                              <div className="flex-1">
+                                <div className="flex items-center gap-2 mb-1">
+                                  {!notification.isRead && (
+                                    <span className="w-2 h-2 bg-cyan-500 rounded-full" />
+                                  )}
+                                  <h4 className={`text-sm font-medium ${!notification.isRead ? 'text-white' : 'text-slate-300'}`}>
+                                    {notification.title}
+                                  </h4>
+                                </div>
+                                <p className="text-xs text-slate-400 whitespace-pre-line">{notification.content}</p>
+                                <p className="text-xs text-slate-500 mt-2">
+                                  {new Date(notification.createdAt).toLocaleString('zh-CN')}
+                                </p>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  deleteNotification(notification.id);
+                                }}
+                                className="!h-6 !w-6 !p-0 !text-slate-500 hover:!text-red-400 hover:!bg-red-600/10"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             <div className="flex items-center gap-2 text-slate-400">
               <User className="w-4 h-4" />
               <span className="text-sm">{user?.username}</span>

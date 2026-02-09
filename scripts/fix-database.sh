@@ -102,6 +102,7 @@ declare -A MIN_RECORDS=(
     ["theme_settings"]=8
     ["partners"]=6
     ["users"]=1
+    ["notifications"]=0
 )
 
 # 步骤 1: 停止现有服务
@@ -314,6 +315,16 @@ SELECT
     'partners',
     COUNT(*)
 FROM partners
+UNION ALL
+SELECT
+    'users',
+    COUNT(*)
+FROM users
+UNION ALL
+SELECT
+    'notifications',
+    COUNT(*)
+FROM notifications
 ORDER BY table_name;
 EOF
 else

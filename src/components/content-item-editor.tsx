@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -50,6 +50,12 @@ export function ContentItemEditor({
   const [subItems, setSubItems] = useState<string[]>(
     item?.items || ['']
   );
+
+  // 当 item 变化时，更新表单数据
+  useEffect(() => {
+    setFormData(item || {});
+    setSubItems(item?.items || ['']);
+  }, [item]);
 
   const handleSave = () => {
     onSave({
