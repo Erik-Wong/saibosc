@@ -76,7 +76,13 @@ export async function POST(request: NextRequest) {
     const cookieSecure = process.env.COOKIE_SECURE === 'true' || isProduction;
     const cookieDomain = process.env.COOKIE_DOMAIN;
 
-    console.log(`[LOGIN] 设置 Cookie - secure: ${cookieSecure}, domain: ${cookieDomain || '未设置'}`);
+    console.log(`[LOGIN] 设置 Cookie 配置:`);
+    console.log(`  - httpOnly: true`);
+    console.log(`  - secure: ${cookieSecure} (COOKIE_SECURE=${process.env.COOKIE_SECURE}, NODE_ENV=${process.env.NODE_ENV})`);
+    console.log(`  - sameSite: lax`);
+    console.log(`  - maxAge: 86400 (24小时)`);
+    console.log(`  - path: /`);
+    console.log(`  - domain: ${cookieDomain || '未设置'}`);
 
     cookieStore.set('admin_session', user.id, {
       httpOnly: true,
