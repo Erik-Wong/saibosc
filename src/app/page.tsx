@@ -523,79 +523,74 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto relative">
-            <ScrollReveal direction="left" delay={200}>
-              <Card className="bg-slate-900/60 border-slate-700 hover:border-slate-600 hover:-translate-y-2 transition-all duration-500">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-white font-semibold">基础版</CardTitle>
-                  <CardDescription className={`${themeStyles.cardDescription} font-medium`}>初创跨境品牌冷启动</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="text-3xl font-bold text-white">
-                    ¥9,999<span className="text-base text-slate-200 font-normal ml-1">/月</span>
-                  </div>
-                  <ul className="space-y-3">
-                    {['基础配置矩阵', 'AI文案/图片生成', '3大核心渠道投放', '基础数据看板', '7×24小时客服支持'].map((feature, i) => (
-                      <li key={i} className={`flex items-center gap-2 text-sm ${themeStyles.cardDescription}`}>
-                        <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <CyberButton
-                    variant="secondary"
-                    className="w-full mt-6"
-                    onClick={() => setConsultDialogOpen(true)}
-                  >
-                    选择基础版
-                  </CyberButton>
-                </CardContent>
-              </Card>
-            </ScrollReveal>
-
-            <ScrollReveal direction="right" delay={300}>
-              <GlowingBorder>
-                <Card className="bg-gradient-to-br from-cyan-950/50 to-blue-950/50 border-2 border-cyan-500/40 relative hover:-translate-y-2 hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] transition-all duration-500">
-                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white font-semibold">推荐</Badge>
-                  </div>
-                  <CardHeader>
-                    <CardTitle className="text-2xl text-white font-semibold">高级版</CardTitle>
-                    <CardDescription className={`${themeStyles.cardDescription} font-medium`}>成长期品牌多区域扩张</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="text-3xl font-bold text-white">
-                      ¥29,999<span className="text-base text-slate-200 font-normal ml-1">/月</span>
-                    </div>
-                    <ul className="space-y-3">
-                      {['全类型内容生成（含视频）', '8大主流渠道投放+达人推荐', 'AI优化报告', '用户分层+私域引流', '1对1专属培训'].map((feature, i) => (
-                        <li key={i} className={`flex items-center gap-2 text-sm ${themeStyles.cardDescription}`}>
-                          <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    <CyberButton
-                      variant="primary"
-                      className="w-full mt-6"
-                      onClick={() => setConsultDialogOpen(true)}
-                    >
-                      选择高级版
-                    </CyberButton>
-                  </CardContent>
-                </Card>
-              </GlowingBorder>
-            </ScrollReveal>
-
-            {/* 暂时隐藏浮动咨询按钮 */}
-            {/* <div className="fixed bottom-8 right-8 z-50">
-              <CyberButton
-                variant="primary"
-                onClick={() => setConsultDialogOpen(true)}
-                className="w-14 h-14 rounded-full p-0 shadow-[0_0_30px_rgba(6,182,212,0.5)] hover:shadow-[0_0_50px_rgba(6,182,212,0.7)] hover:scale-110 transition-all duration-300"
-              >
-                <MessageCircle className="w-6 h-6" />
-              </CyberButton>
-            </div> */}
+            {pricingSection?.items?.map((plan: any, index: number) => (
+              <ScrollReveal key={plan.id || index} direction={index === 0 ? 'left' : 'right'} delay={(index + 1) * 100}>
+                {plan.isRecommended ? (
+                  <GlowingBorder>
+                    <Card className="bg-gradient-to-br from-cyan-950/50 to-blue-950/50 border-2 border-cyan-500/40 relative hover:-translate-y-2 hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] transition-all duration-500">
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <Badge className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white font-semibold">推荐</Badge>
+                      </div>
+                      <CardHeader>
+                        <CardTitle className="text-2xl text-white font-semibold">{plan.title}</CardTitle>
+                        <CardDescription className={`${themeStyles.cardDescription} font-medium`}>{plan.description}</CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {plan.showPrice !== false && (
+                          <div className="text-3xl font-bold text-white">
+                            ¥{plan.price.toLocaleString()}<span className="text-base text-slate-200 font-normal ml-1">{plan.unit}</span>
+                          </div>
+                        )}
+                        <ul className="space-y-3">
+                          {plan.items?.map((feature: string, i: number) => (
+                            <li key={i} className={`flex items-center gap-2 text-sm ${themeStyles.cardDescription}`}>
+                              <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                        <CyberButton
+                          variant={plan.variant === 'primary' ? 'primary' : 'secondary'}
+                          className="w-full mt-6"
+                          onClick={() => setConsultDialogOpen(true)}
+                        >
+                          选择{plan.title}
+                        </CyberButton>
+                      </CardContent>
+                    </Card>
+                  </GlowingBorder>
+                ) : (
+                  <Card className="bg-slate-900/60 border-slate-700 hover:border-slate-600 hover:-translate-y-2 transition-all duration-500">
+                    <CardHeader>
+                      <CardTitle className="text-2xl text-white font-semibold">{plan.title}</CardTitle>
+                      <CardDescription className={`${themeStyles.cardDescription} font-medium`}>{plan.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {plan.showPrice !== false && (
+                        <div className="text-3xl font-bold text-white">
+                          ¥{plan.price.toLocaleString()}<span className="text-base text-slate-200 font-normal ml-1">{plan.unit}</span>
+                        </div>
+                      )}
+                      <ul className="space-y-3">
+                        {plan.items?.map((feature: string, i: number) => (
+                          <li key={i} className={`flex items-center gap-2 text-sm ${themeStyles.cardDescription}`}>
+                            <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                      <CyberButton
+                        variant={plan.variant === 'primary' ? 'primary' : 'secondary'}
+                        className="w-full mt-6"
+                        onClick={() => setConsultDialogOpen(true)}
+                      >
+                        选择{plan.title}
+                      </CyberButton>
+                    </CardContent>
+                  </Card>
+                )}
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>

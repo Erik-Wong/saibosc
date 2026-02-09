@@ -361,6 +361,18 @@ export function ContentItemEditor({
               </Label>
             </div>
 
+            <div className="flex items-center gap-3 py-2">
+              <Switch
+                id="showPrice"
+                checked={formData.showPrice !== false}
+                onCheckedChange={(checked) => setFormData({ ...formData, showPrice: checked })}
+              />
+              <Label htmlFor="showPrice" className="cursor-pointer text-white opacity-90">
+                显示价格
+              </Label>
+              <span className="text-xs text-slate-500">关闭后在前端不显示价格信息</span>
+            </div>
+
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <Label className="text-white opacity-90 font-medium">功能特性列表</Label>
