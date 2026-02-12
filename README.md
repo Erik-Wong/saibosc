@@ -446,9 +446,37 @@ import { formatDate } from '../../../lib/utils';
 
 ## 部署指南
 
+### 自动化部署
+
+项目支持多种自动化部署方案：
+
+| 方案 | 难度 | 适用场景 | 说明 |
+|------|------|----------|------|
+| **GitHub Actions** | ⭐⭐ | GitHub 托管项目 | 最流行，配置简单，功能强大 |
+| **GitLab CI/CD** | ⭐⭐ | GitLab 托管项目 | GitLab 内置，无需额外配置 |
+| **Webhook** | ⭐ | 任何 Git 仓库 | 最简单，需要自己运行服务器 |
+
+详细配置说明请参考：[自动化部署配置指南](./AUTO_DEPLOYMENT_GUIDE.md)
+
+#### 快速开始（Webhook 方式）
+
+```bash
+# 1. SSH 登录服务器
+ssh root@your-server-ip
+
+# 2. 运行配置脚本
+bash scripts/setup-webhook.sh
+
+# 3. 配置 GitHub/GitLab Webhook
+# URL: http://your-server-ip:8080/webhook
+# Secret: 脚本输出的 Secret 值
+```
+
+配置完成后，每次推送到 `main` 分支都会自动部署。
+
 ### Docker 部署
 
-项目支持使用 Docker 进行快速部署，详见：[快速开始指南](./docs/QUICK_START.md)
+项目支持使用 Docker 进行快速部署，详见：[首次部署指南](./FIRST_TIME_DEPLOY.md)
 
 ### 环境要求
 
@@ -550,6 +578,7 @@ docker compose ps
 
 ## 📚 文档
 
+- **[自动化部署配置指南](./AUTO_DEPLOYMENT_GUIDE.md)** - GitHub Actions、GitLab CI/CD、Webhook 配置
 - **[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)** - 解决 Cookie 值不匹配问题
 - **[首次部署指南](./FIRST_TIME_DEPLOY.md)** - 第一次部署项目的完整指南
 - **[部署文档](./README_DEPLOY.md)** - 部署相关的详细说明

@@ -12,6 +12,9 @@
 | `deploy.sh` | 部署项目 | 生产部署 |
 | `fix-database.sh` | 修复数据库 | 创建缺失的表、添加示例数据 |
 | `verify.sh` | 验证配置 | 检查环境配置 |
+| `webhook-deploy.sh` | Webhook 部署脚本 | 自动化部署（备用） |
+| `webhook-server.js` | Webhook 服务器 | 自动化部署服务器 |
+| `setup-webhook.sh` | Webhook 配置向导 | 快速配置 Webhook 服务 |
 
 ## 使用方法
 
@@ -65,6 +68,52 @@ bash scripts/verify.sh
 ```
 
 检查项目配置是否正确。
+
+---
+
+## 自动化部署
+
+项目支持三种自动化部署方案：
+
+### 1. GitHub Actions（推荐）
+
+配置步骤：
+
+1. 在 GitHub 仓库中配置 Secrets：
+   - `SERVER_HOST` - 服务器 IP
+   - `SERVER_USER` - SSH 用户名
+   - `SERVER_PORT` - SSH 端口
+   - `SSH_PRIVATE_KEY` - SSH 私钥
+   - `SERVER_URL` - 网站地址
+
+2. 推送代码到 `main` 分支即可自动部署
+
+详细说明：[自动化部署配置指南](../AUTO_DEPLOYMENT_GUIDE.md)
+
+### 2. GitLab CI/CD
+
+配置步骤：
+
+1. 在 GitLab 仓库中配置 CI/CD Variables
+
+2. 推送代码到 `main` 分支即可自动部署
+
+详细说明：[自动化部署配置指南](../AUTO_DEPLOYMENT_GUIDE.md)
+
+### 3. Webhook 自动部署（最简单）
+
+```bash
+# 在服务器上运行配置脚本
+bash scripts/setup-webhook.sh
+
+# 配置 GitHub/GitLab Webhook
+# URL: http://your-server-ip:8080/webhook
+# Secret: 脚本输出的 Secret 值
+```
+
+配置完成后，每次推送到 `main` 分支都会自动部署。
+
+详细说明：[自动化部署配置指南](../AUTO_DEPLOYMENT_GUIDE.md)
 
 ## 注意事项
 

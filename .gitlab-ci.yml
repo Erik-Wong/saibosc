@@ -1,0 +1,83 @@
+# GitLab CI/CD 配置
+# 用于自动化部署到服务器
+
+image: node:24
+
+variables:
+  NODE_ENV: production
+  DOCKER_TLS_CERTDIR: ""
+
+stages:
+  - build
+  - deploy
+
+before_script:
+  - npm install -g pnpm@9
+
+build:
+  stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm run build
+    - docker build -t saibosc-app:$CI_COMMIT_SHA -t saibosc-app:latest .
+    - docker save saibosc-app:latest | gzip > saibosc-app.tar.gz
+  artifacts:
+    paths:
+      - saibosc-app.tar.gz
+    expire_in: 1 hour
+  only:
+    - main
+    - master
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  dependencies:
+    - build
+  before_script:
+    # 安装 SSH 客户端
+    - apk add --no-cache openssh-client docker-cli
+
+    # 配置 SSH
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $SERVER_HOST >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+    # 配置 Docker context
+    - docker context create remote --docker "host=ssh://$SERVER_USER@$SERVER_HOST:$SERVER_PORT"
+    - docker context use remote
+  script:
+    - |
+      # 停止旧容器
+      ssh $SERVER_USER@$SERVER_HOST -p $SERVER_PORT "cd /root/saibosc && docker compose down || true"
+
+      # 上传 Docker 镜像
+      scp -P $SERVER_PORT saibosc-app.tar.gz $SERVER_USER@$SERVER_HOST:/tmp/
+
+      # 在服务器上加载镜像
+      ssh $SERVER_USER@$SERVER_HOST -p $SERVER_PORT "docker load < /tmp/saibosc-app.tar.gz"
+
+      # 启动服务
+      ssh $SERVER_USER@$SERVER_HOST -p $SERVER_PORT "cd /root/saibosc && docker compose up -d"
+
+      # 清理旧镜像
+      ssh $SERVER_USER@$SERVER_HOST -p $SERVER_PORT "docker image prune -af --filter 'until=72h' || true"
+
+      # 清理临时文件
+      ssh $SERVER_USER@$SERVER_HOST -p $SERVER_PORT "rm -f /tmp/saibosc-app.tar.gz"
+
+      # 检查服务状态
+      ssh $SERVER_USER@$SERVER_HOST -p $SERVER_PORT "cd /root/saibosc && docker compose ps"
+
+      echo "✅ 部署完成！"
+  only:
+    - main
+    - master
+  when: manual  # 手动触发，防止意外部署
