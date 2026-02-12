@@ -446,37 +446,36 @@ import { formatDate } from '../../../lib/utils';
 
 ## 部署指南
 
-### 自动化部署
+### 简化版自动化部署（推荐用于 1Panel）
 
-项目支持多种自动化部署方案：
+如果您使用 **1Panel** 部署项目，推荐使用简化版自动化部署方案：
 
-| 方案 | 难度 | 适用场景 | 说明 |
-|------|------|----------|------|
-| **GitHub Actions** | ⭐⭐ | GitHub 托管项目 | 最流行，配置简单，功能强大 |
-| **GitLab CI/CD** | ⭐⭐ | GitLab 托管项目 | GitLab 内置，无需额外配置 |
-| **Webhook** | ⭐ | 任何 Git 仓库 | 最简单，需要自己运行服务器 |
+- ✅ **极简配置**：只需 5 分钟完成
+- ✅ **无需构建**：利用 1Panel 的构建能力
+- ✅ **自动部署**：推送代码后自动拉取并重启
+- ✅ **支持多种重启方式**：1Panel、Docker Compose、PM2
 
-详细配置说明请参考：[自动化部署配置指南](./AUTO_DEPLOYMENT_GUIDE.md)
-
-#### 快速开始（Webhook 方式）
+**配置方法：**
 
 ```bash
-# 1. SSH 登录服务器
+# 1. 上传脚本到服务器
+scp scripts/simple-webhook.js root@your-server-ip:/www/wwwroot/saibosc/scripts/
+scp scripts/simple-webhook-setup.sh root@your-server-ip:/www/wwwroot/saibosc/scripts/
+
+# 2. SSH 登录服务器并运行配置脚本
 ssh root@your-server-ip
+cd /www/wwwroot/saibosc
+bash scripts/simple-webhook-setup.sh
 
-# 2. 运行配置脚本
-bash scripts/setup-webhook.sh
-
-# 3. 配置 GitHub/GitLab Webhook
-# URL: http://your-server-ip:8080/webhook
-# Secret: 脚本输出的 Secret 值
+# 3. 配置 GitHub Webhook
+# 按照脚本输出的说明配置
 ```
 
-配置完成后，每次推送到 `main` 分支都会自动部署。
+详细配置说明请参考：[简化版自动化部署指南](./docs/deployment/simple-auto-deploy.md)
 
 ### Docker 部署
 
-项目支持使用 Docker 进行快速部署，详见：[首次部署指南](./FIRST_TIME_DEPLOY.md)
+项目支持使用 Docker 进行快速部署，详见：[首次部署指南](./docs/deployment/first-time-deploy.md)
 
 ### 环境要求
 
@@ -583,27 +582,12 @@ docker compose ps
 ### 快速链接
 
 - **[文档中心](./docs/)** - 所有文档的索引页面
+- **[简化版自动化部署](./docs/deployment/simple-auto-deploy.md)** - 1Panel 环境的简单自动化部署
 - **[首次部署指南](./docs/deployment/first-time-deploy.md)** - 第一次部署项目
-- **[自动化部署](./docs/deployment/auto-deployment.md)** - 配置自动化部署
-- **[GitHub Actions](./docs/deployment/github-actions.md)** - GitHub Actions 快速配置
+- **[部署指南](./docs/deployment/deploy-guide.md)** - 部署相关的详细说明
 - **[Cookie 重置工具](./docs/guides/cookie-reset.md)** - 解决 Cookie 登录问题
 - **[API 参考](./docs/reference/api-reference.md)** - API 接口文档
 - **[项目结构](./docs/reference/project-structure.md)** - 项目结构说明
-
-### 部署相关
-
-- **[首次部署指南](./docs/deployment/first-time-deploy.md)** - 第一次部署项目的完整指南
-- **[部署指南](./docs/deployment/deploy-guide.md)** - 部署相关的详细说明
-- **[自动化部署](./docs/deployment/auto-deployment.md)** - GitHub Actions、GitLab CI/CD、Webhook 配置
-
-### 使用指南
-
-- **[Cookie 重置工具](./docs/guides/cookie-reset.md)** - 解决 Cookie 值不匹配问题
-
-### 参考文档
-
-- **[API 参考](./docs/reference/api-reference.md)** - API 接口文档
-- **[项目结构](./docs/reference/project-structure.md)** - 项目文件和目录结构说明
 
 ## 重要提示
 

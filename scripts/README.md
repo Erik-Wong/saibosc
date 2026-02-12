@@ -12,10 +12,8 @@
 | `deploy.sh` | 部署项目 | 生产部署 |
 | `fix-database.sh` | 修复数据库 | 创建缺失的表、添加示例数据 |
 | `verify.sh` | 验证配置 | 检查环境配置 |
-| `webhook-deploy.sh` | Webhook 部署脚本 | 自动化部署（备用） |
-| `webhook-server.js` | Webhook 服务器 | 自动化部署服务器 |
-| `setup-webhook.sh` | Webhook 配置向导 | 快速配置 Webhook 服务 |
-| `generate-ssh-key.sh` | SSH 密钥生成器 | 生成 GitHub Actions 所需的 SSH 密钥对 |
+| `simple-webhook.js` | 简化版 Webhook 服务器 | 自动化部署（1Panel 推荐） |
+| `simple-webhook-setup.sh` | 简化版 Webhook 配置向导 | 快速配置 Webhook 服务 |
 
 ## 使用方法
 
@@ -72,64 +70,34 @@ bash scripts/verify.sh
 
 ---
 
-## 自动化部署
+## 简化版自动化部署（推荐用于 1Panel）
 
-项目支持三种自动化部署方案：
+如果您使用 **1Panel** 部署项目，推荐使用简化版自动化部署方案。
 
-### 1. GitHub Actions（推荐）
-
-#### 生成 SSH 密钥对
+### 快速配置
 
 ```bash
-# 运行密钥生成脚本
-bash scripts/generate-ssh-key.sh
+# 1. 上传脚本到服务器
+scp scripts/simple-webhook.js root@your-server-ip:/www/wwwroot/saibosc/scripts/
+scp scripts/simple-webhook-setup.sh root@your-server-ip:/www/wwwroot/saibosc/scripts/
 
-# 脚本会自动：
-# 1. 生成 SSH 密钥对
-# 2. 显示公钥（用于服务器）
-# 3. 显示私钥（用于 GitHub Secrets）
-# 4. 可选择将公钥复制到服务器
+# 2. SSH 登录服务器并运行配置脚本
+ssh root@your-server-ip
+cd /www/wwwroot/saibosc
+bash scripts/simple-webhook-setup.sh
+
+# 3. 配置 GitHub Webhook
+# 按照脚本输出的说明配置
 ```
 
-#### 配置 GitHub Secrets
+### 特点
 
-1. 在 GitHub 仓库中配置 Secrets：
-   - `SERVER_HOST` - 服务器 IP
-   - `SERVER_USER` - SSH 用户名
-   - `SERVER_PORT` - SSH 端口
-   - `SSH_PRIVATE_KEY` - SSH 私钥（使用上面的私钥内容）
-   - `SERVER_URL` - 网站地址
+- ✅ 极简配置：只需 5 分钟
+- ✅ 无需构建：利用 1Panel 的构建能力
+- ✅ 自动部署：推送代码后自动拉取并重启
+- ✅ 支持多种重启方式：1Panel、Docker Compose、PM2
 
-2. 推送代码到 `main` 分支即可自动部署
-
-详细说明：
-- [GitHub Actions 快速配置指南](../GITHUB_ACTIONS_QUICK_START.md)
-- [GitHub Actions 配置检查清单](../GITHUB_ACTIONS_CHECKLIST.md)
-
-### 2. GitLab CI/CD
-
-配置步骤：
-
-1. 在 GitLab 仓库中配置 CI/CD Variables
-
-2. 推送代码到 `main` 分支即可自动部署
-
-详细说明：[自动化部署配置指南](../AUTO_DEPLOYMENT_GUIDE.md)
-
-### 3. Webhook 自动部署（最简单）
-
-```bash
-# 在服务器上运行配置脚本
-bash scripts/setup-webhook.sh
-
-# 配置 GitHub/GitLab Webhook
-# URL: http://your-server-ip:8080/webhook
-# Secret: 脚本输出的 Secret 值
-```
-
-配置完成后，每次推送到 `main` 分支都会自动部署。
-
-详细说明：[自动化部署配置指南](../AUTO_DEPLOYMENT_GUIDE.md)
+详细说明：[简化版自动化部署指南](../docs/deployment/simple-auto-deploy.md)
 
 ## 注意事项
 

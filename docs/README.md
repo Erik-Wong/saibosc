@@ -10,9 +10,7 @@
 |------|------|----------|
 | [首次部署指南](deployment/first-time-deploy.md) | 第一次部署项目的完整指南 | 新项目部署 |
 | [部署指南](deployment/deploy-guide.md) | 部署相关的详细说明 | 生产环境部署 |
-| [自动化部署](deployment/auto-deployment.md) | GitHub Actions、GitLab CI/CD、Webhook 配置 | 配置自动化部署 |
-| [GitHub Actions 快速配置](deployment/github-actions.md) | 10分钟完成 GitHub Actions 自动化部署 | GitHub 托管项目 |
-| [GitHub Actions 检查清单](deployment/github-actions-checklist.md) | 部署前配置检查清单 | 部署前验证 |
+| [简化版自动化部署](deployment/simple-auto-deploy.md) | 1Panel 环境的简单自动化部署 | 1Panel 用户推荐 |
 
 ### 📖 使用指南
 
@@ -25,24 +23,25 @@
 | 文档 | 说明 | 适用场景 |
 |------|------|----------|
 | [API 参考](reference/api-reference.md) | API 接口文档 | 开发参考 |
+| [项目结构](reference/project-structure.md) | 项目文件和目录结构 | 了解项目结构 |
 
 ## 🎯 快速开始
 
 ### 我是新用户 🆕
 
 1. **[首次部署指南](deployment/first-time-deploy.md)** - 5分钟快速部署项目
-2. **[配置自动化部署](deployment/github-actions.md)** - 配置 GitHub Actions 自动化部署
+
+### 我使用 1Panel 部署 🚀
+
+1. **[简化版自动化部署](deployment/simple-auto-deploy.md)** - 配置简单的自动化部署
+   - 只需 5 分钟配置
+   - 推送代码自动部署
+   - 无需复杂构建
 
 ### 我需要部署项目 🚀
 
 1. **[首次部署指南](deployment/first-time-deploy.md)** - 第一次部署
-2. **[自动化部署](deployment/auto-deployment.md)** - 配置自动化部署
-3. **[GitHub Actions](deployment/github-actions.md)** - GitHub Actions 配置
-
-### 我遇到问题了 🐛
-
-1. **[Cookie 重置工具](guides/cookie-reset.md)** - 解决登录问题
-2. **[自动化部署](deployment/auto-deployment.md)** - 查看故障排查部分
+2. **[部署指南](deployment/deploy-guide.md)** - 部署相关详细说明
 
 ## 🔥 一键修复
 
