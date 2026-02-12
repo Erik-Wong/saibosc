@@ -578,7 +578,12 @@ docker compose ps
 
 ## 📚 文档
 
+### 自动化部署
+- **[GitHub Actions 快速配置指南](./GITHUB_ACTIONS_QUICK_START.md)** - 10 分钟完成 GitHub Actions 自动化部署
+- **[GitHub Actions 配置检查清单](./GITHUB_ACTIONS_CHECKLIST.md)** - 部署前配置检查清单
 - **[自动化部署配置指南](./AUTO_DEPLOYMENT_GUIDE.md)** - GitHub Actions、GitLab CI/CD、Webhook 配置
+
+### 使用指南
 - **[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)** - 解决 Cookie 值不匹配问题
 - **[首次部署指南](./FIRST_TIME_DEPLOY.md)** - 第一次部署项目的完整指南
 - **[部署文档](./README_DEPLOY.md)** - 部署相关的详细说明

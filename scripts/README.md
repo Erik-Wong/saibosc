@@ -15,6 +15,7 @@
 | `webhook-deploy.sh` | Webhook 部署脚本 | 自动化部署（备用） |
 | `webhook-server.js` | Webhook 服务器 | 自动化部署服务器 |
 | `setup-webhook.sh` | Webhook 配置向导 | 快速配置 Webhook 服务 |
+| `generate-ssh-key.sh` | SSH 密钥生成器 | 生成 GitHub Actions 所需的 SSH 密钥对 |
 
 ## 使用方法
 
@@ -77,18 +78,33 @@ bash scripts/verify.sh
 
 ### 1. GitHub Actions（推荐）
 
-配置步骤：
+#### 生成 SSH 密钥对
+
+```bash
+# 运行密钥生成脚本
+bash scripts/generate-ssh-key.sh
+
+# 脚本会自动：
+# 1. 生成 SSH 密钥对
+# 2. 显示公钥（用于服务器）
+# 3. 显示私钥（用于 GitHub Secrets）
+# 4. 可选择将公钥复制到服务器
+```
+
+#### 配置 GitHub Secrets
 
 1. 在 GitHub 仓库中配置 Secrets：
    - `SERVER_HOST` - 服务器 IP
    - `SERVER_USER` - SSH 用户名
    - `SERVER_PORT` - SSH 端口
-   - `SSH_PRIVATE_KEY` - SSH 私钥
+   - `SSH_PRIVATE_KEY` - SSH 私钥（使用上面的私钥内容）
    - `SERVER_URL` - 网站地址
 
 2. 推送代码到 `main` 分支即可自动部署
 
-详细说明：[自动化部署配置指南](../AUTO_DEPLOYMENT_GUIDE.md)
+详细说明：
+- [GitHub Actions 快速配置指南](../GITHUB_ACTIONS_QUICK_START.md)
+- [GitHub Actions 配置检查清单](../GITHUB_ACTIONS_CHECKLIST.md)
 
 ### 2. GitLab CI/CD
 
