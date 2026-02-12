@@ -454,12 +454,20 @@ import { formatDate } from '../../../lib/utils';
 - ✅ **无需构建**：利用 1Panel 的构建能力
 - ✅ **自动部署**：推送代码后自动拉取并重启
 - ✅ **支持多种重启方式**：1Panel、Docker Compose、PM2
+- ✅ **双版本支持**：Python 和 Node.js 两种版本可选
+- ✅ **自动检测**：自动选择可用的运行时
 
 **配置方法：**
 
 ```bash
 # 1. 上传脚本到服务器
+# Python 版本（推荐，轻量级）
+scp scripts/simple-webhook.py root@your-server-ip:/www/wwwroot/saibosc/scripts/
+
+# 或 Node.js 版本
 scp scripts/simple-webhook.js root@your-server-ip:/www/wwwroot/saibosc/scripts/
+
+# 配置脚本（必须）
 scp scripts/simple-webhook-setup.sh root@your-server-ip:/www/wwwroot/saibosc/scripts/
 
 # 2. SSH 登录服务器并运行配置脚本
@@ -469,6 +477,25 @@ bash scripts/simple-webhook-setup.sh
 
 # 3. 配置 GitHub Webhook
 # 按照脚本输出的说明配置
+```
+
+**版本选择：**
+
+脚本会自动检测可用的运行时：
+- 如果只有 Python3 → 自动使用 Python 版本
+- 如果只有 Node.js → 自动使用 Node.js 版本
+- 如果两者都有 → 提示你选择
+
+**手动指定版本：**
+
+```bash
+# 强制使用 Python 版本
+export USE_PYTHON=true
+bash scripts/simple-webhook-setup.sh
+
+# 强制使用 Node.js 版本
+export USE_PYTHON=false
+bash scripts/simple-webhook-setup.sh
 ```
 
 详细配置说明请参考：[简化版自动化部署指南](./docs/deployment/simple-auto-deploy.md)
@@ -583,6 +610,7 @@ docker compose ps
 
 - **[文档中心](./docs/)** - 所有文档的索引页面
 - **[简化版自动化部署](./docs/deployment/simple-auto-deploy.md)** - 1Panel 环境的简单自动化部署
+- **[Webhook 运行时选择指南](./docs/deployment/webhook-runtime-guide.md)** - 选择 Python 或 Node.js 版本
 - **[首次部署指南](./docs/deployment/first-time-deploy.md)** - 第一次部署项目
 - **[部署指南](./docs/deployment/deploy-guide.md)** - 部署相关的详细说明
 - **[Cookie 重置工具](./docs/guides/cookie-reset.md)** - 解决 Cookie 登录问题

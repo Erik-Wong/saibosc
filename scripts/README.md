@@ -12,7 +12,8 @@
 | `deploy.sh` | 部署项目 | 生产部署 |
 | `fix-database.sh` | 修复数据库 | 创建缺失的表、添加示例数据 |
 | `verify.sh` | 验证配置 | 检查环境配置 |
-| `simple-webhook.js` | 简化版 Webhook 服务器 | 自动化部署（1Panel 推荐） |
+| `simple-webhook.py` | 简化版 Webhook 服务器（Python 版本） | 自动化部署（推荐） |
+| `simple-webhook.js` | 简化版 Webhook 服务器（Node.js 版本） | 自动化部署 |
 | `simple-webhook-setup.sh` | 简化版 Webhook 配置向导 | 快速配置 Webhook 服务 |
 
 ## 使用方法
@@ -78,7 +79,13 @@ bash scripts/verify.sh
 
 ```bash
 # 1. 上传脚本到服务器
+# Python 版本（推荐，轻量级）
+scp scripts/simple-webhook.py root@your-server-ip:/www/wwwroot/saibosc/scripts/
+
+# 或 Node.js 版本
 scp scripts/simple-webhook.js root@your-server-ip:/www/wwwroot/saibosc/scripts/
+
+# 配置脚本（必须）
 scp scripts/simple-webhook-setup.sh root@your-server-ip:/www/wwwroot/saibosc/scripts/
 
 # 2. SSH 登录服务器并运行配置脚本
@@ -90,12 +97,33 @@ bash scripts/simple-webhook-setup.sh
 # 按照脚本输出的说明配置
 ```
 
+### 版本选择
+
+脚本会自动检测可用的运行时：
+- ✅ 如果只有 Python3 → 自动使用 Python 版本
+- ✅ 如果只有 Node.js → 自动使用 Node.js 版本
+- ✅ 如果两者都有 → 提示你选择
+
+**手动指定版本：**
+
+```bash
+# 强制使用 Python 版本
+export USE_PYTHON=true
+bash scripts/simple-webhook-setup.sh
+
+# 强制使用 Node.js 版本
+export USE_PYTHON=false
+bash scripts/simple-webhook-setup.sh
+```
+
 ### 特点
 
 - ✅ 极简配置：只需 5 分钟
 - ✅ 无需构建：利用 1Panel 的构建能力
 - ✅ 自动部署：推送代码后自动拉取并重启
 - ✅ 支持多种重启方式：1Panel、Docker Compose、PM2
+- ✅ 双版本支持：Python 和 Node.js 两种版本可选
+- ✅ 自动检测：自动选择可用的运行时
 
 详细说明：[简化版自动化部署指南](../docs/deployment/simple-auto-deploy.md)
 

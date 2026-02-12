@@ -11,6 +11,7 @@
 | [首次部署指南](deployment/first-time-deploy.md) | 第一次部署项目的完整指南 | 新项目部署 |
 | [部署指南](deployment/deploy-guide.md) | 部署相关的详细说明 | 生产环境部署 |
 | [简化版自动化部署](deployment/simple-auto-deploy.md) | 1Panel 环境的简单自动化部署 | 1Panel 用户推荐 |
+| [Webhook 运行时选择指南](deployment/webhook-runtime-guide.md) | 选择 Python 或 Node.js 版本 | 运行时安装问题 |
 
 ### 📖 使用指南
 
