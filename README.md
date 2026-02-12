@@ -578,15 +578,32 @@ docker compose ps
 
 ## 📚 文档
 
-### 自动化部署
-- **[GitHub Actions 快速配置指南](./GITHUB_ACTIONS_QUICK_START.md)** - 10 分钟完成 GitHub Actions 自动化部署
-- **[GitHub Actions 配置检查清单](./GITHUB_ACTIONS_CHECKLIST.md)** - 部署前配置检查清单
-- **[自动化部署配置指南](./AUTO_DEPLOYMENT_GUIDE.md)** - GitHub Actions、GitLab CI/CD、Webhook 配置
+完整的文档请访问 [docs/](./docs/) 目录。
+
+### 快速链接
+
+- **[文档中心](./docs/)** - 所有文档的索引页面
+- **[首次部署指南](./docs/deployment/first-time-deploy.md)** - 第一次部署项目
+- **[自动化部署](./docs/deployment/auto-deployment.md)** - 配置自动化部署
+- **[GitHub Actions](./docs/deployment/github-actions.md)** - GitHub Actions 快速配置
+- **[Cookie 重置工具](./docs/guides/cookie-reset.md)** - 解决 Cookie 登录问题
+- **[API 参考](./docs/reference/api-reference.md)** - API 接口文档
+- **[项目结构](./docs/reference/project-structure.md)** - 项目结构说明
+
+### 部署相关
+
+- **[首次部署指南](./docs/deployment/first-time-deploy.md)** - 第一次部署项目的完整指南
+- **[部署指南](./docs/deployment/deploy-guide.md)** - 部署相关的详细说明
+- **[自动化部署](./docs/deployment/auto-deployment.md)** - GitHub Actions、GitLab CI/CD、Webhook 配置
 
 ### 使用指南
-- **[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)** - 解决 Cookie 值不匹配问题
-- **[首次部署指南](./FIRST_TIME_DEPLOY.md)** - 第一次部署项目的完整指南
-- **[部署文档](./README_DEPLOY.md)** - 部署相关的详细说明
+
+- **[Cookie 重置工具](./docs/guides/cookie-reset.md)** - 解决 Cookie 值不匹配问题
+
+### 参考文档
+
+- **[API 参考](./docs/reference/api-reference.md)** - API 接口文档
+- **[项目结构](./docs/reference/project-structure.md)** - 项目文件和目录结构说明
 
 ## 重要提示
 
