@@ -235,6 +235,27 @@ coze dev
 
 开发服务器支持热更新，修改代码后页面会自动刷新。
 
+### 管理员账号
+
+项目已预置管理员账号，用于访问管理后台：
+
+- **用户名**: `admin`
+- **密码**: `admin123`
+- **管理后台地址**: `/admin`
+- **登录页面**: `/admin/login`
+
+首次登录后，建议立即修改密码。
+
+### 诊断工具
+
+项目提供可视化的诊断工具，帮助解决常见问题：
+
+| 工具 | 地址 | 功能 |
+|------|------|------|
+| Cookie 重置工具 | `/reset-cookie` | 解决 Cookie 值不匹配问题 |
+| 认证诊断 | `/debug/auth` | 查看登录状态和 Cookie 信息 |
+| Cookie 诊断 | `/debug/cookies` | 详细的 Cookie 调试信息 |
+
 ### 构建生产版本
 
 ```bash
@@ -487,7 +508,32 @@ bash scripts/fix-database.sh
 bash scripts/fix-database.sh
 ```
 
-### 问题 3：部署后遇到错误
+### 问题 3：登录后提示"Cookie 值不匹配"
+
+**错误信息：** `Cookie 值不匹配，请重新登录`
+
+**原因：** 浏览器中的 Cookie 值与数据库中的用户 ID 不一致。
+
+**快速修复（推荐使用可视化工具）：**
+
+1. 访问 **Cookie 重置工具**：`https://你的域名/reset-cookie`
+2. 按页面指引操作：
+   - 清除浏览器 Cookie（F12 → Application → Cookies）
+   - 关闭所有浏览器窗口
+   - 点击"清除服务器端 Cookie"按钮
+   - 重新登录
+
+详细说明请参考：[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)
+
+**备用方法（命令行）：**
+
+```bash
+# 1. 清除服务器端 Cookie（如需要）
+# 2. 清除浏览器 Cookie（F12 → Application → Cookies）
+# 3. 重新登录
+```
+
+### 问题 4：部署后遇到错误
 
 **快速修复：**
 
@@ -504,9 +550,9 @@ docker compose ps
 
 ## 📚 文档
 
-- **[快速开始](./docs/QUICK_START.md)** - 首次部署和日常运维
-- **[脚本使用指南](./docs/SCRIPTS_GUIDE.md)** - 所有部署脚本的使用方法
-- **[快速参考卡片](./docs/CHEATSHEET.md)** - 常用命令速查表
+- **[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)** - 解决 Cookie 值不匹配问题
+- **[首次部署指南](./FIRST_TIME_DEPLOY.md)** - 第一次部署项目的完整指南
+- **[部署文档](./README_DEPLOY.md)** - 部署相关的详细说明
 
 ## 重要提示
 
@@ -520,23 +566,20 @@ docker compose ps
 
 ## 项目维护
 
-### 代码清理
+### 可用脚本
 
-项目提供了自动清理脚本，用于清理临时文件、重复文档和优化项目结构：
+项目提供以下实用脚本：
 
 ```bash
-# 执行清理脚本
-bash scripts/cleanup.sh
+# 修复数据库（创建缺失的表、添加示例数据）
+bash scripts/fix-database.sh
+
+# 清理项目（删除临时文件、缓存）
+bash scripts/clean.sh
+
+# 部署项目
+bash scripts/deploy.sh
+
+# 验证配置
+bash scripts/verify.sh
 ```
-
-**清理内容包括：**
-- TypeScript 编译缓存文件
-- Next.js 环境类型定义文件
-- 重复的文档文件
-- 重复的 API 端点
-- 临时导出文件
-
-**注意事项：**
-- 清理脚本不会删除任何源代码或业务逻辑
-- 删除的文件会在需要时自动重新生成
-- 建议定期执行以保持项目整洁

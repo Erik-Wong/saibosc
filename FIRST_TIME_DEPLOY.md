@@ -35,56 +35,52 @@
 
 ---
 
-## 步骤 1: 准备部署包（在本地）
+## 步骤 1: 准备项目（在本地）
 
-### 1.1 进入项目目录
+### 1.1 确认项目状态
 
 ```bash
 cd /path/to/saibosc
+
+# 确认依赖已安装
+pnpm install
+
+# 测试本地运行
+pnpm run build
 ```
 
-### 1.2 运行准备脚本
+### 1.2 创建部署包
 
 ```bash
-bash scripts/prepare-deploy.sh
-```
-
-这会创建一个部署包：`saibosc-deploy-YYYYMMDD-HHMMSS.tar.gz`
-
-### 1.3 确认文件
-
-```bash
-ls -lh saibosc-deploy-*.tar.gz
+# 打包项目（排除 node_modules 和其他不需要的文件）
+tar -czf saibosc-deploy.tar.gz \
+  --exclude='node_modules' \
+  --exclude='.next' \
+  --exclude='*.log' \
+  --exclude='.git' \
+  .
 ```
 
 ---
 
 ## 步骤 2: 上传到服务器
 
-### 方式 A: 使用 SCP（推荐）
+### 使用 SCP 上传
 
 ```bash
-scp saibosc-deploy-*.tar.gz root@your-server-ip:/root/
+scp saibosc-deploy.tar.gz root@your-server-ip:/root/
 ```
 
 **示例：**
 ```bash
-scp saibosc-deploy-20240101-120000.tar.gz root@192.168.1.100:/root/
+scp saibosc-deploy.tar.gz root@192.168.1.100:/root/
 ```
 
-### 方式 B: 使用快速部署脚本
+### 使用 SFTP 上传（图形界面）
 
-```bash
-bash deploy-to-server.sh
-```
-
-按提示输入服务器信息，脚本会自动上传。
-
-### 方式 C: 直接上传目录
-
-```bash
-scp -r . root@your-server-ip:/root/saibosc
-```
+1. 打开 SFTP 客户端（如 FileZilla）
+2. 连接到服务器
+3. 上传 `saibosc-deploy.tar.gz` 到 `/root/`
 
 ---
 
@@ -167,22 +163,7 @@ DB_PORT=
 ## 步骤 4: 验证配置
 
 ```bash
-bash scripts/verify-deploy-config.sh
-```
-
-**预期输出：**
-
-```
-================================
-  部署前配置验证
-================================
-
-✓ 找到项目根目录: /root/saibosc
-✓ Dockerfile 存在
-✓ docker-compose.yml 存在
-✓ .env.example 存在
-✓ ...
-✅ 所有检查通过，可以部署！
+bash scripts/verify.sh
 ```
 
 如果看到错误或警告，请根据提示修复。
@@ -191,44 +172,28 @@ bash scripts/verify-deploy-config.sh
 
 ## 步骤 5: 启动服务
 
-### 5.1 一键部署（推荐）
+### 一键启动（推荐）
+
+```bash
+# 启动所有服务
+docker compose up -d
+
+# 查看日志
+docker compose logs -f app
+```
+
+### 修复数据库（如需要）
+
+如果遇到数据库问题，运行：
 
 ```bash
 bash scripts/fix-database.sh
 ```
 
 这个脚本会：
-- 自动启动数据库
-- 自动初始化数据库表
-- 自动启动应用
-- 自动验证连接
-
-等待约 2-3 分钟，直到看到：
-
-```
-✅ 部署完成！
-```
-
-### 5.2 手动启动（可选）
-
-如果你想手动控制每个步骤：
-
-```bash
-# 启动数据库
-docker compose up -d db
-
-# 等待数据库启动（约 30 秒）
-sleep 30
-
-# 初始化数据库表
-docker compose exec -T db psql -U saibosc_user -d website_sbsc -f /docker-entrypoint-initdb.d/init.sql
-
-# 启动应用
-docker compose up -d
-
-# 检查状态
-docker compose ps
-```
+- 自动检查所有必需的表
+- 自动创建缺失的表
+- 自动添加示例数据
 
 ---
 
@@ -252,6 +217,37 @@ saibosc-nginx-1     Up (healthy)        80:80/tcp, 443:443/tcp
 所有服务状态应该显示为 `Up (healthy)` 或 `Up`。
 
 ### 6.2 访问网站
+
+在浏览器中打开：
+
+- **网站首页**：`http://your-server-ip` 或 `https://your-domain.com`
+- **管理后台**：`http://your-server-ip/admin` 或 `https://your-domain.com/admin`
+
+### 6.3 登录管理后台
+
+使用预置的管理员账号登录：
+
+- **用户名**: `admin`
+- **密码**: `admin123`
+
+⚠️ **重要提示**：首次登录后，建议立即修改密码！
+
+### 6.4 测试功能
+
+1. 访问首页，确认网站正常显示
+2. 访问 `/admin`，确认能正常登录
+3. 在管理后台中，测试添加、编辑内容功能
+4. 提交咨询表单，确认数据正常保存
+
+### 6.5 故障排除
+
+如果遇到问题，可以使用以下诊断工具：
+
+| 工具 | 地址 | 功能 |
+|------|------|------|
+| Cookie 重置工具 | `/reset-cookie` | 解决登录问题 |
+| 认证诊断 | `/debug/auth` | 查看登录状态 |
+| Cookie 诊断 | `/debug/cookies` | 详细的 Cookie 调试 |
 
 在浏览器中访问：
 
@@ -444,6 +440,21 @@ curl http://localhost
    nslookup your-domain.com
    ```
 
+### 问题 4: 登录后提示"Cookie 值不匹配"
+
+**错误信息：** `Cookie 值不匹配，请重新登录`
+
+**快速解决（使用可视化工具）：**
+
+1. 访问 Cookie 重置工具：`https://your-domain.com/reset-cookie`
+2. 按页面指引操作：
+   - 清除浏览器 Cookie
+   - 关闭浏览器
+   - 点击"清除服务器端 Cookie"
+   - 重新登录
+
+详细说明请参考：[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)
+
 ---
 
 ## 🔐 安全建议
@@ -487,11 +498,8 @@ curl http://localhost
 
 ## 📚 更多文档
 
-- **[快速部署指南](QUICK_DEPLOY.md)** - 命令行快速部署
-- **[1Panel 快速部署](docs/1panel-quick-start.md)** - 使用 1Panel 部署
-- **[部署检查清单](docs/deployment-checklist.md)** - 详细部署步骤
-- **[数据库故障排查](docs/database-troubleshooting.md)** - 数据库问题排查
-- **[文件不存在问题排查](TROUBLESHOOTING_FILES_NOT_FOUND.md)** - 文件缺失问题解决
+- **[部署文档](./README_DEPLOY.md)** - 部署相关的详细说明
+- **[Cookie 重置工具使用指南](./COOKIE_RESET_VISUAL_GUIDE.md)** - 解决 Cookie 问题
 
 ---
 
@@ -499,9 +507,37 @@ curl http://localhost
 
 如果遇到问题：
 
-1. **运行诊断脚本**
+1. **查看日志**
    ```bash
-   bash scripts/diagnose-database.sh
+   docker compose logs -f
+   ```
+
+2. **修复数据库**
+   ```bash
+   bash scripts/fix-database.sh
+   ```
+
+3. **使用诊断工具**
+   - Cookie 重置工具：`/reset-cookie`
+   - 认证诊断：`/debug/auth`
+
+4. **查看文档**
+   - [主 README](./README.md)
+   - [部署文档](./README_DEPLOY.md)
+   - [Cookie 重置指南](./COOKIE_RESET_VISUAL_GUIDE.md)
+
+---
+
+## 🎉 部署完成！
+
+恭喜你完成了第一次部署！现在你可以：
+
+1. 访问网站首页
+2. 登录管理后台
+3. 配置网站内容
+4. 开始使用系统
+
+如有任何问题，请参考文档或联系技术支持。
    ```
 
 2. **查看日志**
