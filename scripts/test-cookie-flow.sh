@@ -69,31 +69,59 @@ echo ""
 
 # 步骤 1: 清除所有 Cookie
 log_step "1. 清除所有 Cookie"
-curl -s -c "$COOKIE_FILE" -X POST "$BASE_URL/api/debug/cookie-tracker" \
+RESPONSE=$(curl -s -c "$COOKIE_FILE" -X POST "$BASE_URL/api/debug/cookie-tracker" \
   -H "Content-Type: application/json" \
-  -d '{"action":"clear-all"}' | jq .
+  -d '{"action":"clear-all"}' 2>&1)
 
-log_success "已清除所有 Cookie"
+# 检查响应是否为空
+if [ -z "$RESPONSE" ]; then
+    log_error "清除 Cookie 失败：响应为空"
+    exit 1
+fi
+
+# 尝试解析 JSON，如果失败则显示原始响应
+if echo "$RESPONSE" | jq . > /dev/null 2>&1; then
+    echo "$RESPONSE" | jq .
+else
+    log_warn "JSON 解析失败，显示原始响应:"
+    echo "$RESPONSE"
+    echo ""
+    log_info "继续测试..."
+fi
+
+log_success "已尝试清除所有 Cookie"
 echo ""
 
 # 步骤 2: 检查 Cookie 状态
 log_step "2. 检查初始 Cookie 状态"
-RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$BASE_URL/api/debug/cookie-tracker")
-echo "$RESPONSE" | jq .
+RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$BASE_URL/api/debug/cookie-tracker" 2>&1)
 
-SERVER_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.serverSide.hasAdminSession')
-REQUEST_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.requestSide.hasAdminSession')
-
-if [ "$SERVER_HAS_SESSION" = "true" ]; then
-    log_warn "服务器端仍然有 Cookie，清除可能失败"
-else
-    log_success "服务器端无 Cookie（符合预期）"
+if [ -z "$RESPONSE" ]; then
+    log_error "获取 Cookie 状态失败：响应为空"
+    exit 1
 fi
 
-if [ "$REQUEST_HAS_SESSION" = "true" ]; then
-    log_warn "请求头中仍然有 Cookie，清除可能失败"
+# 解析响应
+if echo "$RESPONSE" | jq . > /dev/null 2>&1; then
+    echo "$RESPONSE" | jq .
+
+    SERVER_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.serverSide.hasAdminSession' 2>/dev/null || echo "false")
+    REQUEST_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.requestSide.hasAdminSession' 2>/dev/null || echo "false")
+
+    if [ "$SERVER_HAS_SESSION" = "true" ]; then
+        log_warn "服务器端仍然有 Cookie，清除可能失败"
+    else
+        log_success "服务器端无 Cookie（符合预期）"
+    fi
+
+    if [ "$REQUEST_HAS_SESSION" = "true" ]; then
+        log_warn "请求头中仍然有 Cookie，清除可能失败"
+    else
+        log_success "请求头中无 Cookie（符合预期）"
+    fi
 else
-    log_success "请求头中无 Cookie（符合预期）"
+    log_warn "JSON 解析失败，跳过详细检查"
+    echo "原始响应: $RESPONSE"
 fi
 echo ""
 
@@ -102,58 +130,100 @@ log_step "3. 执行登录操作"
 LOGIN_RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" \
   -X POST "$BASE_URL/api/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}')
+  -d '{"username":"admin","password":"admin123"}' 2>&1)
 
-echo "$LOGIN_RESPONSE" | jq .
+if [ -z "$LOGIN_RESPONSE" ]; then
+    log_error "登录失败：响应为空"
+    exit 1
+fi
 
-LOGIN_SUCCESS=$(echo "$LOGIN_RESPONSE" | jq -r '.success')
+# 解析登录响应
+if echo "$LOGIN_RESPONSE" | jq . > /dev/null 2>&1; then
+    echo "$LOGIN_RESPONSE" | jq .
 
-if [ "$LOGIN_SUCCESS" = "true" ]; then
-    log_success "登录成功"
-    USER_ID=$(echo "$LOGIN_RESPONSE" | jq -r '.data.id')
-    echo "用户 ID: $USER_ID"
+    LOGIN_SUCCESS=$(echo "$LOGIN_RESPONSE" | jq -r '.success' 2>/dev/null || echo "false")
+
+    if [ "$LOGIN_SUCCESS" = "true" ]; then
+        log_success "登录成功"
+        USER_ID=$(echo "$LOGIN_RESPONSE" | jq -r '.data.id' 2>/dev/null || echo "未知")
+        echo "用户 ID: $USER_ID"
+    else
+        log_error "登录失败"
+        ERROR=$(echo "$LOGIN_RESPONSE" | jq -r '.error' 2>/dev/null || echo "未知错误")
+        echo "错误: $ERROR"
+        exit 1
+    fi
 else
-    log_error "登录失败"
-    ERROR=$(echo "$LOGIN_RESPONSE" | jq -r '.error')
-    echo "错误: $ERROR"
+    log_error "JSON 解析失败"
+    echo "原始响应: $LOGIN_RESPONSE"
     exit 1
 fi
 echo ""
 
 # 步骤 4: 检查登录后的 Cookie
 log_step "4. 检查登录后的 Cookie"
-RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$BASE_URL/api/debug/cookie-tracker")
-echo "$RESPONSE" | jq .
+RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$BASE_URL/api/debug/cookie-tracker" 2>&1)
 
-SERVER_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.serverSide.hasAdminSession')
-SERVER_SESSION_VALUE=$(echo "$RESPONSE" | jq -r '.data.serverSide.adminSessionValue')
-REQUEST_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.requestSide.hasAdminSession')
-REQUEST_SESSION_VALUE=$(echo "$RESPONSE" | jq -r '.data.requestSide.adminSessionValue')
-COOKIE_MATCH=$(echo "$RESPONSE" | jq -r '.data.analysis.cookieMatch')
+if [ -z "$RESPONSE" ]; then
+    log_error "获取 Cookie 状态失败：响应为空"
+    exit 1
+fi
 
-log_info "服务器端 Cookie: $SERVER_HAS_SESSION"
-log_info "请求头 Cookie: $REQUEST_HAS_SESSION"
-log_info "Cookie 匹配: $COOKIE_MATCH"
+# 解析响应
+if echo "$RESPONSE" | jq . > /dev/null 2>&1; then
+    echo "$RESPONSE" | jq .
+
+    SERVER_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.serverSide.hasAdminSession' 2>/dev/null || echo "false")
+    SERVER_SESSION_VALUE=$(echo "$RESPONSE" | jq -r '.data.serverSide.adminSessionValue' 2>/dev/null || echo "null")
+    REQUEST_HAS_SESSION=$(echo "$RESPONSE" | jq -r '.data.requestSide.hasAdminSession' 2>/dev/null || echo "false")
+    REQUEST_SESSION_VALUE=$(echo "$RESPONSE" | jq -r '.data.requestSide.adminSessionValue' 2>/dev/null || echo "null")
+    COOKIE_MATCH=$(echo "$RESPONSE" | jq -r '.data.analysis.cookieMatch' 2>/dev/null || echo "false")
+
+    log_info "服务器端 Cookie: $SERVER_HAS_SESSION"
+    log_info "请求头 Cookie: $REQUEST_HAS_SESSION"
+    log_info "Cookie 匹配: $COOKIE_MATCH"
+else
+    log_warn "JSON 解析失败，跳过详细检查"
+    echo "原始响应: $RESPONSE"
+    SERVER_HAS_SESSION="false"
+    REQUEST_HAS_SESSION="false"
+    COOKIE_MATCH="false"
+fi
 
 # 检查 Cookie 文件内容
 echo ""
 log_info "Cookie 文件内容:"
-cat "$COOKIE_FILE"
+if [ -f "$COOKIE_FILE" ]; then
+    cat "$COOKIE_FILE"
+else
+    echo "（无 Cookie 文件）"
+fi
 echo ""
 
 # 步骤 5: 测试会话验证
 log_step "5. 测试会话验证"
-AUTH_RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$BASE_URL/api/auth/me")
-echo "$AUTH_RESPONSE" | jq .
+AUTH_RESPONSE=$(curl -s -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$BASE_URL/api/auth/me" 2>&1)
 
-AUTH_SUCCESS=$(echo "$AUTH_RESPONSE" | jq -r '.success')
-
-if [ "$AUTH_SUCCESS" = "true" ]; then
-    log_success "会话验证成功"
+if [ -z "$AUTH_RESPONSE" ]; then
+    log_error "会话验证失败：响应为空"
+    AUTH_SUCCESS="false"
 else
-    log_error "会话验证失败"
-    ERROR=$(echo "$AUTH_RESPONSE" | jq -r '.error')
-    echo "错误: $ERROR"
+    if echo "$AUTH_RESPONSE" | jq . > /dev/null 2>&1; then
+        echo "$AUTH_RESPONSE" | jq .
+        AUTH_SUCCESS=$(echo "$AUTH_RESPONSE" | jq -r '.success' 2>/dev/null || echo "false")
+
+        if [ "$AUTH_SUCCESS" = "true" ]; then
+            log_success "会话验证成功"
+        else
+            log_error "会话验证失败"
+            ERROR=$(echo "$AUTH_RESPONSE" | jq -r '.error' 2>/dev/null || echo "未知错误")
+            echo "错误: $ERROR"
+        fi
+    else
+        log_warn "JSON 解析失败"
+        echo "原始响应: $AUTH_RESPONSE"
+        AUTH_SUCCESS="false"
+    fi
 fi
 echo ""
 
@@ -188,9 +258,14 @@ echo ""
 
 # 步骤 7: 显示配置信息
 log_step "7. 显示环境配置"
+RESPONSE=$(curl -s "$BASE_URL/api/debug/cookie-tracker" 2>&1)
 
-RESPONSE=$(curl -s "$BASE_URL/api/debug/cookie-tracker")
-echo "$RESPONSE" | jq '.data.environment'
+if echo "$RESPONSE" | jq . > /dev/null 2>&1; then
+    echo "$RESPONSE" | jq '.data.environment' 2>/dev/null || echo "无法获取环境配置"
+else
+    log_warn "JSON 解析失败"
+    echo "原始响应: $RESPONSE"
+fi
 echo ""
 
 # 步骤 8: 提供诊断建议
