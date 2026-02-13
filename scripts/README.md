@@ -12,6 +12,7 @@
 | `deploy.sh` | 部署项目 | 生产部署 |
 | `fix-database.sh` | 修复数据库 | 创建缺失的表、添加示例数据 |
 | `verify.sh` | 验证配置 | 检查环境配置 |
+| `setup-git-remote.sh` | 配置 Git 远程仓库 | Git 推送失败 |
 | `simple-webhook.py` | 简化版 Webhook 服务器（Python 版本） | 自动化部署（推荐） |
 | `simple-webhook.js` | 简化版 Webhook 服务器（Node.js 版本） | 自动化部署 |
 | `simple-webhook-setup.sh` | 简化版 Webhook 配置向导 | 快速配置 Webhook 服务 |
@@ -126,6 +127,36 @@ bash scripts/simple-webhook-setup.sh
 - ✅ 自动检测：自动选择可用的运行时
 
 详细说明：[简化版自动化部署指南](../docs/deployment/simple-auto-deploy.md)
+
+---
+
+## Git 远程仓库配置
+
+如果遇到 Git 推送失败错误（如 `'origin' does not appear to be a git repository`），使用此脚本配置远程仓库。
+
+### 快速配置
+
+```bash
+bash scripts/setup-git-remote.sh
+```
+
+脚本会引导您：
+1. ✅ 检查是否是 Git 仓库
+2. ✅ 检查是否已配置远程仓库
+3. ✅ 输入 GitHub 仓库地址
+4. ✅ 自动添加远程仓库
+5. ✅ 测试连接
+6. ✅ 显示下一步操作
+
+### 特点
+
+- ✅ 交互式向导，简单易用
+- ✅ 自动检测现有配置
+- ✅ 支持 HTTPS 和 SSH 两种格式
+- ✅ 自动测试连接
+- ✅ 显示清晰的配置结果
+
+详细说明：[Git 远程仓库配置指南](../docs/guides/git-remote-setup.md)
 
 ## 注意事项
 

@@ -18,6 +18,7 @@
 | 文档 | 说明 | 适用场景 |
 |------|------|----------|
 | [Cookie 重置工具](guides/cookie-reset.md) | 解决 Cookie 值不匹配问题 | 登录问题排查 |
+| [Git 远程仓库配置](guides/git-remote-setup.md) | 配置 GitHub 远程仓库 | Git 推送失败 |
 
 ### 🔧 参考文档
 
