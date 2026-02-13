@@ -1,5 +1,5 @@
 # 赛博生成官网项目
-
+ 
 这是一个基于 [Next.js 16](https://nextjs.org) + [shadcn/ui](https://ui.shadcn.com) 的全栈应用项目，由扣子编程 CLI 创建。
 
 ## 技术栈
@@ -612,6 +612,7 @@ docker compose ps
 - **[简化版自动化部署](./docs/deployment/simple-auto-deploy.md)** - 1Panel 环境的简单自动化部署
 - **[Webhook 运行时选择指南](./docs/deployment/webhook-runtime-guide.md)** - 选择 Python 或 Node.js 版本
 - **[Git 远程仓库配置](./docs/guides/git-remote-setup.md)** - 配置 GitHub 远程仓库
+- **[Webhook 快速修复](./docs/troubleshooting/webhook-quick-fix.md)** - Webhook 端点无法访问
 - **[首次部署指南](./docs/deployment/first-time-deploy.md)** - 第一次部署项目
 - **[部署指南](./docs/deployment/deploy-guide.md)** - 部署相关的详细说明
 - **[Cookie 重置工具](./docs/guides/cookie-reset.md)** - 解决 Cookie 登录问题

@@ -1,5 +1,5 @@
 # 赛博生成 - 项目文档
-
+自动
 欢迎来到赛博生成项目的文档中心。本项目是一个基于 Next.js 的全栈应用，提供人工智能品牌推广解决方案。
 
 ## 📚 文档目录
@@ -26,6 +26,13 @@
 |------|------|----------|
 | [API 参考](reference/api-reference.md) | API 接口文档 | 开发参考 |
 | [项目结构](reference/project-structure.md) | 项目文件和目录结构 | 了解项目结构 |
+
+### 🚨 故障排查
+
+| 文档 | 说明 | 适用场景 |
+|------|------|----------|
+| [Webhook 快速修复](troubleshooting/webhook-quick-fix.md) | Webhook 端点无法访问 | 自动化部署问题 |
+| [Webhook 访问故障排查](troubleshooting/webhook-access.md) | 完整的 Webhook 故障排查指南 | 深入排查 |
 
 ## 🎯 快速开始
 

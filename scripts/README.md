@@ -13,6 +13,9 @@
 | `fix-database.sh` | 修复数据库 | 创建缺失的表、添加示例数据 |
 | `verify.sh` | 验证配置 | 检查环境配置 |
 | `setup-git-remote.sh` | 配置 Git 远程仓库 | Git 推送失败 |
+| `start-webhook.sh` | 启动 Webhook 服务 | 手动启动 Webhook |
+| `stop-webhook.sh` | 停止 Webhook 服务 | 停止 Webhook 服务 |
+| `diagnose-webhook.sh` | Webhook 服务诊断 | 排查 Webhook 问题 |
 | `simple-webhook.py` | 简化版 Webhook 服务器（Python 版本） | 自动化部署（推荐） |
 | `simple-webhook.js` | 简化版 Webhook 服务器（Node.js 版本） | 自动化部署 |
 | `simple-webhook-setup.sh` | 简化版 Webhook 配置向导 | 快速配置 Webhook 服务 |
@@ -157,6 +160,51 @@ bash scripts/setup-git-remote.sh
 - ✅ 显示清晰的配置结果
 
 详细说明：[Git 远程仓库配置指南](../docs/guides/git-remote-setup.md)
+
+---
+
+## Webhook 服务管理
+
+### 诊断服务
+
+```bash
+bash scripts/diagnose-webhook.sh
+```
+
+自动检查：
+- ✅ 服务运行状态
+- ✅ 端口监听状态
+- ✅ 防火墙配置
+- ✅ 健康检查
+- ✅ 公网 IP 检测
+- ✅ 显示 GitHub Webhook 配置信息
+
+### 启动服务
+
+```bash
+bash scripts/start-webhook.sh
+```
+
+手动启动 Webhook 服务（适用于非 systemd 环境）。
+
+### 停止服务
+
+```bash
+bash scripts/stop-webhook.sh
+```
+
+停止 Webhook 服务。
+
+### 特点
+
+- ✅ 自动检查服务状态
+- ✅ 防止重复启动
+- ✅ 完整的诊断信息
+- ✅ 支持环境变量配置
+
+详细说明：
+- [Webhook 快速修复指南](../docs/troubleshooting/webhook-quick-fix.md)
+- [Webhook 访问故障排查](../docs/troubleshooting/webhook-access.md)
 
 ## 注意事项
 
