@@ -32,6 +32,7 @@
 | 文档 | 说明 | 适用场景 |
 |------|------|----------|
 | [Webhook 快速修复](troubleshooting/webhook-quick-fix.md) | Webhook 端点无法访问 | 自动化部署问题 |
+| [Webhook 项目路径配置](troubleshooting/webhook-project-path.md) | 项目路径错误导致部署失败 | Git 仓库路径问题 |
 | [Webhook 访问故障排查](troubleshooting/webhook-access.md) | 完整的 Webhook 故障排查指南 | 深入排查 |
 
 ## 🎯 快速开始
